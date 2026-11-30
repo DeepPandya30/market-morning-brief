@@ -3745,7 +3745,16 @@ function renderTimeline() {
     region('US Market', 'US'),
     region('Europe', 'Europe'),
     region('Asian Market', 'Asia'),
-    { t: 'Gift Nifty', v: gift === null || gift === undefined ? 'N/A' : num(gift), s: 'gap indicator' },
+    gift && gift.last != null
+      ? {
+          t: 'Gift Nifty',
+          v: num(gift.last),
+          s: (gift.change > 0 ? '+' : '') + num(gift.change) + ' (' + pct(gift.change_pct) + ')'
+            + (gift.premium_vs_spot != null
+                ? ' · ' + (gift.premium_vs_spot > 0 ? '+' : '') + num(gift.premium_vs_spot) + ' vs spot'
+                : ''),
+        }
+      : { t: 'Gift Nifty', v: 'N/A', s: 'gap indicator' },
     { t: 'Opening Prediction', v: escapeHtml(bias), s: (APP.score.confidence || '') + ' confidence', pred: true },
   ];
   const body = st => {
