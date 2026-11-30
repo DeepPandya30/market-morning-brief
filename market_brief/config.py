@@ -263,6 +263,14 @@ NEWS_USER_AGENT = (
     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 
+# GIFT Nifty trades on NSE IX, which NSE's allIndices feed does not include.
+# Moneycontrol's live-index page embeds the full quote as JSON in its
+# __NEXT_DATA__ script tag, so it is read as structured data, not scraped HTML.
+GIFT_NIFTY_URL = "https://www.moneycontrol.com/live-index/gift-nifty?symbol=in;gsx"
+# A quote older than this is treated as missing (e.g. an NSE IX holiday),
+# so yesterday's move is never presented as this morning's gap signal.
+GIFT_NIFTY_MAX_AGE_HOURS = 6
+
 # Reliable RSS sources that do not block bots / datacenter IPs. Google News
 # search RSS is the most robust fallback and is listed first.
 NEWS_FEEDS = [

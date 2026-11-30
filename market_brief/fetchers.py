@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import html
+import json
+import re
 from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
@@ -9,6 +11,7 @@ from collections import Counter
 from datetime import date, datetime, timezone
 
 import pandas as pd
+import requests
 import yfinance as yf
 from .config import NEWS_FEEDS, NEWS_KEYWORDS, NEWS_USER_AGENT
 
@@ -20,9 +23,12 @@ from .config import (
     EUROPE_MARKETS,
     EVENT_CALENDAR_REFERER,
     EVENT_CATEGORY_KEYWORDS,
+    GIFT_NIFTY_MAX_AGE_HOURS,
+    GIFT_NIFTY_URL,
     GLOBAL_MARKET_TICKERS,
     NIFTY50_CONSTITUENTS,
     NG_STORAGE_CACHE_NAME,
+    NEWS_USER_AGENT,
     NSE_ENDPOINTS,
     OPTION_CHAIN_REFERERS,
     PETROLEUM_CACHE_NAME,
@@ -176,6 +182,73 @@ def fetch_nse_indices(client: NSEClient, warnings: list[str]) -> dict[str, Any]:
         reverse=True,
     )
     return result
+
+
+_NEXT_DATA_RE = re.compile(
+    r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.S
+)
+
+
+def fetch_gift_nifty(warnings: list[str], nifty_spot: float | None = None) -> dict[str, Any] | None:
+    """Live GIFT Nifty quote from Moneycontrol, in the same shape as an index row.
+
+    Returns None (with a warning) rather than a stale or partial quote, so the
+    scorer reports "Unavailable" instead of scoring yesterday's move.
+    """
+    try:
+        response = requests.get(
+            GIFT_NIFTY_URL,
+            headers={"User-Agent": NEWS_USER_AGENT, "Accept-Language": "en-IN,en;q=0.9"},
+            timeout=20,
+        )
+        response.raise_for_status()
+        match = _NEXT_DATA_RE.search(response.text)
+        if not match:
+            warnings.append("gift_nifty: __NEXT_DATA__ block not found on Moneycontrol page")
+            return None
+        stock = json.loads(match.group(1))["props"]["pageProps"]["consumptionData"]["stockData"]
+    except Exception as exc:
+        warnings.append(f"gift_nifty: {exc}")
+        return None
+
+    last = to_float(stock.get("lastprice"))
+    change = to_float(stock.get("change"))
+    change_pct = to_float(stock.get("percentchange"))
+    if last is None or change is None:
+        warnings.append("gift_nifty: quote missing lastprice/change")
+        return None
+    # Moneycontrol sends the magnitude in "change" and the sign in "direction".
+    if str(stock.get("direction")) == "-1" and change > 0:
+        change = -change
+        if change_pct is not None and change_pct > 0:
+            change_pct = -change_pct
+
+    updated = None
+    epoch = to_float(stock.get("epoch_time"))
+    if epoch:
+        updated = datetime.fromtimestamp(epoch, tz=timezone.utc).astimezone(now_ist().tzinfo)
+        age_hours = (now_ist() - updated).total_seconds() / 3600
+        if age_hours > GIFT_NIFTY_MAX_AGE_HOURS:
+            warnings.append(
+                f"gift_nifty: quote is {age_hours:.1f}h old (updated {updated:%d %b %H:%M} IST) — ignored as stale"
+            )
+            return None
+
+    return {
+        "name": "GIFT NIFTY",
+        "last": last,
+        "change": change,
+        "change_pct": change_pct,
+        "open": to_float(stock.get("open")),
+        "high": to_float(stock.get("high")),
+        "low": to_float(stock.get("low")),
+        "prev_close": to_float(stock.get("prevclose")),
+        # Points above/below yesterday's Nifty 50 close: the usual "gap" read.
+        # Includes the futures basis, so a small positive value is normal.
+        "premium_vs_spot": round(last - nifty_spot, 2) if nifty_spot else None,
+        "updated_at": updated.isoformat() if updated else stock.get("lastupdated"),
+        "source": "moneycontrol",
+    }
 
 
 def fetch_fii_dii(client: NSEClient, warnings: list[str]) -> dict[str, Any]:
@@ -741,7 +814,9 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
     crypto = fetch_yfinance_group(CRYPTO_TICKERS, "Crypto", warnings)
     currencies = fetch_yfinance_group(CURRENCY_TICKERS, "Currency", warnings)
     nse_indices = fetch_nse_indices(client, warnings)
-    fii_dii = fetch_fii_dii(client, warnings)
+    if not nse_indices.get("gift_nifty"):
+        nse_indices["gift_nifty"] = fetch_gift_nifty(warnings, nse_indices.get("nifty_spot"))
+    fii_dii =fetch_fii_dii(client, warnings)
     nifty_options = fetch_option_chain(client, "NIFTY", warnings, nse_indices.get("nifty_spot"))
     banknifty_options = fetch_option_chain(client, "BANKNIFTY", warnings, nse_indices.get("banknifty_spot"))
     nifty50 = fetch_nifty50_pivots(warnings)
