@@ -184,6 +184,8 @@ jobs:
       - name: Confirm nothing was published while waiting
         id: recheck
         if: steps.gate.outputs.should_run == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import json
@@ -193,6 +195,15 @@ jobs:
 
           IST = timezone(timedelta(hours=5, minutes=30))
           now = datetime.now(IST)
+
+          # A manual run never sleeps and is an explicit request to republish,
+          # so it must not be blocked by today's earlier report. Without this,
+          # "Run workflow" silently did nothing once the morning report was out.
+          if os.environ.get("EVENT_NAME") == "workflow_dispatch":
+              print("RUN: manual run — republishing regardless of earlier report")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+                  handle.write("should_run=true\n")
+              raise SystemExit(0)
 
           # A manual run can publish while this job is asleep, so the freshly
           # synced build stamp is checked once more before regenerating.
