@@ -2,41 +2,29 @@ name: Morning Market Report
 
 on:
   schedule:
-    # GitHub Actions cron is UTC (IST = UTC + 5:30) and scheduled runs are
-    # best-effort: they queue behind GitHub's global backlog. Measured on this
-    # repo over four trading days (2026-08-06 to 2026-08-11):
+    # GitHub Actions cron is UTC (IST = UTC + 5:30), and scheduled runs are
+    # best-effort. Measured on this repo, slot delay grew from ~1h (Aug-Oct
+    # 2026) to anywhere between 1h and 18h (Nov-Dec 2026), arriving at
+    # effectively random times. No slot can be trusted to land near 07:50 IST.
     #
-    #   slots at 21:50-23:20 UTC  ->  25-66 min late   (quiet window)
-    #   slots at 00:20-02:20 UTC  ->  93-205 min late  (peak congestion)
+    # So the schedule is only used to *start* a relay chain the evening
+    # before (see "Decide whether to run"). Any run that lands within
+    # CHAIN_HORIZON of the next 07:50 IST target keeps itself alive by
+    # sleeping and then handing off to a fresh run through repository_dispatch,
+    # which GitHub delivers in seconds because it bypasses the schedule queue.
+    # The last link publishes at exactly 07:50 IST.
     #
-    # So the *start* time can never be trusted to land on 07:50 IST — on
-    # 2026-08-06 every attempt missed the publish window and nothing was
-    # published at all. Instead of chasing the start time, the job starts early
-    # in the quiet UTC window and then sleeps until 07:50 IST before generating,
-    # so the report publishes at the same time every day regardless of backlog.
-    #
-    # The first four slots are the reliable ones (quiet UTC window, ~30-60 min
-    # late, so the job is alive and waiting well before 07:50 IST). The last
-    # three are fallbacks in case GitHub drops the early slots entirely.
-    #
-    # Slots before 00:00 UTC use days 0-4, because 22:20 UTC Sunday is already
-    # 03:50 IST Monday. Slots at/after 00:00 UTC use days 1-5.
-    - cron: "20 22 * * 0-4"   # ~03:50 IST + backlog -> waits until 07:50
-    - cron: "50 22 * * 0-4"   # ~04:20 IST + backlog -> waits until 07:50
-    - cron: "20 23 * * 0-4"   # ~04:50 IST + backlog -> waits until 07:50
-    - cron: "50 23 * * 0-4"   # ~05:20 IST + backlog -> waits until 07:50
-    - cron: "20 0 * * 1-5"    # ~05:50 IST — fallback
-    - cron: "20 1 * * 1-5"    # ~06:50 IST — fallback
-    - cron: "20 2 * * 1-5"    # ~07:50 IST — last-chance fallback
+    # Slots are spread across the IST afternoon/evening so that, even with
+    # 18h of delay, at least one lands inside the horizon. 08:20-22:20 UTC
+    # Sun-Thu is 13:50-03:50 IST the evening before Mon-Fri; the 00:20-02:20
+    # UTC Mon-Fri slots are morning-of fallbacks.
+    - cron: "20 8-22/2 * * 0-4"
+    - cron: "20 0-2 * * 1-5"
 
-  # GitHub only promises scheduled runs on a best-effort basis, and on
-  # 2026-08-27/28 every slot above arrived 4-12 hours late, so the job started
-  # long past the publish window and nothing was published on either day. A
-  # repository_dispatch is delivered in seconds because it never enters the
-  # schedule backlog, so an external cron (which fires at 07:45 IST) is the
-  # reliable trigger and the schedule above is now only the fallback.
+  # morning-report:       an external cron (optional) — publishes on arrival.
+  # morning-report-relay: sent by this workflow to itself to continue the chain.
   repository_dispatch:
-    types: [morning-report]
+    types: [morning-report, morning-report-relay]
 
   workflow_dispatch:
     inputs:
@@ -48,19 +36,21 @@ on:
 permissions:
   contents: write
 
-# Scheduled runs are serialised so two of them can never publish the same day
-# twice. Manual runs get their own group, otherwise clicking "Run workflow"
-# would queue behind a scheduled job that is still sleeping until 07:50 IST.
+# All automatic runs (schedule, external cron, relay) share one group, so at
+# most one chain link runs at a time; while it sleeps, GitHub keeps only the
+# newest pending run and cancels older ones, so parallel chains collapse into
+# one. Manual runs get their own group so "Run workflow" never queues behind
+# a sleeping link.
 concurrency:
-  group: morning-market-report-${{ github.event_name }}
+  group: morning-market-report-${{ github.event_name == 'workflow_dispatch' && 'manual' || 'auto' }}
   cancel-in-progress: false
 
 jobs:
   generate-report:
     runs-on: ubuntu-latest
-    # Longest possible wait (started ~04:00 IST, publishes 07:50 IST) plus the
-    # generation itself, with headroom under the 6 hour job ceiling.
-    timeout-minutes: 330
+    # GitHub-hosted jobs are killed at 6h. A link sleeps at most
+    # MAX_SLEEP (5h30m), leaving ~25 min for setup, generation and handoff.
+    timeout-minutes: 355
 
     steps:
       - name: Checkout latest main
@@ -79,6 +69,7 @@ jobs:
         id: gate
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
         run: |
           python - <<'PY'
           import json
@@ -89,101 +80,125 @@ jobs:
           IST = timezone(timedelta(hours=5, minutes=30))
           now = datetime.now(IST)
           event = os.environ.get("EVENT_NAME", "schedule")
+          action = os.environ.get("EVENT_ACTION", "")
 
-          # The brief is published at the same time every morning, early enough
-          # to read before the 09:15 IST market open.
-          TARGET = now.replace(hour=7, minute=50, second=0, microsecond=0)
-          # After this a pre-market report has no value, so a very late run
-          # exits instead of publishing a stale brief.
-          LATEST = now.replace(hour=9, minute=10, second=0, microsecond=0)
-          # Guards against a wildly early start burning a runner for hours.
-          MAX_WAIT_SECONDS = 4 * 3600
+          # Published early enough to read before the 09:15 IST open.
+          TARGET_TIME = (7, 50)
+          # After this a pre-market brief has no value.
+          CUTOFF_TIME = (9, 10)
+          # Longest a single link may sleep (job hard limit is 6h).
+          MAX_SLEEP = int(5.5 * 3600)
+          # Only start/continue a chain this far ahead of the target, so the
+          # chain runs overnight, not all weekend.
+          CHAIN_HORIZON = 20 * 3600
 
 
-          def published_today():
+          def at(day, hm):
+              return datetime(day.year, day.month, day.day, hm[0], hm[1], tzinfo=IST)
+
+
+          def next_target():
+              """The next 07:50 IST on a weekday whose cutoff hasn't passed."""
+              day = now.date()
+              if now >= at(day, CUTOFF_TIME):
+                  day += timedelta(days=1)
+              while day.weekday() > 4:
+                  day += timedelta(days=1)
+              return at(day, TARGET_TIME)
+
+
+          def published_on(day):
               info = Path("docs/build_info.json")
-              if not info.exists():
-                  return None
               try:
                   stamp = json.loads(info.read_text(encoding="utf-8"))["generated_at_iso"]
                   last = datetime.fromisoformat(stamp).astimezone(IST)
               except Exception:
                   return None
-              return last if last.date() == now.date() else None
+              return last if last.date() == day else None
 
 
           def decide():
-              # A human clicking "Run workflow" has already decided the report
-              # is wanted, so nothing is second-guessed.
+              """Returns (mode, wait_seconds, reason); mode is publish|relay|skip."""
               if event == "workflow_dispatch":
-                  return True, 0, "manual run — publishing now"
+                  return "publish", 0, "manual run — publishing now"
 
-              if now.weekday() > 4:
-                  return False, 0, f"{now:%A} is not a trading day in IST"
-
-              last = published_today()
+              target = next_target()
+              last = published_on(target.date())
               if last is not None:
-                  return False, 0, f"report already published today at {last:%H:%M} IST"
+                  return "skip", 0, f"report for {target:%a %d %b} already published at {last:%H:%M} IST"
 
-              # The external cron already fires at the right moment, so a
-              # dispatch never sleeps — it publishes on arrival.
-              if event == "repository_dispatch":
-                  return True, 0, f"external trigger at {now:%H:%M} IST — publishing now"
+              wait = int((target - now).total_seconds())
 
-              if now > LATEST:
-                  return False, 0, (
-                      f"{now:%H:%M} IST is past the {LATEST:%H:%M} IST cutoff — "
-                      "too late to be a pre-market brief"
-                  )
+              # An external cron fires on time, so it never sleeps — but only
+              # for this morning's report, not a future day's.
+              if event == "repository_dispatch" and action == "morning-report":
+                  if target.date() == now.date():
+                      return "publish", max(wait, 0), f"external trigger at {now:%H:%M} IST"
+                  return "skip", 0, f"external trigger at {now:%H:%M} IST is not for today's report"
 
-              wait = int((TARGET - now).total_seconds())
               if wait <= 0:
-                  return True, 0, (
-                      f"started at {now:%H:%M} IST, past the {TARGET:%H:%M} IST "
-                      "target — publishing immediately"
+                  return "publish", 0, f"{now:%H:%M} IST is past the 07:50 target and before the cutoff — publishing now"
+              if wait <= MAX_SLEEP:
+                  return "publish", wait, f"waiting {wait // 60} min to publish at {target:%a %H:%M} IST"
+              if wait <= CHAIN_HORIZON:
+                  # Sleep as long as allowed, but hand off early enough that
+                  # the next link still has room to sleep the rest.
+                  return "relay", MAX_SLEEP, (
+                      f"{wait / 3600:.1f}h before {target:%a %H:%M} IST — sleeping "
+                      f"{MAX_SLEEP // 60} min, then handing off to a fresh run"
                   )
-              if wait > MAX_WAIT_SECONDS:
-                  return False, 0, (
-                      f"{now:%H:%M} IST is more than "
-                      f"{MAX_WAIT_SECONDS // 3600}h before the {TARGET:%H:%M} IST "
-                      "target — leaving it to a later slot"
-                  )
-              return True, wait, (
-                  f"started at {now:%H:%M} IST — waiting {wait // 60} min to "
-                  f"publish at {TARGET:%H:%M} IST"
-              )
+              return "skip", 0, f"{wait / 3600:.1f}h before {target:%a %H:%M} IST — too early to start the chain"
 
 
-          should_run, wait_seconds, reason = decide()
-          verdict = "RUN" if should_run else "SKIP"
-          print(f"{verdict}: {reason}")
+          mode, wait_seconds, reason = decide()
+          print(f"{mode.upper()}: {reason}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
-              handle.write(f"should_run={'true' if should_run else 'false'}\n")
+              handle.write(f"mode={mode}\n")
+              handle.write(f"should_run={'true' if mode != 'skip' else 'false'}\n")
               handle.write(f"wait_seconds={wait_seconds}\n")
 
           summary = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary:
               with open(summary, "a", encoding="utf-8") as handle:
-                  handle.write(f"### {verdict}\n\n{reason}\n\nChecked at {now:%Y-%m-%d %H:%M:%S} IST.\n")
+                  handle.write(f"### {mode.upper()}\n\n{reason}\n\nChecked at {now:%Y-%m-%d %H:%M:%S} IST ({event} {action}).\n")
           PY
 
-      - name: Wait until 07:50 IST
+      - name: Sleep
         if: steps.gate.outputs.should_run == 'true' && steps.gate.outputs.wait_seconds != '0'
         run: |
-          echo "Sleeping ${{ steps.gate.outputs.wait_seconds }}s to publish at 07:50 IST..."
+          echo "Sleeping ${{ steps.gate.outputs.wait_seconds }}s (mode: ${{ steps.gate.outputs.mode }})..."
           sleep ${{ steps.gate.outputs.wait_seconds }}
           echo "Woke at $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S %Z')"
 
+      - name: Hand off to the next link
+        if: steps.gate.outputs.mode == 'relay'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # repository_dispatch sent with GITHUB_TOKEN is one of the few events
+          # GitHub allows to start a new run, and it skips the schedule queue.
+          for attempt in 1 2 3; do
+            if gh api -X POST "repos/${{ github.repository }}/dispatches" -f event_type=morning-report-relay; then
+              echo "Relay dispatched at $(TZ=Asia/Kolkata date '+%H:%M:%S %Z')"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Could not dispatch the relay; the next scheduled slot will restart the chain"
+          exit 1
+
       - name: Re-sync after waiting
-        if: steps.gate.outputs.should_run == 'true'
+        if: steps.gate.outputs.mode == 'publish'
         run: |
           git fetch origin main
           git reset --hard origin/main
 
       - name: Confirm nothing was published while waiting
         id: recheck
-        if: steps.gate.outputs.should_run == 'true'
+        if: steps.gate.outputs.mode == 'publish'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import json
@@ -194,22 +209,24 @@ jobs:
           IST = timezone(timedelta(hours=5, minutes=30))
           now = datetime.now(IST)
 
-          # A manual run can publish while this job is asleep, so the freshly
-          # synced build stamp is checked once more before regenerating.
+          # A manual run never sleeps and is an explicit request to republish,
+          # so today's earlier report must not block it.
           last = None
-          info = Path("docs/build_info.json")
-          if info.exists():
-              try:
-                  stamp = json.loads(info.read_text(encoding="utf-8"))["generated_at_iso"]
-                  parsed = datetime.fromisoformat(stamp).astimezone(IST)
-                  if parsed.date() == now.date():
-                      last = parsed
-              except Exception:
-                  last = None
+          if os.environ.get("EVENT_NAME") != "workflow_dispatch":
+              # Another run may have published while this one slept.
+              info = Path("docs/build_info.json")
+              if info.exists():
+                  try:
+                      stamp = json.loads(info.read_text(encoding="utf-8"))["generated_at_iso"]
+                      parsed = datetime.fromisoformat(stamp).astimezone(IST)
+                      if parsed.date() == now.date():
+                          last = parsed
+                  except Exception:
+                      last = None
 
           should_run = last is None
           reason = (
-              f"{now:%H:%M} IST — no report published today yet, generating"
+              f"{now:%H:%M} IST — generating"
               if should_run
               else f"another run published today's report at {last:%H:%M} IST"
           )
