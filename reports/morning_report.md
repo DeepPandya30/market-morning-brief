@@ -1,43 +1,43 @@
-# Morning Market Brief - 07 December 2026
+# Morning Market Brief - 08 December 2026
 
-Generated at: **07 Dec 2026, 07:50 AM IST**
+Generated at: **08 Dec 2026, 07:50 AM IST**
 
 ## Final View
 
-- **Market Bias:** Mild Bullish
-- **Score:** 3
+- **Market Bias:** Bullish
+- **Score:** 6
 - **Confidence:** High
-- **Core 5-Factor Model:** Mild Bearish (-1 of 6, High confidence)
-- **Meeting View:** Market setup is Mild Bullish. Prefer buy-on-dip only if Nifty sustains above support near 25,000.
+- **Core 5-Factor Model:** Neutral / Range-bound (+0.5 of 6, High confidence)
+- **Meeting View:** Market setup is Bullish. Prefer buy-on-dip only if Nifty sustains above support near 25,700.
 
 ## Expected Opening
 
-- GIFT Nifty: 25,841, change 5.50 (0.02%)
-- India VIX: 15.02 (-1.92%)
+- GIFT Nifty: 26,022, change 28.50 (0.11%)
+- India VIX: 14.96 (-0.66%)
 
 ## Global Market Cues
 
 | Region | Index | Close | Change % | Date |
 |---|---:|---:|---:|---:|
-| US | Nasdaq | 24,187 | -2.37% | 2026-12-04 |
-| US | Dow Jones | 50,761 | -0.77% | 2026-12-04 |
-| US | S&P 500 | 7,297 | -1.47% | 2026-12-04 |
+| US | Nasdaq | 23,826 | -1.49% | 2026-12-07 |
+| US | Dow Jones | 50,421 | -0.67% | 2026-12-07 |
+| US | S&P 500 | 7,223 | -1.02% | 2026-12-07 |
 | Europe | FTSE 100 | 10,976 | 0.46% | 2026-12-04 |
 | Europe | CAC 40 | 8,347 | -0.22% | 2026-12-04 |
 | Europe | DAX | 25,917 | 0.40% | 2026-12-04 |
-| Asia | Hang Seng | 22,313 | 0.18% | 2026-12-07 |
-| Asia | Nikkei 225 | 59,832 | -0.19% | 2026-12-07 |
+| Asia | Hang Seng | 22,518 | 1.10% | 2026-12-08 |
+| Asia | Nikkei 225 | 59,151 | -1.32% | 2026-12-08 |
 
 ## Global Commodities
 
 | Commodity | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Gold | GC=F | 3,794 | 11.00 | 0.29% | 2026-12-06 |
-| Silver | SI=F | 46.32 | 0.64 | 1.39% | 2026-12-06 |
-| Crude Oil WTI | CL=F | 84.01 | 0.86 | 1.03% | 2026-12-06 |
-| Copper | HG=F | 5.62 | 0.04 | 0.80% | 2026-12-06 |
-| Brent Oil | BZ=F | 92.60 | 0.97 | 1.06% | 2026-12-06 |
-| Natural Gas | NG=F | 3.53 | -0.06 | -1.62% | 2026-12-06 |
+| Gold | GC=F | 3,813 | 29.50 | 0.78% | 2026-12-07 |
+| Silver | SI=F | 46.06 | 0.37 | 0.81% | 2026-12-07 |
+| Crude Oil WTI | CL=F | 81.25 | -1.90 | -2.29% | 2026-12-07 |
+| Copper | HG=F | 5.66 | 0.08 | 1.40% | 2026-12-07 |
+| Brent Oil | BZ=F | 89.63 | -2.00 | -2.18% | 2026-12-07 |
+| Natural Gas | NG=F | 3.50 | -0.08 | -2.26% | 2026-12-07 |
 
 ## US Natural Gas Storage (EIA Weekly)
 
@@ -94,47 +94,47 @@ Generated at: **07 Dec 2026, 07:50 AM IST**
 
 | Coin | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Bitcoin | BTC-USD | 47,018 | 4,000 | 9.30% | 2026-12-07 |
-| Ethereum | ETH-USD | 1,459 | 130.73 | 9.85% | 2026-12-07 |
-| Solana | SOL-USD | 61.76 | 5.22 | 9.23% | 2026-12-07 |
-| Cardano | ADA-USD | 0.13 | 0.01 | 6.20% | 2026-12-07 |
-| Ripple | XRP-USD | 0.78 | 0.04 | 6.01% | 2026-12-07 |
+| Bitcoin | BTC-USD | 47,080 | 670.70 | 1.45% | 2026-12-08 |
+| Ethereum | ETH-USD | 1,435 | 3.46 | 0.24% | 2026-12-08 |
+| Solana | SOL-USD | 59.29 | -1.96 | -3.20% | 2026-12-08 |
+| Cardano | ADA-USD | 0.13 | -0.00 | -0.85% | 2026-12-08 |
+| Ripple | XRP-USD | 0.79 | 0.02 | 2.26% | 2026-12-08 |
 
 ## Currency Market
 
 | Pair | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| GBP/USD | GBPUSD=X | 1.30 | 0.00 | 0.11% | 2026-12-07 |
-| EUR/USD | EURUSD=X | 1.08 | 0.00 | 0.06% | 2026-12-07 |
-| USD/CHF | CHF=X | 0.85 | 0.00 | 0.07% | 2026-12-07 |
-| USD/JPY | JPY=X | 160.89 | -0.05 | -0.03% | 2026-12-07 |
-| DXY | DX-Y.NYB | 105.02 | 0.12 | 0.12% | 2026-12-06 |
-| USD/INR | INR=X | 92.96 | 0.71 | 0.77% | 2026-12-07 |
+| GBP/USD | GBPUSD=X | 1.30 | 0.00 | 0.01% | 2026-12-08 |
+| EUR/USD | EURUSD=X | 1.09 | 0.00 | 0.42% | 2026-12-08 |
+| USD/CHF | CHF=X | 0.85 | -0.00 | -0.07% | 2026-12-08 |
+| USD/JPY | JPY=X | 160.33 | -0.41 | -0.25% | 2026-12-08 |
+| DXY | DX-Y.NYB | 104.72 | -0.18 | -0.17% | 2026-12-07 |
+| USD/INR | INR=X | 92.71 | -0.26 | -0.28% | 2026-12-08 |
 
 ## FII / DII Flow
 
-- FII net: **₹-456.31 Cr**
-- DII net: **₹743.19 Cr**
-- Combined institutional flow: **₹286.88 Cr**
+- FII net: **₹683.64 Cr**
+- DII net: **₹3,344.60 Cr**
+- Combined institutional flow: **₹4,028.24 Cr**
 
 ## Open Interest View
 
 | Index | Spot | PCR | Support | Resistance | Source |
 |---|---:|---:|---:|---:|---|
-| Nifty | 25,699 | 0.90 | 25,000 | 27,000 | nse_nextapi |
-| Bank Nifty | 64,119 | 0.98 | 60,000 | 66,000 | nse_nextapi |
+| Nifty | 25,921 | 1.29 | 25,700 | 26,000 | nse_nextapi |
+| Bank Nifty | 64,266 | 0.94 | 60,000 | 66,000 | nse_nextapi |
 
 ## Sector View
 
 ### Strong Sectors
-- NIFTY IT: 1.94%
-- NIFTY PSU BANK: 1.94%
-- NIFTY PRIVATE BANK: 1.44%
+- NIFTY IT: 4.62%
+- NIFTY PHARMA: 1.66%
+- NIFTY CONSUMER DURABLES: 1.59%
 
 ### Weak Sectors
-- NIFTY CONSUMER DURABLES: -1.20%
-- NIFTY AUTO: -0.62%
-- NIFTY HEALTHCARE INDEX: -0.42%
+- NIFTY REALTY: -2.04%
+- NIFTY PRIVATE BANK: -0.12%
+- NIFTY MEDIA: 0.00%
 
 ## Index Moving Averages & Indicators
 
@@ -169,7 +169,7 @@ Breadth as of 2026-12-04: **19 advancing / 31 declining**, 18 of 50 trading abov
 | HCLTECH | 1,439 | 4.37% | 1.03% | -0.02% | 1,375 | 1,407 | 1,424 | 1,456 | 1,473 | 57.90 | Pivot - R1 |
 | WIPRO | 195.49 | 2.59% | 1.76% | -1.27% | 190.17 | 192.83 | 194.16 | 196.82 | 198.15 | 57.30 | Pivot - R1 |
 | AXISBANK | 1,443 | 2.52% | 4.56% | 17.06% | 1,373 | 1,408 | 1,435 | 1,470 | 1,498 | 67.30 | Pivot - R1 |
-| KOTAKBANK | 529.95 | 2.44% | 5.99% | 14.05% | 503.95 | 516.95 | 527.00 | 540.00 | 550.05 | 73.00 | Pivot - R1 |
+| KOTAKBANK | 529.95 | 2.44% | 5.99% | 14.05% | 503.95 | 516.95 | 527.00 | 540.00 | 550.05 | 73.10 | Pivot - R1 |
 | TECHM | 913.90 | 2.00% | 0.77% | 2.16% | 893.30 | 903.60 | 914.30 | 924.60 | 935.30 | 55.80 | S1 - Pivot |
 | TCS | 2,546 | 1.84% | -1.03% | 1.88% | 2,500 | 2,523 | 2,543 | 2,566 | 2,586 | 56.50 | Pivot - R1 |
 | HINDUNILVR | 2,207 | 1.83% | 4.24% | 12.44% | 2,129 | 2,168 | 2,196 | 2,235 | 2,264 | 70.90 | Pivot - R1 |
@@ -179,7 +179,7 @@ Breadth as of 2026-12-04: **19 advancing / 31 declining**, 18 of 50 trading abov
 | ITC | 302.15 | 1.05% | -0.84% | 10.31% | 294.58 | 298.37 | 301.68 | 305.47 | 308.78 | 60.90 | Pivot - R1 |
 | SBIN | 1,127 | 0.98% | 0.27% | 16.15% | 1,095 | 1,111 | 1,123 | 1,139 | 1,151 | 60.00 | Pivot - R1 |
 | TATASTEEL | 161.90 | 0.56% | -1.24% | -8.27% | 157.73 | 159.81 | 160.86 | 162.94 | 163.99 | 36.30 | Pivot - R1 |
-| ADANIENT | 2,613 | 0.46% | -1.04% | 0.76% | 2,566 | 2,589 | 2,619 | 2,642 | 2,672 | 42.80 | S1 - Pivot |
+| ADANIENT | 2,613 | 0.46% | -1.04% | 0.76% | 2,566 | 2,589 | 2,619 | 2,642 | 2,672 | 42.70 | S1 - Pivot |
 | RELIANCE | 1,342 | 0.44% | -2.97% | 2.58% | 1,313 | 1,327 | 1,337 | 1,351 | 1,361 | 54.10 | Pivot - R1 |
 | CIPLA | 1,470 | 0.41% | 2.09% | 5.23% | 1,434 | 1,452 | 1,466 | 1,484 | 1,498 | 65.80 | Pivot - R1 |
 | NESTLEIND | 1,294 | 0.33% | -1.73% | 3.67% | 1,274 | 1,284 | 1,300 | 1,310 | 1,326 | 50.40 | S1 - Pivot |
@@ -204,7 +204,7 @@ Breadth as of 2026-12-04: **19 advancing / 31 declining**, 18 of 50 trading abov
 | EICHERMOT | 8,100 | -0.88% | 1.21% | 8.87% | 7,995 | 8,048 | 8,108 | 8,160 | 8,220 | 60.80 | S1 - Pivot |
 | APOLLOHOSP | 9,281 | -1.10% | 1.68% | 9.96% | 9,153 | 9,217 | 9,315 | 9,379 | 9,476 | 65.50 | S1 - Pivot |
 | JSWSTEEL | 1,304 | -1.12% | -1.33% | -1.24% | 1,280 | 1,292 | 1,305 | 1,316 | 1,329 | 48.10 | S1 - Pivot |
-| ETERNAL | 371.45 | -1.20% | 2.33% | 6.30% | 367.58 | 369.52 | 372.28 | 374.22 | 376.98 | 58.10 | S1 - Pivot |
+| ETERNAL | 371.45 | -1.20% | 2.33% | 6.30% | 367.58 | 369.52 | 372.28 | 374.22 | 376.98 | 58.00 | S1 - Pivot |
 | POWERGRID | 261.55 | -1.30% | -2.48% | 0.77% | 258.58 | 260.07 | 263.03 | 264.52 | 267.48 | 48.00 | S1 - Pivot |
 | NTPC | 322.00 | -1.32% | 0.70% | 0.14% | 318.30 | 320.15 | 323.25 | 325.10 | 328.20 | 50.50 | S1 - Pivot |
 | SHRIRAMFIN | 903.95 | -1.35% | -2.12% | 2.16% | 874.52 | 889.23 | 902.82 | 917.53 | 931.12 | 40.80 | Pivot - R1 |
@@ -240,79 +240,77 @@ Breadth as of 2026-12-04: **19 advancing / 31 declining**, 18 of 50 trading abov
 
 ## Core Bias Model (5 Factor)
 
-- **Model Bias:** Mild Bearish (**-1** of a possible 6)
-- **Factors scored:** 5 of 5 — 0 bullish, 1 bearish, 4 neutral
+- **Model Bias:** Neutral / Range-bound (**+0.5** of a possible 6)
+- **Factors scored:** 5 of 5 — 1 bullish, 1 bearish, 3 neutral
 - **Confidence:** High
 
 | Factor | Raw | Weight | Weighted | Status | Rule Applied | Reading |
 |---|---:|---:|---:|---|---|---|
 | Trend (DMA) | 0 | x2 | 0 | Neutral | Mixed DMA stack | Stack is not cleanly aligned — spot 25,698.90 · 20DMA 25,462.67 · 50DMA 23,914.04 · 200DMA 24,004.05. |
-| FII / DII flow | 0 | x1.5 | 0 | Neutral | FII seller, DII absorbed it (net >= 0) | DIIs absorbed the FII selling — FII -456.31 Cr, DII +743.19 Cr, net +286.88 Cr (session 2026-12-04). |
+| FII / DII flow | +1 | x1.5 | +1.5 | Bullish | FII net buyer | FIIs bought — FII +683.64 Cr, DII +3,344.60 Cr, net +4,028.24 Cr (session 2026-12-07). |
 | India VIX | 0 | x1 | 0 | Neutral | VIX mid-range for its own regime | India VIX at 15.06 — 60% of its 1y range sits below it (9.15–27.89) — mid-range. |
-| US market | -1 | x1 | -1 | Bearish | S&P 500 or Nasdaq fell 1% or more | US tape closed sharply lower — Nasdaq -2.37% · S&P 500 -1.47%. |
-| Crude oil | 0 | x0.5 | 0 | Neutral | Crude move within +/-2% | Crude move is too small to shift the bias — Crude Oil WTI +1.03% · Brent Oil +1.06%. |
+| US market | -1 | x1 | -1 | Bearish | S&P 500 or Nasdaq fell 1% or more | US tape closed sharply lower — Nasdaq -1.49% · S&P 500 -1.02%. |
+| Crude oil | 0 | x0.5 | 0 | Neutral | Crude down 2%+ but US market is bearish | Crude fell with a weak US tape, so it reads as demand fear rather than relief — Crude Oil WTI -2.29% · Brent Oil -2.18%. |
 
 ## Signal Score Breakdown
 
 | Signal | Score | Status | Reason |
 |---|---:|---|---|
-| GIFT Nifty | 0 | Neutral | GIFT Nifty change: 5.5. |
-| US markets | -1 | Bearish | Average move -1.54% across 3 indices. |
+| GIFT Nifty | 0 | Neutral | GIFT Nifty change: 28.5. |
+| US markets | -1 | Bearish | Average move -1.06% across 3 indices. |
 | Europe markets | 1 | Bullish | Average move 0.21% across 3 indices. |
-| Asia markets | 0 | Neutral | Average move -0.00% across 2 indices. |
-| FII/DII flow | 0 | Neutral | FII net -456.31 Cr, DII net 743.19 Cr, combined 286.88 Cr. |
-| Nifty OI | 1 | Bullish | PCR 0.90, support 25000.0, resistance 27000.0. |
-| Bank Nifty OI | 1 | Bullish | PCR 0.98, support 60000.0, resistance 66000.0. |
-| India VIX | 1 | Bullish | India VIX change -1.92%. |
-| Sector breadth | 1 | Bullish | 9 sectors positive and 5 sectors negative. |
-| Global commodities | -1 | Bearish | Crude/Brent average up 1.05%, which can pressure India inflation and import costs. |
-| Crypto risk appetite | 1 | Bullish | Major crypto basket average move 8.11% across 5 coins. |
-| Currency pressure | -1 | Bearish | DXY/USDINR pressure average 0.44%; rising dollar/rupee pressure is usually negative for India. |
+| Asia markets | 0 | Neutral | Average move -0.11% across 2 indices. |
+| FII/DII flow | 2 | Bullish | FII net 683.64 Cr, DII net 3344.60 Cr, combined 4028.24 Cr. |
+| Nifty OI | 1 | Bullish | PCR 1.29, support 25700.0, resistance 26000.0. |
+| Bank Nifty OI | 1 | Bullish | PCR 0.94, support 60000.0, resistance 66000.0. |
+| India VIX | 0 | Neutral | India VIX change -0.66%. |
+| Sector breadth | 1 | Bullish | 11 sectors positive and 2 sectors negative. |
+| Global commodities | 1 | Bullish | Crude/Brent average down -2.23%, which is supportive for India market sentiment. |
+| Crypto risk appetite | 0 | Neutral | Major crypto basket average move -0.02% across 5 coins. |
+| Currency pressure | 0 | Neutral | DXY/USDINR pressure average -0.22%; rising dollar/rupee pressure is usually negative for India. |
 
 ## Discussion Plan
 
-- Market setup is Mild Bullish. Prefer buy-on-dip only if Nifty sustains above support near 25,000.
+- Market setup is Bullish. Prefer buy-on-dip only if Nifty sustains above support near 25,700.
 - Bank Nifty levels to monitor: support 60,000, resistance 66,000.
 - Avoid aggressive trades in the first 5–10 minutes if opening gap is large.
 - Confirm direction with Nifty/Bank Nifty holding above support or rejecting near resistance.
 
-## Corporate Event Calendar - 07 Dec 2026 (Monday)
+## Corporate Event Calendar - 08 Dec 2026 (Tuesday)
 
-- **Companies with announcements:** 5
+- **Companies with announcements:** 3
 - **Nifty 50 constituents:** 0
-- **Breakdown:** Fund Raising 4 · Other 1
-- **Sectors in focus:** Financials 1 · Healthcare 1 · Materials 1 · Media 1 · Metals 1
+- **Breakdown:** Other 1 · Results 1 · Fund Raising 1
+- **Sectors in focus:** Materials 2 · Consumer 1
 
 | Symbol | Company | Sector | Purpose | Details |
 |---|---|---|---|---|
-| MUFIN | Mufin Green Finance Limited | Financials | Fund Raising | To consider Fund Raising by issuance of listed, secured/unsecured, non-convertible debentures on private placement basis... |
-| FORTIS | Fortis Healthcare Limited | Healthcare | Fund Raising/Other business matters | To consider and approve the Proposal(s) for raising of funds and Issuance of Postal Ballot Notice. |
-| CAMLINFINE | Camlin Fine Sciences Limited | Materials | Fund Raising | To consider Fund Raising by way of issue of any debt securities of the Company subject to regulatory/ statutory and othe... |
-| TIPSFILMS | Tips Films Limited | Media | Voluntary Delisting | To consider the proposal of Voluntary Delisting of Equity Shares of the Company and other incidental matters. |
-| HILTON | Hilton Metal Forging Limited | Metals | Fund Raising | To consider Fund Raising |
+| IXIGO | Le Travenues Technology Limited | Consumer | Other business matters | Meeting of the Board of Directors to, inter alia, consider, discuss and approve the formulation of an Employees Stock Op... |
+| CRYSTALCP | Crystal Crop Protection Limited | Materials | Financial Results | Crystal Crop Protection Limited has informed the stock exchange that the meeting of the Board of Directors of the Compan... |
+| UPL | UPL Limited | Materials | Fund Raising | Board Meeting Intimation for UPL Limited to be held on, Tuesday, December 8, 2026 for issuance of equity shares or any o... |
 
 ## Important Market News
 
-- **Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar** — Economic Times Markets  
-  https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms
-- **Indian equities may rebound in 2027, Nifty 50 seen at 28,500 as earnings growth accelerates: Goldman Sachs** — Economic Times Markets  
-  https://economictimes.indiatimes.com/markets/stocks/news/indian-equities-may-rebound-in-2027-nifty-50-seen-at-28500-as-earnings-growth-accelerates-goldman-sachs/articleshow/136470176.cms
-- **FIIs unlikely to deepen underweight stance on India as crude eases, earnings improve: Madhu Nair** — LiveMint Markets  
-  https://www.livemint.com/market/fiis-unlikely-to-deepen-underweight-stance-on-india-as-crude-eases-earnings-improve-madhu-nair-11796533915044.html
-- **Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues** — LiveMint Markets  
-  https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-7-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11796603620913.html
-- **Week ahead: US Fed meeting, inflation data, crude oil prices and FIIs activity among key market triggers to watch - Upstox** — Google News - Global Markets  
-  https://news.google.com/rss/articles/CBMigAJBVV95cUxPRHlzNk5DQ0dGckdGZlpqX1FhQlZKN2h2Z0ZSY1FqSVh0cE5MZnpBV3laU0xjR3VKNDE1ZlMwaE1jeWZmMllINVhHUlVRMHFTMXRUNnlwMXRVc3N2eENoUUpaaDdlYld2Q2lEYVVzc1loR2JlNXRNMHdCRmlXb1hQOF9tbWVxb2ZnLUI2c0xDbnozTTExMll5Sms3NkZPR2d3MzNCcE1xVlZfVjF1VDZpRXc0NWdycnBVQlMwUlpKMVJxLUhYV3dHX0djTVVoX3BCcExiVU1ZMWJEOXdNZURTbVQ4ZTlLUVhUYlBZc0dRWWoxbU5iaUdtc0dtVUpCMXNY?oc=5
-- **Dalal Street outlook: Fed's rate decision, FII flows and crude oil prices to shape stock market this week - The Times of India** — Google News - Global Markets  
-  https://news.google.com/rss/articles/CBMilwJBVV95cUxPd3dHUnFTc2tFTGg5d1Y2ZjhUVEdZMklpYkJSVXlHUUVBUXBDdnRlWnhERERYVFJpb29fdUVwYVR2ck5Vb1JheFc1MWtxNWJoNmZEM2hueTZ6dU5lRk9LZXRjbU9rVV9yY0FDcDNVQzc4UWlUU3lLbmdrUXpPMGdKd0hwMjZiWXdkX0VaWVhabll4VWo1MVFhVXNwU2tuQVhmU3RfYjdHZVNKdTd5d0NXMDEwamI1WDZZaUdhcTRQUFZxSHR4ejFJNVlpYm1oMlRsMTZuZFdVNDBzdG56X0NCUUVkM3FIWGhWOEFLSVJHWGZRdDN2MmxLdEVpbXBfS1AtSEJ5dnczcXBLX0d3SDNvcWhWaWI0SkXSAZwCQVVfeXFMTWJsaEk2Tjk2eElvLVlDbVNhTUhnVURIQmx5LTdqelJJSlVQVjRwN056U1hGUURSYlRlOV9oc1djRGw2b1psSC12eUhMRVdlQi1KSG5hZTdXOHJ3N0p3SjZKeENTRW5tVDd3d2ZlNVVKcjZGUXl6RDFXY0JFbklmN25ONURabC1MaVBEaXdLUHpSdTNWbDdZYVMtS25QOVRORjlIYk9LTkl1MzBZMzZvVVQzWGlZQXU4ZWhFZnMxaWZXcUpwN0JqbkJWMWszSmY1aUJCWnZQOHZuU1Frb2VhS1VuUlEtUGRTSlEtbzlHQjZGTVBneVBlMnUwSHZIYVJ4MTlvRVhHQ2xIQnNHVEhUQ0pkSjV5ZlpFbUppQ0o?oc=5
-- **Stock market outlook: US Fed meeting to FII flows - 5 factors that will dictate Sensex, Nifty next week** — LiveMint Markets  
-  https://www.livemint.com/market/stock-market-news/stock-market-outlook-us-fed-meeting-to-fii-flows-5-factors-that-will-dictate-sensex-nifty-next-week-11796530116057.html
-- **Stock Market Next Week: Will Sensex and Nifty Rise Further? Fed Meeting, Budget 2027 and Crude Oil in Focus - theopenpress.in** — Google News - India Markets  
-  https://news.google.com/rss/articles/CBMimgFBVV95cUxQUlp0SE9ka1dYSi1ZLW9xWHJVcmxUQlJoQXo0aVdweHNLalpWMFNZeDlGWXloRlZLQXplWnJrR2REX25YZHpiTHNCMllGNXpaNDZaby1ucHc3OHQ3LWswSnQ5VTM0cjRzSWRNdE4yZC1hS3FGbTZHYm0xUDRuZmRKczlIS2d1dG5xcmJvYm9HamhnUmY5TGp6dlNR?oc=5
-- **RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC** — Economic Times Markets  
-  https://economictimes.indiatimes.com/markets/stocks/news/rbi-hikes-rates-opens-corporate-debt-market-to-fpis-7-big-takeaways-from-mpc/slideshow/136452982.cms
-- **FIIs unlikely to deepen underweight stance on India as crude eases, earnings improve: Madhu Nair - Livemint** — Google News - Global Markets  
-  https://news.google.com/rss/articles/CBMi5AFBVV95cUxQVnhoZTlRQ2lCaUJzZmstMFJYY01xMlF1WENGdFlqdmRsUEhwTFdGdi1FRGx0MGhrdmVFQ0pTdThGYmY2Ul81UlNPbU1tVmFhcngzY2RuTll3Vnc2VXItazFnSnpoUFNtR2c2RFRXa2Zack90aHUzZXZtU1ptaFlIaUxjMnY5VzVjS2MyY2licC1rbHZKMFk0SHFqaDZxbjNVT282NmpFMFhiY3JyTnc4eVBGS1VUMzB3YmZnV2NoMWs3dGx4endWR3VjSEFJTnN5cVZUOFdMS2plbVZiaVNxQWhZTDfSAeQBQVVfeXFMUFZ4aGU5UUNpQmlCc2ZrLTBSWGNNcTJRdVhDRnRZanZkbFBIcExXRnYtRURsdDBoa3ZlRUNKU3U4RmJmNlJfNVJTT21NbVZhYXJ4M2Nkbk5Zd1Z3NlVyLWsxZ0p6aFBTbUdnNkRUV2tmWnJPdGh1M2V2bVNabWhZSGlMYzJ2OVc1Y0tjMmNpYnAta2x2SjBZNEhxamg2cW4zVU9vNjZqRTBYYmNyck53OHlQRktVVDMwd2JmZ1djaDFrN3RseHp3Vkd1Y0hBSU5zeXFWVDhXTEtqZW1WYmlTcUFoWUw3?oc=5
+- **Rupee inches higher as Fed rate hike bets cool, traders cite muted flows** — Economic Times Markets  
+  https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-as-fed-rate-hike-bets-cool-traders-cite-muted-flows/articleshow/136516451.cms
+- **Rupee rises 31 paise to 92.72 against US dollar amid stocks rally** — Economic Times Markets  
+  https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-31-paise-to-92-72-against-us-dollar-amid-stocks-rally/articleshow/136526125.cms
+- **India bonds steady as traders await Fed decision** — Economic Times Markets  
+  https://economictimes.indiatimes.com/markets/bonds/india-bonds-steady-as-traders-await-fed-decision/articleshow/136518768.cms
+- **Sensex, Nifty open flat after RBI's 50 bps repo rate hike; Fed decision in focus | Business News - Hindustan Times** — Google News - India Markets  
+  https://news.google.com/rss/articles/CBMi0wFBVV95cUxQQXBOMlhpclc4M040OEo1a0VfM0pqaTVDdjlIRHU0SGdjSDVJSUJIX0ZZMVAxRzBILWV3Z3ZJUTF4SUJzZzBQNHQtbGRZQ2RzNnVWeExWZVhVTzBrMFkybEhkM1c2d25QTHR4d1VQajRNem9tS0Jxc296VERXOTlBZDUxUVdCODZqaUxGUDdJVkdiVWJBREJZTEROa2ExeVdmdW9iQ1pSdmtyWURIakN5YW96cm51dzNlN3ZNalVZNE9aUDJiZDNReWVJTUxVUi1uLWFN0gHYAUFVX3lxTE5MUWdoV2hFbGRuMHYwTEdCV3lQcG0yTmpfRFBuS2wtU2tMUHZpcDNpY0s3cHAyLWREQ1RUcXlPUDA1bjcxZ3F1ZFNrQ3BPTXZBQjR2X3YxaDVvUFNlWFNNYWd2bXE2OVpubjhZT0xod2lJaFp2cDRwd3JvMzUzWjVvVnVpaVU2V1BmbDQwX2NZZVdKMURwN1Bxb1JwZThOTTRLcjExYU1WS1QwUGFhUGN2QkRuaXlMRVVfeWVuRUwwdUg1YUp3T1NaRTNNTUhoVFpDQ0lfU0JxOA?oc=5
+- **Sensex, Nifty open flat with modest gains as investors track global cues, Fed policy decision - bfsi.economictimes.indiatimes.com** — Google News - India Markets  
+  https://news.google.com/rss/articles/CBMi5wFBVV95cUxPQnc1N09VZWdLTTFDYlhvTWVtQkJQUWo3R0Vna2pVWk5IdEFCTHlpMXV0dVNVcnFiTnZaaWNnMjU3QUY1R052cm5UUkp0dE41ako0dFZOeHpoWUZlMUZ2NU9JS1djTEF2YzhCSzZuWnQzZDJiWWJGN0tDcUdRWnJTYUExM3dxa3BWczZBX0Y2cnY2cmQ1ZmNnRzdlS0RNNERZWVVLU3lkaHFsYzYyU1FnYjVkLTU2T2JaaUpHSE1YT2NiZGxhaVdua1VUdmVuWngwemJzYmgxSlh0MFBFNDhkUGlxU29LcnfSAewBQVVfeXFMT1JlVFJIb3Nsa0NCSHpqT1hFZzNfTTlCY3RPS0ZJWGtMTzhma3BWWTNiMEhwYkw4bGNMZ05xWHBGblJKckxiZWdkVk1CNTFNRzhXVlVYZzQ1T1JmN0ZJbnNqNDZFYVZiX2YxZXN4QkV6anVrY2cycjd3RDNETXhfa0xTR3JRbEJVNGlvUEdVMWFKN2Q2VnJYZEZ3Y0pfXy1lWk9hSGdNWEZLS3hiZ0dFSVZ4VUdZV3Z6SVBhdWZ3cXRCaU1HYi1BcGZEdnpQVHAyVG52NXNQeWRUSUYxYlpkRTNuYUI1bkdlRUdSOTI?oc=5
+- **Indian Rupee trades higher against US Dollar at start of Fed’s policy week - www.tmgm.com** — Google News - Global Markets  
+  https://news.google.com/rss/articles/CBMi1gFBVV95cUxNaGJ4NGNNNS1JczI0cW1GYzh2eWFsUHk3SEdNalNwVnlObXl3MkFnZk5CVmRnUTlqN056S2FDTXBHbUFBY2ZrTFVpeDFLb3FlQlhmQXl4d3NEb2VyRVAtOGVnXzJrdUZVdjBPeXFLYkxIaVBNX0dCaTQyUzZNakRkQUgxeVVFRmVJTHlsRUdZY0I1WEh0anNBM3g1SUs1SnNCdERpd09EWkNOMHA0VXFXdllpNW9Qa3V4ekU5X3VYS2c3cExlSC02SjhrRXJMSGV2ekNnd0hR?oc=5
+- **Dollar stands tall as traders turn to the Fed** — Economic Times Markets  
+  https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-stands-tall-as-traders-turn-to-the-fed/articleshow/136512361.cms
+- **Sensex rises 0.52% as RBI hike lifts banks, Nifty gains - Multibagg AI** — Google News - India Markets  
+  https://news.google.com/rss/articles/CBMioAFBVV95cUxPX3gxY1BCNWk2aWtkZlp0Uk1BdmNkTUNDd25iOFBLYkQxczJYU3FIRHdIV1M2SjJRSzdpOUV3RUoycFVBOUM1cjUyQkU2UlJiSmlKbEVHQVlFRXRnbTdvYjhtZENTblZiSGFhNWxjby1IRFVIdlBWeXpOSW93ajllbFlIeXJ4RFl2emJqSkE5M3hwT2ZXNTEwSXdFZC1SU3Rm?oc=5
+- **India bonds seen rising as Treasury yields dip on weak US data** — Economic Times Markets  
+  https://economictimes.indiatimes.com/markets/bonds/india-bonds-seen-rising-as-treasury-yields-dip-on-weak-us-data/articleshow/136518040.cms
+- **India bonds track Treasuries higher, RBI cash infusion bets rise** — Economic Times Markets  
+  https://economictimes.indiatimes.com/markets/bonds/india-bonds-track-treasuries-higher-rbi-cash-infusion-bets-rise/articleshow/136529800.cms
 
 ---
 This report is generated automatically for pre-market discussion. It is not financial advice.
