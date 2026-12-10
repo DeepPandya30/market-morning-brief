@@ -458,5 +458,6 @@
     "spr_stocks": 270.458,
     "spr_change": -3.007
   },
-  "from_cache": false
+  "from_cache": true,
+  "cache_reason": "403 Client Error: Forbidden for url: https://ir.eia.gov/wpsr/table9.csv"
 }
