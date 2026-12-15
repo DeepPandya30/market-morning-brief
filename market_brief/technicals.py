@@ -241,8 +241,171 @@ def _breadth(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def fetch_index_technicals(warnings: list[str]) -> dict[str, Any]:
-    """Moving averages, oscillators and chart series for Nifty and Bank Nifty."""
+# NSE's previousClose must equal Yahoo's last close (both carry the official
+# NSE close, so they agree to rounding) before an NSE bar is spliced on.
+# Otherwise more than one session is missing and appending one bar would
+# silently skip a day. A percentage tolerance is not safe: a flat session
+# (+0.04%) would pass it.
+_SPLICE_TOLERANCE_ABS = 0.006
+_SPLICE_TOLERANCE_REL = 1e-5
+# Calendar days the NSE session may be ahead of Yahoo's last bar (covers a
+# weekend plus a two-day holiday).
+_SPLICE_MAX_GAP_DAYS = 6
+
+
+def _missing_nse_session(
+    last_date: Any,
+    last_close: float,
+    label: str,
+    nse_indices: dict[str, Any] | None,
+    warnings: list[str],
+    context: str,
+) -> tuple[pd.Timestamp, dict[str, Any]] | None:
+    """The NSE session bar Yahoo's daily history is missing, if exactly one is.
+
+    Around 07:50 IST Yahoo's daily candles for NSE indices often lack the
+    previous session even though NSE (and Yahoo itself, a few hours later)
+    has it, which left the technicals and VIX regime one session stale on
+    most mornings. NSE allIndices carries that session's OHLC.
+    """
+    if not nse_indices:
+        return None
+    session = nse_indices.get("session_date")
+    row = next(
+        (r for r in nse_indices.get("indices") or [] if str(r.get("name", "")).upper() == label.upper()),
+        None,
+    )
+    if not session or not row:
+        return None
+
+    session_ts = pd.Timestamp(session)
+    last_ts = pd.Timestamp(last_date).tz_localize(None).normalize()
+    if session_ts <= last_ts:
+        return None
+
+    values = [row.get(key) for key in ("open", "high", "low", "last", "prev_close")]
+    if any(v is None or not v > 0 for v in values):
+        warnings.append(f"{context}: Yahoo stops at {last_ts.date()}, NSE {session} bar incomplete — not filled")
+        return None
+    prev_close = row["prev_close"]
+    gap_days = (session_ts - last_ts).days
+    tolerance = max(_SPLICE_TOLERANCE_ABS, abs(last_close) * _SPLICE_TOLERANCE_REL)
+    if gap_days > _SPLICE_MAX_GAP_DAYS or abs(prev_close - last_close) > tolerance:
+        warnings.append(
+            f"{context}: Yahoo stops at {last_ts.date()} (close {last_close:.2f}) but NSE's {session} "
+            f"bar follows a close of {prev_close:.2f} — more than one session missing, not filled"
+        )
+        return None
+    return session_ts, row
+
+
+def _naive_dates(index: pd.Index) -> pd.DatetimeIndex:
+    index = pd.DatetimeIndex(index)
+    if index.tz is not None:
+        index = index.tz_localize(None)
+    return index.normalize()
+
+
+def _nse_bars(rows: list[tuple[pd.Timestamp, dict[str, float]]], like: pd.DataFrame) -> pd.DataFrame:
+    """NSE bars as a frame with `like`'s columns, timezone and index name."""
+    stamps = [ts.tz_localize(like.index.tz) if like.index.tz is not None else ts for ts, _ in rows]
+    values = [
+        {"Open": b["open"], "High": b["high"], "Low": b["low"], "Close": b["close"], "Adj Close": b["close"]}
+        for _, b in rows
+    ]
+    frame = pd.DataFrame(values, index=pd.DatetimeIndex(stamps, name=like.index.name))
+    return frame.reindex(columns=like.columns)
+
+
+# Yahoo and NSE closes agree to rounding (checked over two years: max 0.005).
+# A larger gap on any shared day means the feeds disagree, and mixing them
+# would be worse than either alone.
+_HISTORY_MATCH_ABS = 0.02
+_HISTORY_MATCH_REL = 2e-5
+_HISTORY_MIN_OVERLAP = 20
+
+
+def _merge_nse_history(
+    frame: pd.DataFrame, history: list[dict[str, Any]] | None, context: str, warnings: list[str]
+) -> tuple[pd.DataFrame, list[str]]:
+    """Insert NSE sessions Yahoo lacks: special sessions and a late last bar."""
+    if not history:
+        return frame, []
+    hist = pd.DataFrame(history)
+    hist.index = pd.DatetimeIndex(pd.to_datetime(hist["date"]))
+    yahoo_dates = _naive_dates(frame.index)
+    common = hist.index.intersection(yahoo_dates)
+    if len(common) < _HISTORY_MIN_OVERLAP:
+        warnings.append(f"{context}: NSE history overlaps Yahoo on only {len(common)} days — not merged")
+        return frame, []
+
+    yahoo_close = pd.Series(frame["Close"].to_numpy(dtype=float), index=yahoo_dates).loc[common]
+    nse_close = hist.loc[common, "close"].astype(float)
+    tolerance = (nse_close.abs() * _HISTORY_MATCH_REL).clip(lower=_HISTORY_MATCH_ABS)
+    mismatched = common[((yahoo_close - nse_close).abs() > tolerance).to_numpy()]
+    if len(mismatched):
+        day = mismatched[-1]
+        warnings.append(
+            f"{context}: Yahoo and NSE closes disagree on {len(mismatched)} day(s), e.g. {day.date()} "
+            f"(Yahoo {yahoo_close.loc[day]:.2f}, NSE {nse_close.loc[day]:.2f}) — NSE history not merged"
+        )
+        return frame, []
+
+    missing = hist.index.difference(yahoo_dates)
+    missing = missing[missing > yahoo_dates[0]]
+    if not len(missing):
+        return frame, []
+    bars = _nse_bars([(ts, hist.loc[ts].to_dict()) for ts in missing], frame)
+    return pd.concat([frame, bars]).sort_index(), [ts.date().isoformat() for ts in missing]
+
+
+def _fill_from_nse(
+    frame: pd.DataFrame,
+    label: str,
+    nse_indices: dict[str, Any] | None,
+    nse_history: list[dict[str, Any]] | None,
+    warnings: list[str],
+    context: str,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Complete Yahoo's daily history from NSE.
+
+    First official NSE history (special sessions, and usually the late last
+    bar); then, if the latest session is still missing, the allIndices bar.
+    Returns the frame and provenance for the payload.
+    """
+    yahoo_dates = set(_naive_dates(frame.index))
+    frame, added = _merge_nse_history(frame, nse_history, context, warnings)
+
+    found = _missing_nse_session(
+        frame.index[-1], float(frame["Close"].iloc[-1]), label, nse_indices, warnings, context
+    )
+    if found is not None:
+        session_ts, row = found
+        bar = {"open": row["open"], "high": row["high"], "low": row["low"], "close": row["last"]}
+        frame = pd.concat([frame, _nse_bars([(session_ts, bar)], frame)])
+        added.append(session_ts.date().isoformat())
+
+    last = _naive_dates(frame.index[-1:])[0]
+    if last not in yahoo_dates:
+        warnings.append(
+            f"{context}: Yahoo had no {last.date()} bar yet — latest session taken from NSE"
+        )
+    return frame, {
+        "last_bar_source": "yahoo" if last in yahoo_dates else "nse",
+        "nse_filled_dates": added,
+    }
+
+
+def fetch_index_technicals(
+    warnings: list[str],
+    nse_indices: dict[str, Any] | None = None,
+    nse_history: dict[str, list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    """Moving averages, oscillators and chart series for Nifty and Bank Nifty.
+
+    nse_indices (fetch_nse_indices) and nse_history (fetch_nse_index_history per
+    label) complete Yahoo's history where it lacks NSE sessions.
+    """
     result: dict[str, Any] = {}
     tickers = list(INDEX_TECHNICAL_TICKERS.values())
 
@@ -257,7 +420,11 @@ def fetch_index_technicals(warnings: list[str]) -> dict[str, Any]:
         if sub is None or len(sub) < 30:
             warnings.append(f"index_technicals_{label}: insufficient history for {ticker}")
             continue
+        sub, provenance = _fill_from_nse(
+            sub, label, nse_indices, (nse_history or {}).get(label), warnings, f"index_technicals_{label}"
+        )
         result[label] = _index_snapshot(label, ticker, sub)
+        result[label].update(provenance)
     return result
 
 
@@ -427,7 +594,11 @@ def _chart_series(
     return series
 
 
-def fetch_vix_regime(warnings: list[str]) -> dict[str, Any]:
+def fetch_vix_regime(
+    warnings: list[str],
+    nse_indices: dict[str, Any] | None = None,
+    nse_history: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     """India VIX today against its own trailing range.
 
     A fixed "VIX < 15" threshold is a constant in a low-volatility regime, so the
@@ -459,6 +630,11 @@ def fetch_vix_regime(warnings: list[str]) -> dict[str, Any]:
         warnings.append(f"vix_regime: only {len(closes)} sessions of India VIX history")
         return {}
 
+    completed, provenance = _fill_from_nse(
+        closes.to_frame("Close"), "INDIA VIX", nse_indices, nse_history, warnings, "vix_regime"
+    )
+    closes = completed["Close"]
+
     level = float(closes.iloc[-1])
     percentile = float((closes <= level).sum()) / len(closes) * 100
     return {
@@ -471,4 +647,5 @@ def fetch_vix_regime(warnings: list[str]) -> dict[str, Any]:
         "median": _round(closes.median()),
         "sessions": int(len(closes)),
         "lookback": INDIA_VIX_LOOKBACK,
+        **provenance,
     }

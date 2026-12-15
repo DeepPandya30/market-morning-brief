@@ -8,7 +8,8 @@ from datetime import datetime
 from typing import Any
 import feedparser
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from urllib.parse import quote
 
 import pandas as pd
 import requests
@@ -26,10 +27,14 @@ from .config import (
     GIFT_NIFTY_MAX_AGE_HOURS,
     GIFT_NIFTY_URL,
     GLOBAL_MARKET_TICKERS,
+    INDEX_TECHNICAL_TICKERS,
     NIFTY50_CONSTITUENTS,
     NG_STORAGE_CACHE_NAME,
     NEWS_USER_AGENT,
     NSE_ENDPOINTS,
+    NSE_HISTORY_CHUNK_DAYS,
+    NSE_HISTORY_DAYS_INDEX,
+    NSE_HISTORY_DAYS_VIX,
     OPTION_CHAIN_REFERERS,
     PETROLEUM_CACHE_NAME,
     PROCESSED_DIR,
@@ -159,6 +164,12 @@ def fetch_nse_indices(client: NSEClient, warnings: list[str]) -> dict[str, Any]:
             "last": last,
             "change": change,
             "change_pct": change_pct,
+            # Full session OHLC, so the Yahoo-based technicals can be completed
+            # when Yahoo's daily history has not caught up (see technicals.py).
+            "open": to_float(item.get("open")),
+            "high": to_float(item.get("high")),
+            "low": to_float(item.get("low")),
+            "prev_close": to_float(item.get("previousClose")),
         }
         rows.append(row)
 
@@ -176,12 +187,68 @@ def fetch_nse_indices(client: NSEClient, warnings: list[str]) -> dict[str, Any]:
             result["sectors"].append(row)
 
     result["indices"] = rows
+    result["session_date"] = _nse_session_date(raw.get("timestamp") if isinstance(raw, dict) else None)
     result["sectors"] = sorted(
         result["sectors"],
         key=lambda x: x["change_pct"] if x.get("change_pct") is not None else -999999,
         reverse=True,
     )
     return result
+
+
+def _nse_session_date(stamp: Any) -> str | None:
+    """ISO date of the session allIndices describes, from e.g. '15-Dec-2026 15:40'."""
+    if not isinstance(stamp, str):
+        return None
+    try:
+        return datetime.strptime(stamp.strip().split()[0], "%d-%b-%Y").date().isoformat()
+    except (ValueError, IndexError):
+        return None
+
+
+def fetch_nse_index_history(
+    client: NSEClient, index: str, days: int, warnings: list[str]
+) -> list[dict[str, Any]]:
+    """Official NSE daily OHLC for one index over the last `days` calendar days.
+
+    Oldest first. Returns [] (with a warning) if any chunk fails, so callers
+    never mistake a partial window for a complete one.
+    """
+    end = now_ist().date()
+    start = end - timedelta(days=days)
+    rows: dict[str, dict[str, Any]] = {}
+    chunk_start = start
+    while chunk_start <= end:
+        chunk_end = min(chunk_start + timedelta(days=NSE_HISTORY_CHUNK_DAYS - 1), end)
+        url = NSE_ENDPOINTS["index_history"].format(
+            index=quote(index),
+            from_date=chunk_start.strftime("%d-%m-%Y"),
+            to_date=chunk_end.strftime("%d-%m-%Y"),
+        )
+        try:
+            payload = client.get_json(url, referer="https://www.nseindia.com/reports-indices-historical-index-data")
+            data = payload.get("data") if isinstance(payload, dict) else None
+            if not isinstance(data, list):
+                raise ValueError("unexpected payload")
+        except Exception as exc:
+            warnings.append(f"nse_history_{index}: {exc}")
+            return []
+        for item in data:
+            try:
+                day = datetime.strptime(str(item["EOD_TIMESTAMP"]), "%d-%b-%Y").date().isoformat()
+            except (KeyError, ValueError):
+                continue
+            bar = {
+                "date": day,
+                "open": to_float(item.get("EOD_OPEN_INDEX_VAL")),
+                "high": to_float(item.get("EOD_HIGH_INDEX_VAL")),
+                "low": to_float(item.get("EOD_LOW_INDEX_VAL")),
+                "close": to_float(item.get("EOD_CLOSE_INDEX_VAL")),
+            }
+            if all(bar[k] is not None and bar[k] > 0 for k in ("open", "high", "low", "close")):
+                rows[day] = bar
+        chunk_start = chunk_end + timedelta(days=1)
+    return [rows[day] for day in sorted(rows)]
 
 
 _NEXT_DATA_RE = re.compile(
@@ -820,8 +887,22 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
     nifty_options = fetch_option_chain(client, "NIFTY", warnings, nse_indices.get("nifty_spot"))
     banknifty_options = fetch_option_chain(client, "BANKNIFTY", warnings, nse_indices.get("banknifty_spot"))
     nifty50 = fetch_nifty50_pivots(warnings)
-    index_technicals = fetch_index_technicals(warnings)
-    vix_regime = fetch_vix_regime(warnings)
+    # Not stored in the bundle: only used to complete Yahoo's index history.
+    nse_history = {
+        label: fetch_nse_index_history(client, label, NSE_HISTORY_DAYS_INDEX, warnings)
+        for label in INDEX_TECHNICAL_TICKERS
+    }
+    nse_history["INDIA VIX"] = fetch_nse_index_history(client, "INDIA VIX", NSE_HISTORY_DAYS_VIX, warnings)
+    index_technicals = fetch_index_technicals(warnings, nse_indices, nse_history)
+    vix_regime = fetch_vix_regime(warnings, nse_indices, nse_history.get("INDIA VIX"))
+    session_date = nse_indices.get("session_date")
+    if session_date and nifty50.get("as_of") and nifty50["as_of"] < session_date:
+        # NSE's per-stock endpoint is blocked from CI, so there is no second
+        # source to complete these from; say so instead of passing them off.
+        warnings.append(
+            f"nifty50_pivots: Yahoo's latest constituent bar is {nifty50['as_of']}, "
+            f"behind NSE's {session_date} session — pivots are one session old"
+        )
     event_calendar = fetch_event_calendar(client, warnings, event_date)
     # Weekly, not daily: EIA publishes Thursday 20:00 IST, so most mornings
     # this re-reads the same release. Cached so a failed fetch keeps the
