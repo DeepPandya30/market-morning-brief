@@ -342,3 +342,18 @@ jobs:
             echo "::error::Could not push the updated dashboard after 3 attempts"
             exit 1
           fi
+
+      - name: Email run status
+        # Every run that publishes, plus any run that fails (a broken relay
+        # chain means no report). Sleeping relay links and skips stay silent.
+        # Needs MAIL_USERNAME / MAIL_PASSWORD / MAIL_TO secrets; without them
+        # the status is only printed here. Never fails the job.
+        if: always() && (steps.recheck.outputs.should_run == 'true' || failure())
+        continue-on-error: true
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+        run: python3 scripts/report_status.py report --run-status "${{ job.status }}"

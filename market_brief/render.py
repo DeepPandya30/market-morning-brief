@@ -4036,6 +4036,37 @@ document.getElementById('gasCsv')?.addEventListener('click', downloadGasCsv);
 ['technicalIndex','technicalMaOverlay'].forEach(id => document.getElementById(id)?.addEventListener('change', renderTechnicals));
 ['fnoCategory','fnoSort','fnoFlags'].forEach(id => document.getElementById(id)?.addEventListener('change', renderFno));
 document.getElementById('fnoSearch')?.addEventListener('input', renderFno);
+// Auto-update: GitHub Pages lets browsers reuse a page for 10+ minutes, and an
+// open tab never reloads by itself. The workflow stamps the same build time
+// into this page's <meta name="dashboard-build-time"> and into build_info.json,
+// so a fresh (uncached) build_info.json that disagrees means a newer report.
+(function autoUpdate() {
+  const meta = document.querySelector('meta[name="dashboard-build-time"]');
+  if (!meta || location.protocol === 'file:') return;
+  const mine = meta.getAttribute('content');
+  let reloading = false;
+  async function check() {
+    if (reloading || document.hidden) return;
+    try {
+      const res = await fetch('build_info.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const info = await res.json();
+      if (info.generated_at && info.generated_at !== mine) {
+        const url = new URL(location.href);
+        const target = String(info.generated_at_iso || info.generated_at);
+        // Already tried this build's URL and still got the old page (CDN not
+        // caught up yet): wait for the next check instead of looping.
+        if (url.searchParams.get('v') === target) return;
+        reloading = true;
+        url.searchParams.set('v', target);
+        location.replace(url.toString());
+      }
+    } catch (e) { /* offline or blocked: keep showing this build */ }
+  }
+  check();
+  setInterval(check, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
 document.getElementById('signalStatusFilter').addEventListener('change', renderSignals);
 document.getElementById('pcrWindow')?.addEventListener('change', renderPcrRolling);
 document.getElementById('flowRangeFilter')?.addEventListener('change', drawFlowHistory);
