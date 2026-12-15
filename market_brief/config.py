@@ -74,7 +74,27 @@ SECTOR_KEYWORDS = {
 INDEX_TECHNICAL_TICKERS = {
     "NIFTY 50": "^NSEI",
     "NIFTY BANK": "^NSEBANK",
+    "SENSEX": "^BSESN",
 }
+# Indices NSE does not publish. They get no NSE history/allIndices completion
+# (BSE's API refuses automated clients), so a late Yahoo bar is only flagged.
+BSE_INDICES = frozenset({"SENSEX"})
+
+# F&O positioning (derivatives.py), all from nsearchives.
+# UDiFF F&O bhavcopy: every contract's close, previous close, OI and OI change.
+FO_BHAVCOPY_URL = "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{yyyymmdd}_F_0000.csv.zip"
+# Securities in the F&O ban period for the next trade date.
+FO_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
+# Market-wide position limit usage per stock, as of a session.
+FO_MWPL_URL = "https://nsearchives.nseindia.com/archives/nsccl/mwpl/combineoi_{ddmmyyyy}.zip"
+# Sessions to walk back looking for the latest published bhavcopy.
+FO_LOOKBACK_DAYS = 7
+# NSE bans a stock at 95% of MWPL and lifts it below 80%; flag from 80%.
+FO_NEAR_BAN_PCT = 80.0
+# A trade idea needs a real move behind it, not a rounding-level wiggle.
+FO_IDEA_MIN_PRICE_PCT = 0.5
+FO_IDEA_MIN_OI_PCT = 2.0
+FO_IDEA_COUNT = 8
 
 # Moving averages plotted on the index technical charts and summarised in the
 # MA table. Anything longer than the fetched history is reported as N/A.

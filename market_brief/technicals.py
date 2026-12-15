@@ -15,6 +15,7 @@ import pandas as pd
 import yfinance as yf
 
 from .config import (
+    BSE_INDICES,
     INDEX_SERIES_BARS,
     INDEX_TECHNICAL_TICKERS,
     INDIA_VIX_LOOKBACK,
@@ -425,6 +426,15 @@ def fetch_index_technicals(
         )
         result[label] = _index_snapshot(label, ticker, sub)
         result[label].update(provenance)
+        session = (nse_indices or {}).get("session_date")
+        if label in BSE_INDICES and session and result[label]["date"] < session:
+            # No second source for BSE indices: say it is late rather than
+            # leave it looking as current as the NSE indices beside it.
+            result[label]["behind_session"] = session
+            warnings.append(
+                f"index_technicals_{label}: Yahoo's latest bar is {result[label]['date']}, "
+                f"behind the {session} session — no BSE source to complete it"
+            )
     return result
 
 

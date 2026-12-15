@@ -123,6 +123,8 @@ def render_markdown(context: dict[str, Any]) -> str:
     lines.append("")
     lines.extend(_nifty50_markdown(data.get("nifty50", {})))
     lines.append("")
+    lines.extend(_fo_markdown(data.get("fo_positioning") or {}))
+    lines.append("")
     lines.extend(_core_model_markdown(score.get("core_model") or {}))
     lines.append("## Signal Score Breakdown")
     lines.append("")
@@ -803,6 +805,15 @@ h1 { position: relative; }
     .breadth-bar .dec { background: var(--bad); }
     .breadth-bar .unc { background: var(--neutral); }
 
+    /* F&O positioning */
+    .fno-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+    .chip { padding: 5px 11px; border-radius: 999px; font-weight: 600; font-size: 13px; border: 1px solid var(--border); }
+    .chip.ban { background: rgba(239,68,68,.14); color: #ef4444; border-color: rgba(239,68,68,.35); }
+    .chip.warn { background: rgba(245,158,11,.14); color: #d97706; border-color: rgba(245,158,11,.35); }
+    .fno-flag { font-size: 11px; font-weight: 700; margin-left: 6px; padding: 1px 6px; border-radius: 6px; }
+    .fno-flag.ban { background: rgba(239,68,68,.16); color: #ef4444; }
+    .fno-flag.warn { background: rgba(245,158,11,.16); color: #d97706; }
     /* Index technicals */
     .tech-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; margin-bottom: 6px; }
     .tech-head .tv { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
@@ -864,6 +875,7 @@ h1 { position: relative; }
     <button class="tab-btn" data-tab="sectors">Sectors</button>
     <button class="tab-btn" data-tab="nifty50">Nifty 50</button>
     <button class="tab-btn" data-tab="technicals">Technicals</button>
+    <button class="tab-btn" data-tab="fno">F&amp;O / OI</button>
     <button class="tab-btn" data-tab="signals">Signals</button>
     <button class="tab-btn" data-tab="history">History</button>
     <button class="tab-btn" data-tab="news">News</button>
@@ -1258,6 +1270,73 @@ h1 { position: relative; }
           <tbody id="indexPivotRows"></tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section id="fno" class="panel">
+    <div id="fnoNotice"></div>
+    <div class="fno-grid">
+      <div class="card">
+        <div class="card-head"><h2>⛔ F&amp;O Ban List</h2><span id="fnoBanDate" class="badge info">—</span></div>
+        <p class="small muted" style="margin:0 0 6px">No fresh F&amp;O positions allowed in these stocks today; only existing positions can be reduced.</p>
+        <div id="fnoBan" class="chip-row"></div>
+        <h3 class="section-title" style="margin-top:14px">⚠️ Near ban <span class="muted" style="font-size:13px;font-weight:500">· ≥ <span id="fnoNearPct">80</span>% of MWPL used (ban at 95%)</span></h3>
+        <div id="fnoNearBan" class="chip-row"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>📈 Index Futures Positioning</h2><span id="fnoSession" class="badge info">—</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Index</th><th>Buildup</th><th>Fut %</th><th>OI chg %</th><th>OI</th></tr></thead>
+          <tbody id="fnoIndexRows"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="fno-grid" style="margin-top:16px">
+      <div class="card">
+        <div class="card-head"><h2>🟢 Bullish ideas · Long buildup</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Stock</th><th>Fut %</th><th>OI chg %</th><th>Fut close</th><th>MWPL %</th></tr></thead>
+          <tbody id="fnoBullish"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>🔴 Bearish ideas · Short buildup</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Stock</th><th>Fut %</th><th>OI chg %</th><th>Fut close</th><th>MWPL %</th></tr></thead>
+          <tbody id="fnoBearish"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="small muted" id="fnoCriteria" style="margin:8px 2px 0"></p>
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><h2>📊 Stock OI Buildup</h2><span id="fnoCounts" class="badge info">—</span></div>
+      <div class="controls">
+        <input id="fnoSearch" placeholder="Search symbol..." />
+        <select id="fnoCategory">
+          <option value="All">All buildups</option>
+          <option>Long buildup</option>
+          <option>Short buildup</option>
+          <option>Short covering</option>
+          <option>Long unwinding</option>
+        </select>
+        <select id="fnoSort">
+          <option value="oi_pct_desc">OI change % high to low</option>
+          <option value="oi_pct_asc">OI change % low to high</option>
+          <option value="price_pct_desc">Fut % high to low</option>
+          <option value="price_pct_asc">Fut % low to high</option>
+          <option value="mwpl_pct_desc">MWPL used high to low</option>
+          <option value="turnover_cr_desc">Futures turnover high to low</option>
+        </select>
+        <select id="fnoFlags">
+          <option value="All">All stocks</option>
+          <option value="tradable">Exclude banned</option>
+          <option value="flagged">Banned or near ban only</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Stock</th><th>Buildup</th><th>Fut close</th><th>Fut %</th><th>OI</th><th>OI chg</th><th>OI chg %</th><th>MWPL %</th><th>Fut turnover (₹ Cr)</th></tr></thead>
+        <tbody id="fnoRows"></tbody>
+      </table></div>
     </div>
   </section>
 
@@ -1899,7 +1978,7 @@ function renderTechnicals() {
   }
 
   if (asOf) {
-    asOf.textContent = `As of ${snap.date || 'N/A'}${snap.last_bar_source === 'nse' ? ' · last bar from NSE' : ''}`;
+    asOf.textContent = `As of ${snap.date || 'N/A'}${snap.last_bar_source === 'nse' ? ' · last bar from NSE' : ''}${snap.behind_session ? ' · one session behind' : ''}`;
     asOf.title = snap.last_bar_source === 'nse' ? 'Yahoo had not published this session yet; its OHLC was taken from NSE allIndices.' : '';
   }
   if (trend) {
@@ -1950,6 +2029,72 @@ function renderTechnicals() {
   drawMacdChart(snap);
   renderIndexPivots();
 }
+function fnoData() { return APP.data.fo_positioning || {}; }
+function buildupTone(cat) {
+  return { 'Long buildup': 'good', 'Short covering': 'good', 'Short buildup': 'bad', 'Long unwinding': 'bad' }[cat] || 'neutral';
+}
+function fnoFlags(r) {
+  if (r.banned) return '<span class="fno-flag ban">BAN</span>';
+  if (r.near_ban) return '<span class="fno-flag warn">NEAR BAN</span>';
+  return '';
+}
+function fnoPct(v) {
+  const n = Number(v);
+  if (v === null || v === undefined || !Number.isFinite(n)) return 'N/A';
+  return `<span class="${signedClass(n)}">${n > 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+}
+function fnoIdeaRows(rows) {
+  if (!rows || !rows.length) return '<tr><td colspan="5" class="muted">No stock met the criteria this session.</td></tr>';
+  return rows.map(r => `<tr><td><b>${escapeHtml(r.symbol)}</b>${fnoFlags(r)}</td><td>${fnoPct(r.price_pct)}</td><td>${fnoPct(r.oi_pct)}</td><td>${num(r.fut_close)}</td><td>${r.mwpl_pct == null ? 'N/A' : Number(r.mwpl_pct).toFixed(1) + '%'}</td></tr>`).join('');
+}
+function renderFno() {
+  const d = fnoData();
+  const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  const ban = d.ban || {};
+  set('fnoBanDate', ban.trade_date ? `Trade date ${escapeHtml(ban.trade_date)}` : 'Not available');
+  set('fnoBan', (ban.symbols || []).length
+    ? ban.symbols.map(s => `<span class="chip ban">${escapeHtml(s)}</span>`).join('')
+    : `<span class="muted">${ban.trade_date ? 'No stocks in ban today.' : 'Ban list not fetched in this run.'}</span>`);
+  set('fnoNearPct', escapeHtml((d.criteria || {}).near_ban_pct ?? 80));
+  set('fnoNearBan', (d.near_ban || []).length
+    ? d.near_ban.map(r => `<span class="chip warn" title="Limit for next day: ${escapeHtml(r.limit_next_day || 'N/A')}">${escapeHtml(r.symbol)} · ${Number(r.mwpl_pct).toFixed(1)}%</span>`).join('')
+    : '<span class="muted">None.</span>');
+  set('fnoSession', d.session_date ? `Session ${escapeHtml(d.session_date)}` : 'No data');
+  set('fnoNotice', d.expiry_day
+    ? '<div class="card" style="border-color:#d97706"><b>Expiry session.</b> Contracts expired on this day, so OI changes are distorted by expiry and rollover; read buildups with caution.</div>'
+    : '');
+  set('fnoIndexRows', (d.index_rows || []).map(r => `<tr><td><b>${escapeHtml(r.symbol)}</b></td><td><span class="badge ${buildupTone(r.category)}">${escapeHtml(r.category)}</span></td><td>${fnoPct(r.price_pct)}</td><td>${fnoPct(r.oi_pct)}</td><td>${num(r.oi)}</td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted">No index futures data.</td></tr>');
+  const ideas = d.ideas || {};
+  set('fnoBullish', fnoIdeaRows(ideas.bullish));
+  set('fnoBearish', fnoIdeaRows(ideas.bearish));
+  const c = d.criteria || {};
+  set('fnoCriteria', d.session_date
+    ? `Ideas: stocks with fresh positions in the ${escapeHtml(d.session_date)} session — futures moved at least ${c.min_price_pct}% and total futures OI (all expiries) grew at least ${c.min_oi_pct}%, ranked by OI growth. Banned stocks are excluded. Positioning, not a recommendation: confirm with price action at the open.`
+    : '');
+  const counts = d.counts || {};
+  set('fnoCounts', d.session_date ? `${counts['Long buildup'] || 0} LB · ${counts['Short buildup'] || 0} SB · ${counts['Short covering'] || 0} SC · ${counts['Long unwinding'] || 0} LU` : '—');
+
+  const q = (document.getElementById('fnoSearch')?.value || '').trim().toUpperCase();
+  const cat = document.getElementById('fnoCategory')?.value || 'All';
+  const flags = document.getElementById('fnoFlags')?.value || 'All';
+  const sort = document.getElementById('fnoSort')?.value || 'oi_pct_desc';
+  let rows = [...(d.rows || [])];
+  if (q) rows = rows.filter(r => r.symbol.includes(q));
+  if (cat !== 'All') rows = rows.filter(r => r.category === cat);
+  if (flags === 'tradable') rows = rows.filter(r => !r.banned);
+  if (flags === 'flagged') rows = rows.filter(r => r.banned || r.near_ban);
+  const key = sort.replace(/_(asc|desc)$/, ''), dir = sort.endsWith('_asc') ? 1 : -1;
+  rows.sort((a, b) => dir * ((Number(a[key]) || 0) - (Number(b[key]) || 0)));
+  set('fnoRows', rows.map(r => `<tr>
+      <td><b>${escapeHtml(r.symbol)}</b>${fnoFlags(r)}</td>
+      <td><span class="badge ${buildupTone(r.category)}">${escapeHtml(r.category)}</span></td>
+      <td>${num(r.fut_close)}</td><td>${fnoPct(r.price_pct)}</td>
+      <td>${num(r.oi)}</td><td class="${signedClass(r.oi_change)}">${r.oi_change > 0 ? '+' : ''}${num(r.oi_change)}</td>
+      <td>${fnoPct(r.oi_pct)}</td><td>${r.mwpl_pct == null ? 'N/A' : Number(r.mwpl_pct).toFixed(1) + '%'}</td><td>${num(r.turnover_cr)}</td>
+    </tr>`).join('') || '<tr><td colspan="9" class="muted">No F&amp;O data in this run. Check fetch warnings.</td></tr>');
+}
+
 function renderIndexPivots() {
   const tbody = document.getElementById('indexPivotRows');
   if (!tbody) return;
@@ -2417,7 +2562,7 @@ renderMeetingMode();
   const footUpd = document.getElementById('footerUpdated');
   if (footUpd) footUpd.textContent = APP.generated_at ? `Last update ${APP.generated_at}` : 'Last update —';
   document.getElementById('markdownReport').textContent = APP.markdown || '';
-  renderOICards(); renderGlobal(); renderCommodities(); renderCrypto(); renderCurrency(); renderSectors(); renderNifty50(); renderTechnicals(); renderCoreModel(); renderSignals(); renderHistory(); renderWarnings();
+  renderOICards(); renderGlobal(); renderCommodities(); renderCrypto(); renderCurrency(); renderSectors(); renderNifty50(); renderTechnicals(); renderFno(); renderCoreModel(); renderSignals(); renderHistory(); renderWarnings();
   renderHeroStats(); renderAiSummary(); renderLevels(); renderIndicators(); renderFlow(); renderTimeline();
   drawBarChart('globalMiniChart', (APP.data.global_markets || []).slice(0, 8), 'name', 'change_pct', 'Change %');
   drawBarChart('sectorMiniChart', ((APP.data.nse_indices || {}).sectors || []).slice(0, 8), 'name', 'change_pct', 'Change %');
@@ -3554,7 +3699,9 @@ function renderIndicators() {
   const vol = volatilityInfo();
   const pcrInterp = v => { const n = Number(v); if (!Number.isFinite(n)) return ['N/A', 'neutral']; if (n < 0.8) return ['Bearish / oversold', 'bad']; if (n > 1.1) return ['Bullish / toppy', 'good']; return ['Neutral', 'neutral']; };
   const nP = pcrInterp(nifty.pcr), bP = pcrInterp(bank.pcr);
+  const sensex = (APP.data.index_technicals || {}).SENSEX || {};
   const cards = [
+    indCard('Sensex', num(sensex.close), sensex.change_pct, sensex.date ? `Close ${sensex.date}${sensex.behind_session ? ' · one session behind' : ''}` : 'N/A', sensex.behind_session ? 'neutral' : signedClass(sensex.change_pct)),
     indCard('India VIX', num(vix.last), vix.change_pct, vol.label + ' volatility', vol.tone),
     indCard('Nifty PCR', num(nifty.pcr), (Number(nifty.pcr) - 1), nP[0], nP[1]),
     indCard('Bank Nifty PCR', num(bank.pcr), (Number(bank.pcr) - 1), bP[0], bP[1]),
@@ -3820,6 +3967,7 @@ const SEARCH_MAP = [
   { k: ['currency', 'dxy', 'dollar', 'usd', 'inr', 'eur', 'jpy'], tab: 'currency' },
   { k: ['sector', 'bank', 'it', 'auto', 'pharma', 'fmcg', 'metal'], tab: 'sectors' },
   { k: ['pivot', 'nifty 50', 'nifty50', 'stock', 'constituent', 'reliance', 'tcs', 'infy', 'hdfc'], tab: 'nifty50' },
+  { k: ['ban', 'open interest', 'oi buildup', 'buildup', 'mwpl', 'f&o', 'fno', 'futures'], tab: 'fno' },
   { k: ['technical', 'moving average', 'dma', 'sma', 'ema', 'rsi', 'macd', 'bollinger', 'indicator'], tab: 'technicals' },
   { k: ['signal', 'score', 'bias'], tab: 'signals' },
   { k: ['history', 'pcr', 'trend'], tab: 'history' },
@@ -3886,6 +4034,8 @@ document.getElementById('crudeChartMode')?.addEventListener('change', drawCrudeC
 document.getElementById('crudeCsv')?.addEventListener('click', downloadCrudeCsv);
 document.getElementById('gasCsv')?.addEventListener('click', downloadGasCsv);
 ['technicalIndex','technicalMaOverlay'].forEach(id => document.getElementById(id)?.addEventListener('change', renderTechnicals));
+['fnoCategory','fnoSort','fnoFlags'].forEach(id => document.getElementById(id)?.addEventListener('change', renderFno));
+document.getElementById('fnoSearch')?.addEventListener('input', renderFno);
 document.getElementById('signalStatusFilter').addEventListener('change', renderSignals);
 document.getElementById('pcrWindow')?.addEventListener('change', renderPcrRolling);
 document.getElementById('flowRangeFilter')?.addEventListener('change', drawFlowHistory);
@@ -4223,6 +4373,39 @@ def _index_technicals_markdown(technicals: dict[str, Any]) -> list[str]:
             f"- **Pivot levels:** S2 {number_text(levels.get('s2'))} · S1 {number_text(levels.get('s1'))} · "
             f"PP {number_text(levels.get('pivot'))} · R1 {number_text(levels.get('r1'))} · R2 {number_text(levels.get('r2'))}"
         )
+        lines.append("")
+    return lines
+
+
+def _fo_markdown(fo: dict[str, Any]) -> list[str]:
+    lines = ["## F&O Ban List & OI Buildup", ""]
+    ban = fo.get("ban") or {}
+    lines.append(f"**Ban list for {ban.get('trade_date') or 'N/A'}:** {', '.join(ban.get('symbols') or []) or 'none'}")
+    near = fo.get("near_ban") or []
+    lines.append(
+        "**Near ban (MWPL used):** "
+        + (", ".join(f"{r['symbol']} {r['mwpl_pct']}%" for r in near) or "none")
+    )
+    lines.append("")
+    if not fo.get("session_date"):
+        lines.append("OI buildup not available in this run.")
+        return lines
+    if fo.get("expiry_day"):
+        lines.append("_Expiry session: OI changes are distorted by expiry and rollover._")
+        lines.append("")
+    for title, key in (("Bullish ideas (long buildup)", "bullish"), ("Bearish ideas (short buildup)", "bearish")):
+        lines.append(f"### {title} · session {fo['session_date']}")
+        lines.append("")
+        lines.append("| Stock | Fut % | OI chg % | Fut close | MWPL % |")
+        lines.append("|---|---:|---:|---:|---:|")
+        rows = (fo.get("ideas") or {}).get(key) or []
+        for r in rows:
+            lines.append(
+                f"| {r['symbol']} | {pct_text(r.get('price_pct'))} | {pct_text(r.get('oi_pct'))} | "
+                f"{number_text(r.get('fut_close'))} | {pct_text(r.get('mwpl_pct'))} |"
+            )
+        if not rows:
+            lines.append("| none | | | | |")
         lines.append("")
     return lines
 

@@ -18,6 +18,7 @@ from .config import NEWS_FEEDS, NEWS_KEYWORDS, NEWS_USER_AGENT
 
 from .config import (
     ASIA_MARKETS,
+    BSE_INDICES,
     COMMODITY_TICKERS,
     CRYPTO_TICKERS,
     CURRENCY_TICKERS,
@@ -42,6 +43,7 @@ from .config import (
     SECTOR_UNKNOWN,
     US_MARKETS,
 )
+from .derivatives import fetch_fo_positioning
 from .eia import fetch_natural_gas_storage
 from .nse_client import NSEClient
 from .petroleum import fetch_petroleum_status
@@ -891,6 +893,7 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
     nse_history = {
         label: fetch_nse_index_history(client, label, NSE_HISTORY_DAYS_INDEX, warnings)
         for label in INDEX_TECHNICAL_TICKERS
+        if label not in BSE_INDICES
     }
     nse_history["INDIA VIX"] = fetch_nse_index_history(client, "INDIA VIX", NSE_HISTORY_DAYS_VIX, warnings)
     index_technicals = fetch_index_technicals(warnings, nse_indices, nse_history)
@@ -903,6 +906,7 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
             f"nifty50_pivots: Yahoo's latest constituent bar is {nifty50['as_of']}, "
             f"behind NSE's {session_date} session — pivots are one session old"
         )
+    fo_positioning = fetch_fo_positioning(client, warnings)
     event_calendar = fetch_event_calendar(client, warnings, event_date)
     # Weekly, not daily: EIA publishes Thursday 20:00 IST, so most mornings
     # this re-reads the same release. Cached so a failed fetch keeps the
@@ -928,6 +932,7 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
         "nifty50": nifty50,
         "index_technicals": index_technicals,
         "vix_regime": vix_regime,
+        "fo_positioning": fo_positioning,
         "event_calendar": event_calendar,
         "natural_gas": natural_gas,
         "petroleum": petroleum,
