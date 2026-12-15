@@ -1,6 +1,6 @@
 # Morning Market Brief - 15 December 2026
 
-Generated at: **15 Dec 2026, 09:20 PM IST**
+Generated at: **15 Dec 2026, 09:26 PM IST**
 
 ## Final View
 
@@ -12,19 +12,19 @@ Generated at: **15 Dec 2026, 09:20 PM IST**
 
 ## Expected Opening
 
-- GIFT Nifty: 25,900, change -126.50 (-0.49%)
+- GIFT Nifty: 25,906, change -121.00 (-0.46%)
 - India VIX: 14.25 (-4.82%)
 
 ## Global Market Cues
 
 | Region | Index | Close | Change % | Date |
 |---|---:|---:|---:|---:|
-| US | Nasdaq | 23,332 | 0.10% | 2026-12-15 |
-| US | Dow Jones | 48,077 | -0.87% | 2026-12-15 |
-| US | S&P 500 | 6,959 | -0.37% | 2026-12-15 |
-| Europe | FTSE 100 | 10,610 | -1.38% | 2026-12-15 |
-| Europe | CAC 40 | 8,111 | -1.28% | 2026-12-15 |
-| Europe | DAX | 25,115 | -0.96% | 2026-12-15 |
+| US | Nasdaq | 23,322 | 0.05% | 2026-12-15 |
+| US | Dow Jones | 48,053 | -0.92% | 2026-12-15 |
+| US | S&P 500 | 6,954 | -0.43% | 2026-12-15 |
+| Europe | FTSE 100 | 10,615 | -1.33% | 2026-12-15 |
+| Europe | CAC 40 | 8,117 | -1.20% | 2026-12-15 |
+| Europe | DAX | 25,128 | -0.91% | 2026-12-15 |
 | Asia | Hang Seng | 22,126 | -0.92% | 2026-12-15 |
 | Asia | Nikkei 225 | 58,684 | 1.94% | 2026-12-14 |
 
@@ -32,12 +32,12 @@ Generated at: **15 Dec 2026, 09:20 PM IST**
 
 | Commodity | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Gold | GC=F | 3,712 | 22.50 | 0.61% | 2026-12-15 |
-| Silver | SI=F | 42.96 | 1.23 | 2.94% | 2026-12-15 |
-| Crude Oil WTI | CL=F | 76.17 | -1.35 | -1.74% | 2026-12-15 |
-| Copper | HG=F | 5.31 | 0.08 | 1.45% | 2026-12-15 |
-| Brent Oil | BZ=F | 81.95 | -2.83 | -3.34% | 2026-12-15 |
-| Natural Gas | NG=F | 3.94 | -0.00 | -0.03% | 2026-12-15 |
+| Gold | GC=F | 3,716 | 25.90 | 0.70% | 2026-12-15 |
+| Silver | SI=F | 43.01 | 1.28 | 3.08% | 2026-12-15 |
+| Crude Oil WTI | CL=F | 76.16 | -1.36 | -1.75% | 2026-12-15 |
+| Copper | HG=F | 5.32 | 0.08 | 1.59% | 2026-12-15 |
+| Brent Oil | BZ=F | 82.00 | -2.78 | -3.28% | 2026-12-15 |
+| Natural Gas | NG=F | 3.94 | 0.00 | 0.08% | 2026-12-15 |
 
 ## US Natural Gas Storage (EIA Weekly)
 
@@ -95,21 +95,21 @@ Generated at: **15 Dec 2026, 09:20 PM IST**
 
 | Coin | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Bitcoin | BTC-USD | 45,076 | -620.92 | -1.36% | 2026-12-15 |
-| Ethereum | ETH-USD | 1,384 | 0.53 | 0.04% | 2026-12-15 |
-| Solana | SOL-USD | 55.42 | -0.37 | -0.67% | 2026-12-15 |
-| Cardano | ADA-USD | 0.12 | 0.00 | 2.40% | 2026-12-15 |
-| Ripple | XRP-USD | 0.74 | -0.00 | -0.07% | 2026-12-15 |
+| Bitcoin | BTC-USD | 45,150 | -546.67 | -1.20% | 2026-12-15 |
+| Ethereum | ETH-USD | 1,387 | 3.98 | 0.29% | 2026-12-15 |
+| Solana | SOL-USD | 55.44 | -0.35 | -0.63% | 2026-12-15 |
+| Cardano | ADA-USD | 0.12 | 0.00 | 2.61% | 2026-12-15 |
+| Ripple | XRP-USD | 0.75 | 0.00 | 0.06% | 2026-12-15 |
 
 ## Currency Market
 
 | Pair | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| GBP/USD | GBPUSD=X | 1.28 | -0.01 | -0.65% | 2026-12-15 |
-| EUR/USD | EURUSD=X | 1.07 | -0.00 | -0.34% | 2026-12-15 |
-| USD/CHF | CHF=X | 0.87 | 0.01 | 0.77% | 2026-12-15 |
-| USD/JPY | JPY=X | 161.99 | 0.58 | 0.36% | 2026-12-15 |
-| DXY | DX-Y.NYB | 105.92 | -0.00 | -0.00% | 2026-12-15 |
+| GBP/USD | GBPUSD=X | 1.28 | -0.01 | -0.58% | 2026-12-15 |
+| EUR/USD | EURUSD=X | 1.08 | -0.00 | -0.30% | 2026-12-15 |
+| USD/CHF | CHF=X | 0.87 | 0.01 | 0.71% | 2026-12-15 |
+| USD/JPY | JPY=X | 161.98 | 0.57 | 0.35% | 2026-12-15 |
+| DXY | DX-Y.NYB | 105.94 | 0.02 | 0.02% | 2026-12-15 |
 | USD/INR | INR=X | 91.98 | -0.40 | -0.43% | 2026-12-15 |
 
 ## FII / DII Flow
@@ -291,25 +291,25 @@ Breadth as of 2026-12-15: **23 advancing / 26 declining**, 19 of 50 trading abov
 | Trend (DMA) | +1 | x2 | +2 | Bullish | Price > 20 > 50 > 200 DMA | Full bullish stack — spot 25,900.60 · 20DMA 25,747.26 · 50DMA 24,369.27 · 200DMA 24,008.02. |
 | FII / DII flow | +1 | x1.5 | +1.5 | Bullish | FII net buyer | FIIs bought — FII +1,068.20 Cr, DII -2,475.95 Cr, net -1,407.75 Cr (session 2026-12-15). |
 | India VIX | 0 | x1 | 0 | Neutral | VIX mid-range for its own regime | India VIX at 14.24 — 52% of its 1y range sits below it (9.15–27.89) — mid-range. |
-| US market | 0 | x1 | 0 | Neutral | US indices between -1% and +0.3% | US tape closed flat — Nasdaq +0.10% · S&P 500 -0.37%. |
-| Crude oil | +1 | x0.5 | +0.5 | Bullish | Crude down 2%+ with US market not bearish | Cheaper crude with a steady US tape is a clean India positive — Crude Oil WTI -1.74% · Brent Oil -3.34%. |
+| US market | 0 | x1 | 0 | Neutral | US indices between -1% and +0.3% | US tape closed flat — Nasdaq +0.05% · S&P 500 -0.43%. |
+| Crude oil | +1 | x0.5 | +0.5 | Bullish | Crude down 2%+ with US market not bearish | Cheaper crude with a steady US tape is a clean India positive — Crude Oil WTI -1.75% · Brent Oil -3.28%. |
 
 ## Signal Score Breakdown
 
 | Signal | Score | Status | Reason |
 |---|---:|---|---|
-| GIFT Nifty | -2 | Bearish | GIFT Nifty change: -126.5. |
-| US markets | -1 | Bearish | Average move -0.38% across 3 indices. |
-| Europe markets | -1 | Bearish | Average move -1.21% across 3 indices. |
+| GIFT Nifty | -2 | Bearish | GIFT Nifty change: -121.0. |
+| US markets | -1 | Bearish | Average move -0.43% across 3 indices. |
+| Europe markets | -1 | Bearish | Average move -1.15% across 3 indices. |
 | Asia markets | 1 | Bullish | Average move 0.51% across 2 indices. |
 | FII/DII flow | -1 | Bearish | FII net 1068.20 Cr, DII net -2475.95 Cr, combined -1407.75 Cr. |
 | Nifty OI | 0 | Neutral | PCR 0.81, support 25900.0, resistance 25950.0. |
 | Bank Nifty OI | 0 | Neutral | PCR 0.84, support 64000.0, resistance 66000.0. |
 | India VIX | 1 | Bullish | India VIX change -4.82%. |
 | Sector breadth | -1 | Bearish | 4 sectors positive and 10 sectors negative. |
-| Global commodities | 1 | Bullish | Crude/Brent average down -2.54%, which is supportive for India market sentiment. |
-| Crypto risk appetite | 0 | Neutral | Major crypto basket average move 0.07% across 5 coins. |
-| Currency pressure | 0 | Neutral | DXY/USDINR pressure average -0.22%; rising dollar/rupee pressure is usually negative for India. |
+| Global commodities | 1 | Bullish | Crude/Brent average down -2.52%, which is supportive for India market sentiment. |
+| Crypto risk appetite | 0 | Neutral | Major crypto basket average move 0.23% across 5 coins. |
+| Currency pressure | 0 | Neutral | DXY/USDINR pressure average -0.21%; rising dollar/rupee pressure is usually negative for India. |
 
 ## Discussion Plan
 
