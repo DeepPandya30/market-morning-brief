@@ -1,0 +1,31 @@
+name: Morning Report Watchdog
+
+# A run that never starts cannot email about itself. This checks, after the
+# 09:10 IST cutoff, that the day's report was published, and emails only if
+# it was not. GitHub may start scheduled runs late, so the alert can arrive
+# later than 09:10, but a missing report is still reported the same day.
+on:
+  schedule:
+    - cron: "40 3 * * 1-5" # 09:10 IST, Mon-Fri
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Alert if today's report is missing
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+        run: python3 scripts/report_status.py watchdog
