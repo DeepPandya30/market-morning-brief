@@ -85,6 +85,14 @@ MA_PERIODS = (20, 50, 100, 200)
 # bare caret symbol -- the ".NS" suffixed variants 404.
 INDIA_VIX_TICKER = "^INDIAVIX"
 INDIA_VIX_LOOKBACK = "1y"
+
+# Yahoo leaves out NSE's special sessions (Budget-day weekends, Muhurat
+# trading) and, around 07:50 IST, often the previous session too. Official NSE
+# history over these windows fills those gaps: long enough for the 200-DMA and
+# the 140-bar charts, and for the 1y VIX percentile.
+NSE_HISTORY_DAYS_INDEX = 300
+NSE_HISTORY_DAYS_VIX = 370
+NSE_HISTORY_CHUNK_DAYS = 85
 # Percentile bands for the regime read: calm in the bottom third of the
 # trailing range, fearful in the top third.
 VIX_CALM_PERCENTILE = 33.0
@@ -166,6 +174,12 @@ NSE_REFERERS = [
 
 NSE_ENDPOINTS = {
     "all_indices": f"{NSE_BASE_URL}/api/allIndices",
+    # Official daily OHLC per index. Dates are DD-MM-YYYY; one call returns at
+    # most ~70 rows, so longer windows are fetched in NSE_HISTORY_CHUNK_DAYS.
+    "index_history": (
+        f"{NSE_BASE_URL}/api/historicalOR/indicesHistory"
+        "?indexType={index}&from={from_date}&to={to_date}"
+    ),
     "fii_dii": f"{NSE_BASE_URL}/api/fiidiiTradeReact",
     "option_chain_old": f"{NSE_BASE_URL}/api/option-chain-indices?symbol={{symbol}}",
     "option_chain_next": (

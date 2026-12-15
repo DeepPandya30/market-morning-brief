@@ -1898,7 +1898,10 @@ function renderTechnicals() {
     return;
   }
 
-  if (asOf) asOf.textContent = `As of ${snap.date || 'N/A'}`;
+  if (asOf) {
+    asOf.textContent = `As of ${snap.date || 'N/A'}${snap.last_bar_source === 'nse' ? ' · last bar from NSE' : ''}`;
+    asOf.title = snap.last_bar_source === 'nse' ? 'Yahoo had not published this session yet; its OHLC was taken from NSE allIndices.' : '';
+  }
   if (trend) {
     trend.textContent = snap.trend?.label || 'N/A';
     trend.className = 'badge ' + badgeClass(snap.trend?.label);
