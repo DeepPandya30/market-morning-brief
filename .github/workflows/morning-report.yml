@@ -293,7 +293,8 @@ jobs:
               html = path.read_text(encoding="utf-8")
 
               meta_tag = f'<meta name="dashboard-build-time" content="{ts}">'
-              if 'name="dashboard-build-time"' in html:
+              # Match the tag itself, not any text that mentions it.
+              if re.search(r'<meta name="dashboard-build-time" content="[^"]*">', html):
                   html = re.sub(
                       r'<meta name="dashboard-build-time" content="[^"]*">',
                       meta_tag,

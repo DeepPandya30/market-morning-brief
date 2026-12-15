@@ -4038,10 +4038,12 @@ document.getElementById('gasCsv')?.addEventListener('click', downloadGasCsv);
 document.getElementById('fnoSearch')?.addEventListener('input', renderFno);
 // Auto-update: GitHub Pages lets browsers reuse a page for 10+ minutes, and an
 // open tab never reloads by itself. The workflow stamps the same build time
-// into this page's <meta name="dashboard-build-time"> and into build_info.json,
+// into this page's build-time meta tag and into build_info.json,
 // so a fresh (uncached) build_info.json that disagrees means a newer report.
 (function autoUpdate() {
-  const meta = document.querySelector('meta[name="dashboard-build-time"]');
+  // Unquoted on purpose: the workflow looks for the quoted attribute text to
+  // decide whether the tag exists, so this page must not contain it elsewhere.
+  const meta = document.querySelector('meta[name=dashboard-build-time]');
   if (!meta || location.protocol === 'file:') return;
   const mine = meta.getAttribute('content');
   let reloading = false;
