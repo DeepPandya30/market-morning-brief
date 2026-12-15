@@ -7,10 +7,14 @@ Two modes:
   watchdog  Separately scheduled: was a report published for the latest
             weekday whose 07:50 IST slot has passed? Emails only when it was not.
 
-Mail is sent over SMTP when MAIL_USERNAME, MAIL_PASSWORD and MAIL_TO are set
-(GitHub secrets); MAIL_SERVER / MAIL_PORT default to Gmail (smtp.gmail.com:465).
-Without them the message is printed and the step still passes, so a missing
-secret never fails the report itself.
+Delivery:
+  --github-issue  Open a GitHub issue titled with the status, @mentioning
+                  ALERT_MENTIONS (e.g. "@owner @manager"); GitHub emails the
+                  mentioned users and repo watchers. OK reports are closed at
+                  once (the email still goes out); problems stay open.
+  SMTP email      Also sent when MAIL_USERNAME, MAIL_PASSWORD and MAIL_TO are
+                  set; MAIL_SERVER / MAIL_PORT default to Gmail.
+Neither ever fails the workflow: delivery errors are printed as warnings.
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ import json
 import os
 import smtplib
 import ssl
+import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
@@ -138,7 +143,7 @@ def check_data(today: date) -> tuple[list[str], list[str], list[str]]:
     return failures, issues, facts
 
 
-def compose_report(run_status: str, today: date) -> tuple[str, str, str]:
+def compose_report(run_status: str, today: date) -> tuple[str, str, str, str]:
     dashboard, run_url = _repo_urls()
     day = today.strftime("%a %d %b %Y")
     if run_status != "success":
@@ -159,10 +164,10 @@ def compose_report(run_status: str, today: date) -> tuple[str, str, str]:
     else:
         status, subject = "OK", f"✅ Morning brief published — {day} — all checks passed"
         headline = "The report published and every data check passed."
-    return subject, *_render(status, headline, failures, issues, facts, dashboard, run_url)
+    return status, subject, *_render(status, headline, failures, issues, facts, dashboard, run_url)
 
 
-def compose_watchdog(now_ist: datetime) -> tuple[str, str, str] | None:
+def compose_watchdog(now_ist: datetime) -> tuple[str, str, str, str] | None:
     """Alert only when the latest due report is missing."""
     target = now_ist.date()
     if now_ist.time() < datetime.strptime("07:50", "%H:%M").time():
@@ -180,7 +185,7 @@ def compose_watchdog(now_ist: datetime) -> tuple[str, str, str] | None:
         "The scheduled workflow did not run or did not finish. Check the Actions tab, or run "
         "'Morning Market Report' manually.",
     ]
-    return subject, *_render("MISSING", "The morning report was not published.", failures, [], [], dashboard, run_url)
+    return "MISSING", subject, *_render("MISSING", "The morning report was not published.", failures, [], [], dashboard, run_url)
 
 
 def _render(status, headline, failures, issues, facts, dashboard, run_url) -> tuple[str, str]:
@@ -205,11 +210,37 @@ def _render(status, headline, failures, issues, facts, dashboard, run_url) -> tu
     return text, markup
 
 
+ISSUE_LABEL = "morning-status"
+
+
+def open_issue(status: str, subject: str, text: str) -> None:
+    """Report through a GitHub issue; GitHub emails the people it mentions."""
+    mentions = os.environ.get("ALERT_MENTIONS", "").strip()
+    body = (f"{mentions}\n\n" if mentions else "") + "```\n" + text.strip() + "\n```\n"
+
+    def gh(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=60)
+
+    gh("label", "create", ISSUE_LABEL, "--color", "0e8a16", "--description", "Morning report status", "--force")
+    if status == "MISSING":
+        # The watchdog may fire more than once for the same missed day.
+        existing = gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open", "--search", f'"{subject}" in:title', "--json", "number")
+        if existing.returncode == 0 and existing.stdout.strip() not in ("", "[]"):
+            print("An open alert for this missed report already exists; not opening another.")
+            return
+    created = gh("issue", "create", "--title", subject, "--body", body, "--label", ISSUE_LABEL)
+    if created.returncode != 0:
+        print(f"::warning::Could not open the status issue: {created.stderr.strip()}")
+        return
+    url = created.stdout.strip().splitlines()[-1]
+    print(f"Status issue opened: {url}")
+    if status == "OK":
+        gh("issue", "close", url, "--reason", "completed", "--comment", "All checks passed — closed automatically.")
+
+
 def send(subject: str, text: str, markup: str) -> None:
     user, password, to = (os.environ.get(k, "").strip() for k in ("MAIL_USERNAME", "MAIL_PASSWORD", "MAIL_TO"))
-    print(f"Subject: {subject}\n\n{text}")
     if not (user and password and to):
-        print("::warning::Status email not sent: set the MAIL_USERNAME, MAIL_PASSWORD and MAIL_TO secrets.")
         return
     message = EmailMessage()
     message["Subject"] = subject
@@ -240,7 +271,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["report", "watchdog"])
     parser.add_argument("--run-status", default="success", help="success, failure or cancelled")
-    parser.add_argument("--dry-run", action="store_true", help="print the email, do not send")
+    parser.add_argument("--dry-run", action="store_true", help="print the message, do not deliver")
+    parser.add_argument("--github-issue", action="store_true", help="report through a GitHub issue")
     args = parser.parse_args()
 
     now = datetime.now(IST)
@@ -250,10 +282,12 @@ def main() -> None:
         composed = compose_watchdog(now)
         if composed is None:
             return
-    subject, text, markup = composed
+    status, subject, text, markup = composed
+    print(f"Subject: {subject}\n\n{text}")
     if args.dry_run:
-        print(f"Subject: {subject}\n\n{text}")
         return
+    if args.github_issue:
+        open_issue(status, subject, text)
     send(subject, text, markup)
 
 

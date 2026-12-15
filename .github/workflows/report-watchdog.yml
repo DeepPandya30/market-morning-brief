@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   check:
@@ -23,9 +24,13 @@ jobs:
 
       - name: Alert if today's report is missing
         env:
+          GH_TOKEN: ${{ github.token }}
+          # Who GitHub emails. Set a repository variable ALERT_MENTIONS (e.g.
+          # "@you @manager") to add people; defaults to the repo owner.
+          ALERT_MENTIONS: ${{ vars.ALERT_MENTIONS || format('@{0}', github.repository_owner) }}
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
           MAIL_PORT: ${{ secrets.MAIL_PORT }}
-        run: python3 scripts/report_status.py watchdog
+        run: python3 scripts/report_status.py watchdog --github-issue

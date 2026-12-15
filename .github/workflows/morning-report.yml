@@ -35,6 +35,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 # All automatic runs (schedule, external cron, relay) share one group, so at
 # most one chain link runs at a time; while it sleeps, GitHub keeps only the
@@ -343,17 +344,21 @@ jobs:
             exit 1
           fi
 
-      - name: Email run status
+      - name: Report run status
         # Every run that publishes, plus any run that fails (a broken relay
         # chain means no report). Sleeping relay links and skips stay silent.
-        # Needs MAIL_USERNAME / MAIL_PASSWORD / MAIL_TO secrets; without them
-        # the status is only printed here. Never fails the job.
+        # Reported as a GitHub issue that @mentions ALERT_MENTIONS (GitHub
+        # emails them); also by SMTP if MAIL_* secrets exist. Never fails the job.
         if: always() && (steps.recheck.outputs.should_run == 'true' || failure())
         continue-on-error: true
         env:
+          GH_TOKEN: ${{ github.token }}
+          # Who GitHub emails. Set a repository variable ALERT_MENTIONS (e.g.
+          # "@you @manager") to add people; defaults to the repo owner.
+          ALERT_MENTIONS: ${{ vars.ALERT_MENTIONS || format('@{0}', github.repository_owner) }}
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
           MAIL_PORT: ${{ secrets.MAIL_PORT }}
-        run: python3 scripts/report_status.py report --run-status "${{ job.status }}"
+        run: python3 scripts/report_status.py report --run-status "${{ job.status }}" --github-issue
