@@ -8,19 +8,19 @@
         "name": "GIFT Nifty",
         "score": -2,
         "status": "Bearish",
-        "reason": "GIFT Nifty change: -117.0."
+        "reason": "GIFT Nifty change: -126.5."
       },
       {
         "name": "US markets",
         "score": -1,
         "status": "Bearish",
-        "reason": "Average move -0.33% across 3 indices."
+        "reason": "Average move -0.38% across 3 indices."
       },
       {
         "name": "Europe markets",
         "score": -1,
         "status": "Bearish",
-        "reason": "Average move -1.06% across 3 indices."
+        "reason": "Average move -1.21% across 3 indices."
       },
       {
         "name": "Asia markets",
@@ -62,19 +62,19 @@
         "name": "Global commodities",
         "score": 1,
         "status": "Bullish",
-        "reason": "Crude/Brent average down -2.20%, which is supportive for India market sentiment."
+        "reason": "Crude/Brent average down -2.54%, which is supportive for India market sentiment."
       },
       {
         "name": "Crypto risk appetite",
         "score": 0,
         "status": "Neutral",
-        "reason": "Major crypto basket average move -0.46% across 5 coins."
+        "reason": "Major crypto basket average move 0.07% across 5 coins."
       },
       {
         "name": "Currency pressure",
         "score": 0,
         "status": "Neutral",
-        "reason": "DXY/USDINR pressure average -0.20%; rising dollar/rupee pressure is usually negative for India."
+        "reason": "DXY/USDINR pressure average -0.22%; rising dollar/rupee pressure is usually negative for India."
       }
     ],
     "core_model": {
@@ -124,7 +124,7 @@
           "score": 0,
           "status": "Neutral",
           "rule": "US indices between -1% and +0.3%",
-          "reason": "US tape closed flat — Nasdaq +0.10% · S&P 500 -0.33%.",
+          "reason": "US tape closed flat — Nasdaq +0.10% · S&P 500 -0.37%.",
           "available": true,
           "weight": 1.0,
           "weighted": 0.0
@@ -134,7 +134,7 @@
           "score": 1,
           "status": "Bullish",
           "rule": "Crude down 2%+ with US market not bearish",
-          "reason": "Cheaper crude with a steady US tape is a clean India positive — Crude Oil WTI -1.46% · Brent Oil -2.94%.",
+          "reason": "Cheaper crude with a steady US tape is a clean India positive — Crude Oil WTI -1.74% · Brent Oil -3.34%.",
           "available": true,
           "weight": 0.5,
           "weighted": 0.5
@@ -148,54 +148,54 @@
         "name": "Nasdaq",
         "ticker": "^IXIC",
         "region": "US",
-        "close": 23332.626953125,
-        "change": 23.876953125,
-        "change_pct": 0.10243772456695448,
+        "close": 23332.005859375,
+        "change": 23.255859375,
+        "change_pct": 0.09977308682361774,
         "date": "2026-12-15"
       },
       {
         "name": "Dow Jones",
         "ticker": "^DJI",
         "region": "US",
-        "close": 48132.62890625,
-        "change": -366.921875,
-        "change_pct": -0.7565469557747998,
+        "close": 48076.75,
+        "change": -422.80078125,
+        "change_pct": -0.8717622626176064,
         "date": "2026-12-15"
       },
       {
         "name": "S&P 500",
         "ticker": "^GSPC",
         "region": "US",
-        "close": 6961.60009765625,
-        "change": -22.97998046875,
-        "change_pct": -0.3290101940519084,
+        "close": 6958.9501953125,
+        "change": -25.6298828125,
+        "change_pct": -0.3669495163033524,
         "date": "2026-12-15"
       },
       {
         "name": "FTSE 100",
         "ticker": "^FTSE",
         "region": "Europe",
-        "close": 10629.9404296875,
-        "change": -127.759765625,
-        "change_pct": -1.1876122526696675,
+        "close": 10609.75,
+        "change": -147.9501953125,
+        "change_pct": -1.3752957660687273,
         "date": "2026-12-15"
       },
       {
         "name": "CAC 40",
         "ticker": "^FCHI",
         "region": "Europe",
-        "close": 8124.89013671875,
-        "change": -91.18994140625,
-        "change_pct": -1.1098959666792896,
+        "close": 8110.919921875,
+        "change": -105.16015625,
+        "change_pct": -1.2799310042021732,
         "date": "2026-12-15"
       },
       {
         "name": "DAX",
         "ticker": "^GDAXI",
         "region": "Europe",
-        "close": 25133.060546875,
-        "change": -225.259765625,
-        "change_pct": -0.8883071230627275,
+        "close": 25114.55078125,
+        "change": -243.76953125,
+        "change_pct": -0.9612999924519351,
         "date": "2026-12-15"
       },
       {
@@ -222,54 +222,54 @@
         "name": "Gold",
         "ticker": "GC=F",
         "group": "Commodities",
-        "close": 3715.300048828125,
-        "change": 25.699951171875,
-        "change_pct": 0.696551129977485,
+        "close": 3712.10009765625,
+        "change": 22.5,
+        "change_pct": 0.6098221868080691,
         "date": "2026-12-15"
       },
       {
         "name": "Silver",
         "ticker": "SI=F",
         "group": "Commodities",
-        "close": 43.0099983215332,
-        "change": 1.279998779296875,
-        "change_pct": 3.067334755183367,
+        "close": 42.95500183105469,
+        "change": 1.2250022888183594,
+        "change_pct": 2.9355434992959766,
         "date": "2026-12-15"
       },
       {
         "name": "Crude Oil WTI",
         "ticker": "CL=F",
         "group": "Commodities",
-        "close": 76.38999938964844,
-        "change": -1.1299972534179688,
-        "change_pct": -1.4576848585545426,
+        "close": 76.16999816894531,
+        "change": -1.3499984741210938,
+        "change_pct": -1.7414841751568124,
         "date": "2026-12-15"
       },
       {
         "name": "Copper",
         "ticker": "HG=F",
         "group": "Commodities",
-        "close": 5.326499938964844,
-        "change": 0.09149980545043945,
-        "change_pct": 1.7478472419639277,
+        "close": 5.310999870300293,
+        "change": 0.07599973678588867,
+        "change_pct": 1.4517618882058727,
         "date": "2026-12-15"
       },
       {
         "name": "Brent Oil",
         "ticker": "BZ=F",
         "group": "Commodities",
-        "close": 82.29000091552734,
-        "change": -2.4899978637695312,
-        "change_pct": -2.9370109691220994,
+        "close": 81.94999694824219,
+        "change": -2.8300018310546875,
+        "change_pct": -3.3380536350582837,
         "date": "2026-12-15"
       },
       {
         "name": "Natural Gas",
         "ticker": "NG=F",
         "group": "Commodities",
-        "close": 3.9240000247955322,
-        "change": -0.014999866485595703,
-        "change_pct": -0.3808039324600519,
+        "close": 3.937999963760376,
+        "change": -0.0009999275207519531,
+        "change_pct": -0.025385314758836788,
         "date": "2026-12-15"
       }
     ],
@@ -278,45 +278,45 @@
         "name": "Bitcoin",
         "ticker": "BTC-USD",
         "group": "Crypto",
-        "close": 44788.51953125,
-        "change": -908.12109375,
-        "change_pct": -1.9872819562433646,
+        "close": 45075.71875,
+        "change": -620.921875,
+        "change_pct": -1.3587910763407458,
         "date": "2026-12-15"
       },
       {
         "name": "Ethereum",
         "ticker": "ETH-USD",
         "group": "Crypto",
-        "close": 1376.7099609375,
-        "change": -6.726806640625,
-        "change_pct": -0.4862388219160242,
+        "close": 1383.969970703125,
+        "change": 0.533203125,
+        "change_pct": 0.03854192237014469,
         "date": "2026-12-15"
       },
       {
         "name": "Solana",
         "ticker": "SOL-USD",
         "group": "Crypto",
-        "close": 55.150001525878906,
-        "change": -0.643646240234375,
-        "change_pct": -1.1536192129479275,
+        "close": 55.41999816894531,
+        "change": -0.37364959716796875,
+        "change_pct": -0.669699172089099,
         "date": "2026-12-15"
       },
       {
         "name": "Cardano",
         "ticker": "ADA-USD",
         "group": "Crypto",
-        "close": 0.11974000185728073,
-        "change": 0.0021400004625320435,
-        "change_pct": 1.8197282628838498,
+        "close": 0.12042000144720078,
+        "change": 0.0028200000524520874,
+        "change_pct": 2.3979591998355296,
         "date": "2026-12-15"
       },
       {
         "name": "Ripple",
         "ticker": "XRP-USD",
         "group": "Crypto",
-        "close": 0.7411999702453613,
-        "change": -0.0037560462951660156,
-        "change_pct": -0.5041970548286293,
+        "close": 0.7444000244140625,
+        "change": -0.0005559921264648438,
+        "change_pct": -0.07463422190303184,
         "date": "2026-12-15"
       }
     ],
@@ -325,18 +325,18 @@
         "name": "GBP/USD",
         "ticker": "GBPUSD=X",
         "group": "Currency",
-        "close": 1.2836475372314453,
-        "change": -0.00807499885559082,
-        "change_pct": -0.6251341623296358,
+        "close": 1.2833675146102905,
+        "change": -0.008355021476745605,
+        "change_pct": -0.6468123953349255,
         "date": "2026-12-15"
       },
       {
         "name": "EUR/USD",
         "ticker": "EURUSD=X",
         "group": "Currency",
-        "close": 1.0750375986099243,
-        "change": -0.0034551620483398438,
-        "change_pct": -0.32036951701288807,
+        "close": 1.074806571006775,
+        "change": -0.003686189651489258,
+        "change_pct": -0.34179085719957647,
         "date": "2026-12-15"
       },
       {
@@ -352,18 +352,18 @@
         "name": "USD/JPY",
         "ticker": "JPY=X",
         "group": "Currency",
-        "close": 161.93099975585938,
-        "change": 0.52099609375,
-        "change_pct": 0.32277806946875287,
+        "close": 161.98699951171875,
+        "change": 0.576995849609375,
+        "change_pct": 0.3574721742880571,
         "date": "2026-12-15"
       },
       {
         "name": "DXY",
         "ticker": "DX-Y.NYB",
         "group": "Currency",
-        "close": 105.9469985961914,
-        "change": 0.02700042724609375,
-        "change_pct": 0.025491340363344155,
+        "close": 105.91699981689453,
+        "change": -0.00299835205078125,
+        "change_pct": -0.0028307704896282154,
         "date": "2026-12-15"
       },
       {
@@ -1925,15 +1925,15 @@
       "banknifty_spot": 64081.75,
       "gift_nifty": {
         "name": "GIFT NIFTY",
-        "last": 25909.5,
-        "change": -117.0,
-        "change_pct": -0.45,
+        "last": 25900.0,
+        "change": -126.5,
+        "change_pct": -0.49,
         "open": 26081.0,
         "high": 26152.5,
         "low": 25854.5,
         "prev_close": 26026.5,
-        "premium_vs_spot": 8.9,
-        "updated_at": "2026-12-15T21:02:26+05:30",
+        "premium_vs_spot": -0.6,
+        "updated_at": "2026-12-15T21:17:04+05:30",
         "source": "moneycontrol"
       },
       "session_date": "2026-12-15"
@@ -16700,8 +16700,8 @@
       "title": "Working Gas in Underground Storage, Lower 48",
       "report_url": "https://ir.eia.gov/ngs/ngs.html",
       "landing_url": "https://www.eia.gov/naturalgas/reports.php#/T202",
-      "fetched_at": "15 Dec 2026, 09:03 PM IST",
-      "fetched_at_iso": "2026-12-15T21:03:41.946294+05:30",
+      "fetched_at": "15 Dec 2026, 09:20 PM IST",
+      "fetched_at_iso": "2026-12-15T21:20:56.265897+05:30",
       "released_at": "2026-12-10",
       "released_label": "10 Dec 2026",
       "week_ending": "2026-12-04",
@@ -23636,7 +23636,7 @@
     },
     {
       "date": "2026-12-15",
-      "generated_at": "2026-12-15 21:03:44 IST",
+      "generated_at": "2026-12-15 21:20:58 IST",
       "bias": "Mild Bearish",
       "score": -3,
       "confidence": "High",
@@ -23651,7 +23651,7 @@
       "dii_sell": 14033.55,
       "fii_dii_date": "2026-12-15",
       "combined_flow": -1407.7499999999998,
-      "gift_nifty_change_pct": -0.45,
+      "gift_nifty_change_pct": -0.49,
       "india_vix_change_pct": -4.82,
       "nifty_pcr": 0.8065246076594871,
       "nifty_support": 25900.0,
@@ -23659,19 +23659,19 @@
       "banknifty_pcr": 0.8415683817721243,
       "banknifty_support": 64000.0,
       "banknifty_resistance": 66000.0,
-      "us_avg_change_pct": -0.32770647508658457,
-      "europe_avg_change_pct": -1.0619384474705615,
+      "us_avg_change_pct": -0.3796462306991137,
+      "europe_avg_change_pct": -1.2055089209076117,
       "asia_avg_change_pct": 0.5106714394919852,
       "top_sector": "NIFTY PHARMA",
       "top_sector_change_pct": 1.22,
       "weak_sector": "NIFTY OIL & GAS",
       "weak_sector_change_pct": -1.26,
-      "gold_change_pct": 0.696551129977485,
-      "crude_oil_change_pct": -1.4576848585545426,
-      "brent_oil_change_pct": -2.9370109691220994,
-      "bitcoin_change_pct": -1.9872819562433646,
-      "ethereum_change_pct": -0.4862388219160242,
-      "dxy_change_pct": 0.025491340363344155,
+      "gold_change_pct": 0.6098221868080691,
+      "crude_oil_change_pct": -1.7414841751568124,
+      "brent_oil_change_pct": -3.3380536350582837,
+      "bitcoin_change_pct": -1.3587910763407458,
+      "ethereum_change_pct": 0.03854192237014469,
+      "dxy_change_pct": -0.0028307704896282154,
       "usdinr_change_pct": -0.4340647551707626
     }
   ]
