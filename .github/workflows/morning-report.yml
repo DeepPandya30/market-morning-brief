@@ -123,6 +123,14 @@ jobs:
               if event == "workflow_dispatch":
                   return "publish", 0, "manual run — publishing now"
 
+              # Self-healing: if the overnight chain broke and today's report
+              # never went out, the first automatic run after the cutoff
+              # publishes it late rather than leaving the day blank. Later
+              # slots then start tomorrow's chain as usual.
+              today = now.date()
+              if today.weekday() <= 4 and now >= at(today, CUTOFF_TIME) and published_on(today) is None:
+                  return "publish", 0, f"today's report was never published — catching up late at {now:%H:%M} IST"
+
               target = next_target()
               last = published_on(target.date())
               if last is not None:

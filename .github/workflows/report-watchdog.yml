@@ -12,6 +12,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: write
 
 jobs:
   check:
@@ -34,3 +35,24 @@ jobs:
           MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
           MAIL_PORT: ${{ secrets.MAIL_PORT }}
         run: python3 scripts/report_status.py watchdog --github-issue
+
+      - name: Start a recovery run if today's report is missing
+        # Same check as above, but acts on it: a manual-style run of the
+        # morning workflow publishes immediately (it does not wait for 07:50).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only for today's report. A watchdog that GitHub delivers after
+          # midnight must not publish early, or the 07:50 run would see the
+          # new day as already done and skip it.
+          now=$(TZ=Asia/Kolkata date +%H%M); dow=$(TZ=Asia/Kolkata date +%u)
+          if [ "$dow" -gt 5 ] || [ "$now" -lt 0750 ]; then
+            echo "Outside today's report window — alert only, no recovery run."
+            exit 0
+          fi
+          if python3 scripts/report_status.py watchdog --dry-run | grep -q "^Subject:"; then
+            gh workflow run morning-report.yml --ref main
+            echo "Recovery run of Morning Market Report started."
+          else
+            echo "Report present — no recovery needed."
+          fi

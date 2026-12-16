@@ -190,8 +190,9 @@ def compose_watchdog(now_ist: datetime) -> tuple[str, str, str, str] | None:
     subject = f"❌ Morning brief MISSING — {target:%a %d %b %Y}"
     failures = [
         f"No report has been published for {target:%a %d %b} (last published: {published or 'unknown'}).",
-        "The scheduled workflow did not run or did not finish. Check the Actions tab, or run "
-        "'Morning Market Report' manually.",
+        "The scheduled workflow did not run or did not finish. If it is still that day, a recovery run "
+        "starts automatically and a second issue confirms when it publishes. If none follows, run "
+        "'Morning Market Report' manually from the Actions tab.",
     ]
     return "MISSING", subject, *_render("MISSING", "The morning report was not published.", failures, [], [], dashboard, run_url)
 
