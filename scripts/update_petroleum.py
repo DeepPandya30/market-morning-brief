@@ -12,8 +12,10 @@ published, so this script touches the crude section and nothing else:
      reach the side-car
 
 Exits 0 when EIA has not published yet, so a job that runs slightly early does
-not report a false failure. A US federal holiday on the Monday pushes the whole
-release to Thursday; the later slots simply find the new week then.
+not report a false failure, and 1 when the fetch itself fails, so a broken
+source fails the job instead of silently serving the cached week. A US federal
+holiday on the Monday pushes the whole release to Thursday; the later slots
+simply find the new week then.
 """
 
 from __future__ import annotations
@@ -69,11 +71,14 @@ def main() -> int:
     for warning in warnings:
         print(f"- {warning}")
 
-    week = crude.get("week_ending")
-    if not week:
-        print("SKIP: EIA returned no usable report this run.")
+    if crude.get("from_cache") or not crude.get("week_ending"):
+        # Not "EIA hasn't published yet" (that still fetches fine, just an older
+        # week): the source itself failed. Fail the job so it gets noticed.
+        print(f"::error::EIA crude oil fetch failed: {crude.get('cache_reason') or 'no usable data'}")
         _emit("changed", False)
-        return 0
+        return 1
+
+    week = crude["week_ending"]
 
     label = crude.get("week_ending_label") or week
     stocks = (crude.get("stats") or {}).get("crude_stocks")

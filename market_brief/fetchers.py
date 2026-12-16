@@ -888,7 +888,7 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
     fii_dii =fetch_fii_dii(client, warnings)
     nifty_options = fetch_option_chain(client, "NIFTY", warnings, nse_indices.get("nifty_spot"))
     banknifty_options = fetch_option_chain(client, "BANKNIFTY", warnings, nse_indices.get("banknifty_spot"))
-    nifty50 = fetch_nifty50_pivots(warnings)
+    nifty50 = fetch_nifty50_pivots(warnings, client, nse_indices.get("session_date"))
     # Not stored in the bundle: only used to complete Yahoo's index history.
     nse_history = {
         label: fetch_nse_index_history(client, label, NSE_HISTORY_DAYS_INDEX, warnings)
@@ -900,11 +900,11 @@ def build_data_bundle(event_date: str | date | None = None) -> dict[str, Any]:
     vix_regime = fetch_vix_regime(warnings, nse_indices, nse_history.get("INDIA VIX"))
     session_date = nse_indices.get("session_date")
     if session_date and nifty50.get("as_of") and nifty50["as_of"] < session_date:
-        # NSE's per-stock endpoint is blocked from CI, so there is no second
-        # source to complete these from; say so instead of passing them off.
+        # Completed from the CM bhavcopy where possible; anything still behind
+        # (bhavcopy not out, or a corporate action broke the splice) is flagged.
         warnings.append(
-            f"nifty50_pivots: Yahoo's latest constituent bar is {nifty50['as_of']}, "
-            f"behind NSE's {session_date} session — pivots are one session old"
+            f"nifty50_pivots: some constituents' latest bar is {nifty50['as_of']}, "
+            f"behind NSE's {session_date} session — their pivots are one session old"
         )
     fo_positioning = fetch_fo_positioning(client, warnings)
     event_calendar = fetch_event_calendar(client, warnings, event_date)

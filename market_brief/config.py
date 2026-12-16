@@ -84,6 +84,9 @@ BSE_INDICES = frozenset({"SENSEX"})
 # UDiFF F&O bhavcopy: every contract's close, previous close, OI and OI change.
 FO_BHAVCOPY_URL = "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{yyyymmdd}_F_0000.csv.zip"
 # Securities in the F&O ban period for the next trade date.
+# Cash-market bhavcopy: every equity's open/high/low/close for one session.
+# Completes the NIFTY 50 constituents when Yahoo's daily bar is late.
+CM_BHAVCOPY_URL = "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
 FO_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 # Market-wide position limit usage per stock, as of a session.
 FO_MWPL_URL = "https://nsearchives.nseindia.com/archives/nsccl/mwpl/combineoi_{ddmmyyyy}.zip"
@@ -436,43 +439,45 @@ NG_STORAGE_SIDECAR_NAME = "natural_gas.json"
 PETROLEUM_LANDING_URL = "https://www.eia.gov/petroleum/supply/weekly/"
 PETROLEUM_HIGHLIGHTS_URL = "https://www.eia.gov/petroleum/supply/weekly/pdf/highlights.pdf"
 
-# Table 9 (U.S. and PAD District Weekly Estimates) is the one file that carries
-# every number the Highlights leads with — stocks, production, refinery runs,
-# trade and demand — so a single download covers the whole section. Columns are
-# week, prior week, year ago, two years ago, then the two four-week averages.
-PETROLEUM_TABLE_URL = "https://ir.eia.gov/wpsr/table9.csv"
+# EIA retired the legacy WPSR tables (table9.csv and friends) on 9 Dec 2026;
+# ir.eia.gov now answers them with 403 "The WPSR has been modernized". The new
+# ir.eia.gov psw*.csv files carry only the current week, so the section is read
+# from EIA's data-browser history workbook instead: every weekly U.S. supply
+# series, keyed by EIA series id, back to the 1980s. It updates with the
+# release, and one download gives the latest week, the prior week, the year-ago
+# week and the four-week average. Values are thousand barrels (stocks) or
+# thousand barrels per day; utilisation is a percentage.
+PETROLEUM_HISTORY_URL = "https://www.eia.gov/dnav/pet/xls/PET_SUM_SNDW_DCUS_NUS_W.xls"
+# Per-series history for anything the workbook above does not carry (Cushing).
+PETROLEUM_SERIES_URL = "https://www.eia.gov/dnav/pet/hist_xls/{series}w.xls"
 
-# The file is Windows-encoded: en-dashes in the "no data" cells are 0x96, which
-# is not valid UTF-8, so decoding has to fall back rather than replace.
-PETROLEUM_ENCODINGS = ("utf-8-sig", "cp1252")
-
-# Stock levels shown in the dashboard table, in report order. Keyed by the
-# (section, row) pair Table 9 uses, because names such as "Commercial" appear
-# under both Stocks and Imports.
+# Stock levels shown in the dashboard table, in report order:
+# (payload key, EIA series id, display name).
 PETROLEUM_STOCK_ROWS = (
-    ("crude_commercial", "Stocks (Million Barrels)", "Commercial", "Crude Oil (commercial, ex-SPR)"),
-    ("cushing", "Stocks (Million Barrels)", "Cushing, Oklahoma", "Cushing, Oklahoma (WTI delivery)"),
-    ("crude_total", "Stocks (Million Barrels)", "Crude Oil (including SPR)", "Crude Oil (including SPR)"),
-    ("spr", "Stocks (Million Barrels)", "SPR", "Strategic Petroleum Reserve"),
-    ("gasoline", "Stocks (Million Barrels)", "Total Motor Gasoline", "Total Motor Gasoline"),
-    ("distillate", "Stocks (Million Barrels)", "Distillate Fuel Oil", "Distillate Fuel Oil"),
-    ("jet_fuel", "Stocks (Million Barrels)", "Kerosene-Type Jet Fuel", "Kerosene-Type Jet Fuel"),
-    ("propane", "Stocks (Million Barrels)", "Propane/Propylene", "Propane / Propylene"),
-    ("total_ex_spr", "Stocks (Million Barrels)", "Total Stocks (Excluding SPR)", "Total Stocks (excluding SPR)"),
+    ("crude_commercial", "WCESTUS1", "Crude Oil (commercial, ex-SPR)"),
+    ("cushing", "W_EPC0_SAX_YCUOK_MBBL", "Cushing, Oklahoma (WTI delivery)"),
+    ("crude_total", "WCRSTUS1", "Crude Oil (including SPR)"),
+    ("spr", "WCSSTUS1", "Strategic Petroleum Reserve"),
+    ("gasoline", "WGTSTUS1", "Total Motor Gasoline"),
+    ("distillate", "WDISTUS1", "Distillate Fuel Oil"),
+    ("jet_fuel", "WKJSTUS1", "Kerosene-Type Jet Fuel"),
+    ("propane", "WPRSTUS1", "Propane / Propylene"),
+    ("total_ex_spr", "WTESTUS1", "Total Stocks (excluding SPR)"),
 )
 
-# Supply, refining, trade and demand rows. Everything here is thousand barrels
-# per day except refinery utilisation, which is a percentage.
+# Supply, refining, trade and demand rows: (payload key, EIA series id,
+# display name, unit). Everything is thousand barrels per day except refinery
+# utilisation, which is a percentage.
 PETROLEUM_ACTIVITY_ROWS = (
-    ("production", "Crude Oil Production", "Domestic Production", "US Crude Production", "kb/d"),
-    ("refinery_utilization", "Refiner Inputs and Utilization", "Percent Utilization", "Refinery Utilisation", "%"),
-    ("refinery_inputs", "Refiner Inputs and Utilization", "Crude Oil Inputs", "Refinery Crude Inputs", "kb/d"),
-    ("crude_imports", "Imports", "Total Crude Oil Incl SPR", "Crude Imports", "kb/d"),
-    ("crude_exports", "Exports", "Crude Oil", "Crude Exports", "kb/d"),
-    ("crude_net_imports", "Net Imports (Incl SPR)", "Crude Oil", "Crude Net Imports", "kb/d"),
-    ("products_supplied", "Product Supplied", "Total Product Supplied", "Total Products Supplied", "kb/d"),
-    ("gasoline_demand", "Product Supplied", "Finished Motor Gasoline", "Gasoline Demand", "kb/d"),
-    ("distillate_demand", "Product Supplied", "Distillate Fuel Oil", "Distillate Demand", "kb/d"),
+    ("production", "WCRFPUS2", "US Crude Production", "kb/d"),
+    ("refinery_utilization", "WPULEUS3", "Refinery Utilisation", "%"),
+    ("refinery_inputs", "WCRRIUS2", "Refinery Crude Inputs", "kb/d"),
+    ("crude_imports", "WCRIMUS2", "Crude Imports", "kb/d"),
+    ("crude_exports", "WCREXUS2", "Crude Exports", "kb/d"),
+    ("crude_net_imports", "WCRNTUS2", "Crude Net Imports", "kb/d"),
+    ("products_supplied", "WRPUPUS2", "Total Products Supplied", "kb/d"),
+    ("gasoline_demand", "WGFUPUS2", "Gasoline Demand", "kb/d"),
+    ("distillate_demand", "WDIUPUS2", "Distillate Demand", "kb/d"),
 )
 
 # A build this size or larger is treated as a directional move rather than

@@ -8,45 +8,47 @@ pipeline renders whatever the latest available release is, and a separate
 Wednesday-evening job refreshes this section once the new week is out. When
 Monday is a US federal holiday the whole release slips to Thursday.
 
-Everything is read from Table 9 (U.S. and PAD District Weekly Estimates), the
-one file that carries every number the Highlights leads with. Failures fall
-back to the previous run's cache rather than blanking the dashboard section.
+Every number is read from EIA's weekly supply history workbook by series id
+(see PETROLEUM_HISTORY_URL in config for why not the retired Table 9). Failures
+fall back to the previous run's cache rather than blanking the dashboard
+section.
 """
 
 from __future__ import annotations
 
-import csv
 import io
 import json
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import requests
 
 from .config import (
     NEWS_USER_AGENT,
     PETROLEUM_ACTIVITY_ROWS,
     PETROLEUM_BUILD_THRESHOLD_MMBBL,
-    PETROLEUM_ENCODINGS,
     PETROLEUM_HIGHLIGHTS_URL,
+    PETROLEUM_HISTORY_URL,
     PETROLEUM_LANDING_URL,
+    PETROLEUM_SERIES_URL,
     PETROLEUM_STOCK_ROWS,
-    PETROLEUM_TABLE_URL,
 )
 from .utils import now_ist
 
-REQUEST_TIMEOUT = 30
+REQUEST_TIMEOUT = 60
 
-# Table 9 columns after the two label columns.
-COL_WEEK = 0
-COL_PRIOR = 1
-COL_YEAR_AGO = 2
-COL_FOUR_WEEK = 4
+# EIA data-browser workbooks: row 1 holds series ids, row 2 descriptions, and
+# dated weekly values start on row 3 of each "Data N" sheet.
+SERIES_ID_ROW = 1
+FIRST_DATA_ROW = 3
 
-# EIA writes an en-dash pair into cells that have no value (four-week averages
-# are not published for stock levels, for instance).
-BLANK_CELLS = {"", "-", "--", "– –", "–", "—", "— —", "NA", "W"}
+# The year-ago column of the old Table 9 was the week 52 weeks earlier.
+YEAR_AGO_DAYS = 364
+FOUR_WEEKS = 4
+
+Series = dict[date, float]
 
 
 def fetch_petroleum_status(
@@ -57,9 +59,9 @@ def fetch_petroleum_status(
     cached = _load_cache(cache_path)
 
     try:
-        payload = _parse_table(_download_text(PETROLEUM_TABLE_URL))
+        payload = _build_payload(_download_series())
     except Exception as exc:
-        warnings.append(f"petroleum_status: WPSR table fetch failed ({exc})")
+        warnings.append(f"petroleum_status: EIA weekly history fetch failed ({exc})")
         if cached:
             cached["from_cache"] = True
             cached["cache_reason"] = str(exc)
@@ -67,10 +69,10 @@ def fetch_petroleum_status(
         return _empty_payload()
 
     if not payload.get("stocks"):
-        warnings.append("petroleum_status: table parsed but carried no stock rows")
+        warnings.append("petroleum_status: EIA history parsed but carried no stock rows")
         if cached:
             cached["from_cache"] = True
-            cached["cache_reason"] = "no stock rows in fetched table"
+            cached["cache_reason"] = "no stock rows in fetched history"
             return cached
 
     payload["signal"] = _build_signal(payload)
@@ -84,97 +86,109 @@ def fetch_petroleum_status(
 # ---------------------------------------------------------------------------
 
 
-def _download_text(url: str) -> str:
+def _needed_series() -> set[str]:
+    return {row[1] for row in PETROLEUM_STOCK_ROWS} | {row[1] for row in PETROLEUM_ACTIVITY_ROWS}
+
+
+def _download_series() -> dict[str, Series]:
+    """Every configured series, from the workbook plus per-series fallbacks."""
+    needed = _needed_series()
+    series = _parse_workbook(_download(PETROLEUM_HISTORY_URL), needed)
+    for series_id in sorted(needed - series.keys()):
+        series.update(_parse_workbook(_download(PETROLEUM_SERIES_URL.format(series=series_id)), {series_id}))
+    missing = needed - series.keys()
+    if missing:
+        raise ValueError(f"series missing from EIA history: {', '.join(sorted(missing))}")
+    return series
+
+
+def _download(url: str) -> bytes:
     response = requests.get(
         url,
         timeout=REQUEST_TIMEOUT,
         headers={"User-Agent": NEWS_USER_AGENT, "Accept": "*/*"},
     )
     response.raise_for_status()
-    for encoding in PETROLEUM_ENCODINGS:
-        try:
-            return response.content.decode(encoding)
-        except UnicodeDecodeError:
+    if response.content[:15].lstrip().lower().startswith((b"<!doctype", b"<html")):
+        raise ValueError(f"{url} returned an HTML page, not a workbook")
+    return response.content
+
+
+def _parse_workbook(raw: bytes, wanted: set[str]) -> dict[str, Series]:
+    sheets = pd.read_excel(io.BytesIO(raw), sheet_name=None, header=None)
+    found: dict[str, Series] = {}
+    for name, frame in sheets.items():
+        if not str(name).startswith("Data") or frame.shape[0] <= FIRST_DATA_ROW:
             continue
-    return response.content.decode(PETROLEUM_ENCODINGS[-1], errors="replace")
+        ids = [str(value).strip() for value in frame.iloc[SERIES_ID_ROW].tolist()]
+        dates = pd.to_datetime(frame.iloc[FIRST_DATA_ROW:, 0], errors="coerce")
+        for column, series_id in enumerate(ids):
+            if series_id not in wanted or series_id in found:
+                continue
+            values = pd.to_numeric(frame.iloc[FIRST_DATA_ROW:, column], errors="coerce")
+            found[series_id] = {
+                stamp.date(): float(value)
+                for stamp, value in zip(dates, values)
+                if pd.notna(stamp) and pd.notna(value)
+            }
+    return found
 
 
-def _cell(value: str) -> float | None:
-    text = str(value or "").strip().replace(",", "")
-    if text in BLANK_CELLS or not text:
-        return None
-    try:
-        return float(text)
-    except ValueError:
-        return None
-
-
-def _parse_date(text: str) -> date | None:
-    """Table 9 stamps its columns M/D/YY."""
-    raw = str(text or "").strip()
-    for fmt in ("%m/%d/%y", "%m/%d/%Y"):
-        try:
-            return datetime.strptime(raw, fmt).date()
-        except ValueError:
-            continue
-    return None
-
-
-def _round(value: float | None, digits: int = 3) -> float | None:
-    return None if value is None else round(value, digits)
-
-
-def _parse_table(text: str) -> dict[str, Any]:
-    rows = list(csv.reader(io.StringIO(text)))
-    if not rows:
-        raise ValueError("empty table")
-
-    header = rows[0]
-    week = _parse_date(header[2]) if len(header) > 2 else None
-    prior = _parse_date(header[3]) if len(header) > 3 else None
-    year_ago = _parse_date(header[4]) if len(header) > 4 else None
-    if week is None:
-        raise ValueError(f"unrecognised week column {header[2:3]}")
-
-    # First value wins: section headline rows (e.g. "Crude Oil Inputs") precede
-    # their PAD district children, and some child labels repeat across sections.
-    values: dict[tuple[str, str], list[float | None]] = {}
-    for row in rows[1:]:
-        if len(row) < 3:
-            continue
-        key = (row[0].strip(), row[1].strip())
-        if key in values:
-            continue
-        values[key] = [_cell(cell) for cell in row[2:]]
+def _build_payload(series: dict[str, Series]) -> dict[str, Any]:
+    # The report week is the latest one the headline crude series carries;
+    # every other series is read at that same week so a partial update can
+    # never mix two reports.
+    headline = series[PETROLEUM_STOCK_ROWS[0][1]]
+    weeks = sorted(headline)
+    if len(weeks) < 2:
+        raise ValueError("EIA history has fewer than two weeks of crude stocks")
+    week, prior = weeks[-1], weeks[-2]
+    year_ago = _nearest_week(weeks, week - timedelta(days=YEAR_AGO_DAYS))
 
     payload = _empty_payload()
     payload.update(_release_dates(week, prior, year_ago))
 
-    for key, section, label, name in PETROLEUM_STOCK_ROWS:
-        cells = values.get((section, label))
-        if cells is None:
+    for key, series_id, name in PETROLEUM_STOCK_ROWS:
+        values = _week_values(series[series_id], week, prior, year_ago)
+        if values["latest"] is None:
             continue
-        payload["stocks"].append(_stock_entry(key, name, cells))
+        # Workbook stocks are thousand barrels; the dashboard shows millions.
+        scaled = {k: None if v is None else v / 1000 for k, v in values.items()}
+        payload["stocks"].append(_stock_entry(key, name, scaled))
 
-    for key, section, label, name, unit in PETROLEUM_ACTIVITY_ROWS:
-        cells = values.get((section, label))
-        if cells is None:
+    for key, series_id, name, unit in PETROLEUM_ACTIVITY_ROWS:
+        values = _week_values(series[series_id], week, prior, year_ago)
+        if values["latest"] is None:
             continue
-        payload["activity"].append(_activity_entry(key, name, unit, cells))
+        payload["activity"].append(_activity_entry(key, name, unit, values))
 
     payload["by_key"] = {row["key"]: row for row in payload["stocks"]}
     payload["by_key"].update({row["key"]: row for row in payload["activity"]})
     return payload
 
 
-def _at(cells: list[float | None], index: int) -> float | None:
-    return cells[index] if index < len(cells) else None
+def _nearest_week(weeks: list[date], target: date) -> date | None:
+    """The reported week closest to target, if one is within three days."""
+    best = min(weeks, key=lambda day: abs((day - target).days), default=None)
+    return best if best is not None and abs((best - target).days) <= 3 else None
 
 
-def _stock_entry(key: str, name: str, cells: list[float | None]) -> dict[str, Any]:
-    latest = _at(cells, COL_WEEK)
-    prior = _at(cells, COL_PRIOR)
-    year_ago = _at(cells, COL_YEAR_AGO)
+def _week_values(values: Series, week: date, prior: date, year_ago: date | None) -> dict[str, float | None]:
+    recent = [values.get(week - timedelta(weeks=n)) for n in range(FOUR_WEEKS)]
+    return {
+        "latest": values.get(week),
+        "prior": values.get(prior),
+        "year_ago": values.get(year_ago) if year_ago else None,
+        "four_week_avg": sum(recent) / FOUR_WEEKS if None not in recent else None,
+    }
+
+
+def _round(value: float | None, digits: int = 3) -> float | None:
+    return None if value is None else round(value, digits)
+
+
+def _stock_entry(key: str, name: str, cells: dict[str, float | None]) -> dict[str, Any]:
+    latest, prior, year_ago = cells["latest"], cells["prior"], cells["year_ago"]
     change = None if latest is None or prior is None else latest - prior
     year_ago_change = None if latest is None or year_ago is None else latest - year_ago
     return {
@@ -191,10 +205,8 @@ def _stock_entry(key: str, name: str, cells: list[float | None]) -> dict[str, An
     }
 
 
-def _activity_entry(key: str, name: str, unit: str, cells: list[float | None]) -> dict[str, Any]:
-    latest = _at(cells, COL_WEEK)
-    prior = _at(cells, COL_PRIOR)
-    year_ago = _at(cells, COL_YEAR_AGO)
+def _activity_entry(key: str, name: str, unit: str, cells: dict[str, float | None]) -> dict[str, Any]:
+    latest, prior, year_ago = cells["latest"], cells["prior"], cells["year_ago"]
     change = None if latest is None or prior is None else latest - prior
     return {
         "key": key,
@@ -205,7 +217,7 @@ def _activity_entry(key: str, name: str, unit: str, cells: list[float | None]) -
         "change": _round(change, 1),
         "year_ago": _round(year_ago, 1),
         "year_ago_change": _round(None if latest is None or year_ago is None else latest - year_ago, 1),
-        "four_week_avg": _round(_at(cells, COL_FOUR_WEEK), 1),
+        "four_week_avg": _round(cells["four_week_avg"], 1),
     }
 
 
@@ -330,7 +342,7 @@ def _empty_payload() -> dict[str, Any]:
         "title": "US Weekly Petroleum Status — Crude Oil",
         "landing_url": PETROLEUM_LANDING_URL,
         "highlights_url": PETROLEUM_HIGHLIGHTS_URL,
-        "table_url": PETROLEUM_TABLE_URL,
+        "table_url": PETROLEUM_HISTORY_URL,
         "fetched_at": now_ist().strftime("%d %b %Y, %I:%M %p IST"),
         "fetched_at_iso": now_ist().isoformat(),
         "week_ending": None,
