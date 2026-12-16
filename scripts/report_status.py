@@ -93,7 +93,7 @@ def check_data(today: date) -> tuple[list[str], list[str], list[str]]:
         failures.append("Nifty technicals did not load.")
     for label, snap in tech.items():
         if snap.get("behind_session"):
-            issues.append(f"{label} technicals are one session old ({snap.get('date')}); no second source to complete them.")
+            issues.append(f"{label} technicals are one session old ({snap.get('date')}) — neither Yahoo's daily bars nor its quote had the latest session.")
         elif session and snap.get("date", "") < session:
             issues.append(f"{label} technicals are dated {snap.get('date')}, behind the {session} session.")
     vix = data.get("vix_regime") or {}
@@ -116,6 +116,14 @@ def check_data(today: date) -> tuple[list[str], list[str], list[str]]:
         issues.append("Nifty 50 stock pivots did not load.")
     elif session and (nifty50.get("as_of") or "") < session:
         issues.append(f"Nifty 50 stock pivots are dated {nifty50.get('as_of')}, behind the {session} session.")
+
+    crude = data.get("petroleum") or {}
+    if not crude.get("week_ending"):
+        issues.append("US crude oil (EIA) section did not load.")
+    elif crude.get("from_cache"):
+        issues.append(
+            f"US crude oil (EIA) fetch failed — showing the cached week ending {crude['week_ending']}."
+        )
 
     fo = data.get("fo_positioning") or {}
     if not fo.get("session_date"):

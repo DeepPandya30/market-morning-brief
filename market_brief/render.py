@@ -1978,7 +1978,7 @@ function renderTechnicals() {
   }
 
   if (asOf) {
-    asOf.textContent = `As of ${snap.date || 'N/A'}${snap.last_bar_source === 'nse' ? ' · last bar from NSE' : ''}${snap.behind_session ? ' · one session behind' : ''}`;
+    asOf.textContent = `As of ${snap.date || 'N/A'}${snap.last_bar_source === 'nse' ? ' · last bar from NSE' : snap.last_bar_source === 'yahoo_quote' ? ' · close from Yahoo quote' : ''}${snap.behind_session ? ' · one session behind' : ''}`;
     asOf.title = snap.last_bar_source === 'nse' ? 'Yahoo had not published this session yet; its OHLC was taken from NSE allIndices.' : '';
   }
   if (trend) {

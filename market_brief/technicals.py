@@ -8,6 +8,8 @@ for constituent prices as well as the index series.
 
 from __future__ import annotations
 
+import csv
+import io
 import math
 from typing import Any
 
@@ -16,6 +18,7 @@ import yfinance as yf
 
 from .config import (
     BSE_INDICES,
+    CM_BHAVCOPY_URL,
     INDEX_SERIES_BARS,
     INDEX_TECHNICAL_TICKERS,
     INDIA_VIX_LOOKBACK,
@@ -123,9 +126,19 @@ def _pivot_levels(high: float, low: float, close: float) -> dict[str, float | No
     }
 
 
-def fetch_nifty50_pivots(warnings: list[str]) -> dict[str, Any]:
-    """Pivot levels plus daily/weekly/monthly change for every NIFTY 50 stock."""
-    result: dict[str, Any] = {"as_of": None, "rows": [], "sectors": []}
+def fetch_nifty50_pivots(
+    warnings: list[str],
+    client: Any | None = None,
+    session_date: str | None = None,
+) -> dict[str, Any]:
+    """Pivot levels plus daily/weekly/monthly change for every NIFTY 50 stock.
+
+    With an NSE client and the latest session date, a constituent whose Yahoo
+    history stops one session short is completed from NSE's cash-market
+    bhavcopy, so the pivots are computed from the session that just closed.
+    """
+    result: dict[str, Any] = {"as_of": None, "rows": [], "sectors": [], "nse_filled": []}
+    bhav = _cm_bhavcopy(client, session_date, warnings)
     symbols = list(NIFTY50_CONSTITUENTS)
     tickers = [f"{symbol}.NS" for symbol in symbols]
 
@@ -142,6 +155,9 @@ def fetch_nifty50_pivots(warnings: list[str]) -> dict[str, Any]:
         if sub is None or len(sub) < 2:
             warnings.append(f"nifty50_{symbol}: no usable price history")
             continue
+        sub, filled = _fill_stock_session(sub, symbol, session_date, bhav)
+        if filled:
+            result["nse_filled"].append(symbol)
 
         closes = sub["Close"]
         last = sub.iloc[-1]
@@ -179,10 +195,73 @@ def fetch_nifty50_pivots(warnings: list[str]) -> dict[str, Any]:
 
     rows.sort(key=lambda r: r["change_pct"] if r["change_pct"] is not None else -999999, reverse=True)
     result["rows"] = rows
-    result["as_of"] = rows[0]["date"]
+    # The oldest constituent date, so one stock left behind still shows up.
+    result["as_of"] = min(row["date"] for row in rows)
     result["sectors"] = _sector_rollup(rows)
     result["breadth"] = _breadth(rows)
     return result
+
+
+def _cm_bhavcopy(client: Any | None, session_date: str | None, warnings: list[str]) -> dict[str, dict[str, float]]:
+    """EQ-series OHLC by symbol from the NSE cash-market bhavcopy, or {}."""
+    if client is None or not session_date:
+        return {}
+    url = CM_BHAVCOPY_URL.format(ddmmyyyy=pd.Timestamp(session_date).strftime("%d%m%Y"))
+    try:
+        content = client.get_file(url, referer="https://www.nseindia.com/all-reports")
+    except Exception as exc:
+        warnings.append(f"nifty50_pivots: CM bhavcopy for {session_date} unavailable ({exc})")
+        return {}
+    if not content:
+        return {}
+    bars: dict[str, dict[str, float]] = {}
+    reader = csv.DictReader(io.StringIO(content.decode("utf-8", errors="replace")))
+    for raw in reader:
+        row = {str(k).strip(): str(v).strip() for k, v in raw.items() if k}
+        if row.get("SERIES") != "EQ":
+            continue
+        try:
+            if pd.Timestamp(row["DATE1"]).date().isoformat() != session_date:
+                continue
+            bars[row["SYMBOL"]] = {
+                "open": float(row["OPEN_PRICE"]),
+                "high": float(row["HIGH_PRICE"]),
+                "low": float(row["LOW_PRICE"]),
+                "close": float(row["CLOSE_PRICE"]),
+                "prev_close": float(row["PREV_CLOSE"]),
+                "volume": float(row["TTL_TRD_QNTY"]),
+            }
+        except (KeyError, ValueError):
+            continue
+    return bars
+
+
+# A bhavcopy bar is spliced on only when its previous close is Yahoo's last
+# close, i.e. exactly one session is missing and no corporate action sits in
+# between (Yahoo's raw closes are unadjusted, matching NSE's PREV_CLOSE).
+_STOCK_SPLICE_REL = 0.002
+
+
+def _fill_stock_session(
+    sub: pd.DataFrame, symbol: str, session_date: str | None, bhav: dict[str, dict[str, float]]
+) -> tuple[pd.DataFrame, bool]:
+    bar = bhav.get(symbol)
+    if not bar or not session_date:
+        return sub, False
+    last = _naive_dates(sub.index[-1:])[0]
+    session_ts = pd.Timestamp(session_date)
+    if session_ts <= last or (session_ts - last).days > _SPLICE_MAX_GAP_DAYS:
+        return sub, False
+    last_close = float(sub["Close"].iloc[-1])
+    if not last_close or abs(bar["prev_close"] - last_close) > last_close * _STOCK_SPLICE_REL:
+        return sub, False
+    stamp = session_ts.tz_localize(sub.index.tz) if sub.index.tz is not None else session_ts
+    values = {
+        "Open": bar["open"], "High": bar["high"], "Low": bar["low"],
+        "Close": bar["close"], "Adj Close": bar["close"], "Volume": bar["volume"],
+    }
+    extra = pd.DataFrame([values], index=pd.DatetimeIndex([stamp], name=sub.index.name))
+    return pd.concat([sub, extra.reindex(columns=sub.columns)]), True
 
 
 def _pivot_zone(close: float, levels: dict[str, Any]) -> str:
@@ -424,19 +503,86 @@ def fetch_index_technicals(
         sub, provenance = _fill_from_nse(
             sub, label, nse_indices, (nse_history or {}).get(label), warnings, f"index_technicals_{label}"
         )
+        session = (nse_indices or {}).get("session_date")
+        if label in BSE_INDICES and session:
+            sub, provenance = _fill_bse_close_from_quote(sub, frame, ticker, session, provenance, warnings, label)
         result[label] = _index_snapshot(label, ticker, sub)
         result[label].update(provenance)
-        session = (nse_indices or {}).get("session_date")
         if label in BSE_INDICES and session and result[label]["date"] < session:
             # No second source for BSE indices: say it is late rather than
             # leave it looking as current as the NSE indices beside it.
             result[label]["behind_session"] = session
             warnings.append(
                 f"index_technicals_{label}: Yahoo's latest bar is {result[label]['date']}, "
-                f"behind the {session} session — no BSE source to complete it"
+                f"behind the {session} session — Yahoo's quote could not complete it either"
             )
     return result
 
+
+def _fill_bse_close_from_quote(
+    sub: pd.DataFrame,
+    raw: pd.DataFrame | None,
+    ticker: str,
+    session: str,
+    provenance: dict[str, Any],
+    warnings: list[str],
+    label: str,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Complete a BSE index's latest session from Yahoo's quote.
+
+    At 07:50 IST Yahoo's daily row for the last Sensex session often has its
+    open, high and low but no close yet, so it is dropped as incomplete. The
+    quote endpoint already carries the official close (regularMarketPrice,
+    stamped after the 15:30 IST close), which completes that row.
+    """
+    last = _naive_dates(sub.index[-1:])[0]
+    session_ts = pd.Timestamp(session)
+    if session_ts <= last or (session_ts - last).days > _SPLICE_MAX_GAP_DAYS:
+        return sub, provenance
+    try:
+        meta = yf.Ticker(ticker).get_history_metadata() or {}
+    except Exception as exc:
+        warnings.append(f"index_technicals_{label}: Yahoo quote fallback failed ({exc})")
+        return sub, provenance
+    price, stamp = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if not price or not stamp:
+        return sub, provenance
+    quoted = pd.Timestamp(stamp, unit="s", tz="UTC").tz_convert("Asia/Kolkata")
+    if quoted.date() != session_ts.date() or (quoted.hour, quoted.minute) < _QUOTE_AFTER_CLOSE:
+        return sub, provenance
+
+    partial = _partial_row(raw, ticker, session_ts)
+    high = meta.get("regularMarketDayHigh") or (partial or {}).get("High")
+    low = meta.get("regularMarketDayLow") or (partial or {}).get("Low")
+    open_ = (partial or {}).get("Open")
+    if not all(v and v > 0 for v in (open_, high, low)):
+        return sub, provenance
+    bar = {"open": float(open_), "high": float(high), "low": float(low), "close": float(price)}
+    sub = pd.concat([sub, _nse_bars([(session_ts, bar)], sub)])
+    warnings.append(
+        f"index_technicals_{label}: Yahoo's {session} daily bar had no close yet — "
+        "close taken from Yahoo's quote"
+    )
+    return sub, {**provenance, "last_bar_source": "yahoo_quote"}
+
+
+# The quote is a closing price only once the 15:30 IST close has passed.
+_QUOTE_AFTER_CLOSE = (15, 30)
+
+
+def _partial_row(raw: pd.DataFrame | None, ticker: str, session_ts: pd.Timestamp) -> dict[str, float] | None:
+    """The session's row from the raw download, before NaN closes are dropped."""
+    if raw is None or raw.empty:
+        return None
+    try:
+        frame = raw[ticker] if isinstance(raw.columns, pd.MultiIndex) else raw
+    except KeyError:
+        return None
+    rows = frame[_naive_dates(frame.index) == session_ts]
+    if rows.empty:
+        return None
+    row = rows.iloc[-1]
+    return {key: float(row[key]) for key in ("Open", "High", "Low") if key in row and pd.notna(row[key])}
 
 def _index_snapshot(label: str, ticker: str, frame: pd.DataFrame) -> dict[str, Any]:
     closes = frame["Close"]
