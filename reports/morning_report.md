@@ -1,19 +1,19 @@
 # Morning Market Brief - 17 December 2026
 
-Generated at: **17 Dec 2026, 07:51 AM IST**
+Generated at: **17 Dec 2026, 08:40 AM IST**
 
 ## Final View
 
 - **Market Bias:** Mild Bearish
 - **Score:** -3
-- **Confidence:** Medium
-- **Core 5-Factor Model:** Mild Bullish (+2.5 of 6, Medium confidence)
-- **Meeting View:** Market setup is Mild Bearish. Avoid chasing upside unless Nifty reclaims resistance near N/A.
+- **Confidence:** High
+- **Core 5-Factor Model:** Mild Bullish (+2.5 of 6, High confidence)
+- **Meeting View:** Market setup is Mild Bearish. Avoid chasing upside unless Nifty reclaims resistance near 27,500.
 
 ## Expected Opening
 
-- GIFT Nifty: 25,613, change -117.00 (-0.45%)
-- India VIX: N/A (N/A)
+- GIFT Nifty: 25,616, change -113.50 (-0.44%)
+- India VIX: 14.58 (2.33%)
 
 ## Global Market Cues
 
@@ -22,22 +22,22 @@ Generated at: **17 Dec 2026, 07:51 AM IST**
 | US | Nasdaq | 23,448 | 1.48% | 2026-12-16 |
 | US | Dow Jones | 47,916 | 0.43% | 2026-12-16 |
 | US | S&P 500 | 6,974 | 1.17% | 2026-12-16 |
-| Europe | FTSE 100 | 10,605 | -1.42% | 2026-12-15 |
-| Europe | CAC 40 | 8,124 | -1.12% | 2026-12-15 |
-| Europe | DAX | 25,142 | -0.85% | 2026-12-15 |
-| Asia | Hang Seng | 21,799 | -1.48% | 2026-12-17 |
-| Asia | Nikkei 225 | 59,376 | 2.02% | 2026-12-17 |
+| Europe | FTSE 100 | 10,497 | -1.02% | 2026-12-16 |
+| Europe | CAC 40 | 8,013 | -1.37% | 2026-12-16 |
+| Europe | DAX | 24,823 | -1.27% | 2026-12-16 |
+| Asia | Hang Seng | 21,868 | -0.40% | 2026-12-17 |
+| Asia | Nikkei 225 | 59,525 | 2.57% | 2026-12-17 |
 
 ## Global Commodities
 
 | Commodity | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Gold | GC=F | 3,696 | -41.90 | -1.12% | 2026-12-16 |
-| Silver | SI=F | 42.94 | 0.00 | 0.00% | 2026-12-16 |
-| Crude Oil WTI | CL=F | 79.21 | 3.13 | 4.11% | 2026-12-16 |
-| Copper | HG=F | 5.41 | 0.17 | 3.17% | 2026-12-16 |
-| Brent Oil | BZ=F | 85.53 | 2.36 | 2.84% | 2026-12-16 |
-| Natural Gas | NG=F | 3.94 | 0.09 | 2.23% | 2026-12-16 |
+| Gold | GC=F | 3,695 | 56.00 | 1.54% | 2026-12-17 |
+| Silver | SI=F | 42.91 | 1.53 | 3.69% | 2026-12-17 |
+| Crude Oil WTI | CL=F | 79.65 | 1.31 | 1.67% | 2026-12-17 |
+| Copper | HG=F | 5.42 | 0.20 | 3.78% | 2026-12-17 |
+| Brent Oil | BZ=F | 86.06 | -0.12 | -0.14% | 2026-12-17 |
+| Natural Gas | NG=F | 3.95 | 0.06 | 1.46% | 2026-12-17 |
 
 ## US Natural Gas Storage (EIA Weekly)
 
@@ -94,214 +94,255 @@ Generated at: **17 Dec 2026, 07:51 AM IST**
 
 | Coin | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Bitcoin | BTC-USD | 44,793 | 558.96 | 1.26% | 2026-12-17 |
-| Ethereum | ETH-USD | 1,389 | 9.07 | 0.66% | 2026-12-17 |
-| Solana | SOL-USD | 55.08 | 0.21 | 0.39% | 2026-12-17 |
-| Cardano | ADA-USD | 0.12 | 0.00 | 1.23% | 2026-12-17 |
-| Ripple | XRP-USD | 0.74 | -0.00 | -0.14% | 2026-12-17 |
+| Bitcoin | BTC-USD | 44,853 | 618.53 | 1.40% | 2026-12-17 |
+| Ethereum | ETH-USD | 1,393 | 13.15 | 0.95% | 2026-12-17 |
+| Solana | SOL-USD | 55.30 | 0.43 | 0.79% | 2026-12-17 |
+| Cardano | ADA-USD | 0.12 | 0.00 | 1.48% | 2026-12-17 |
+| Ripple | XRP-USD | 0.74 | -0.00 | -0.04% | 2026-12-17 |
 
 ## Currency Market
 
 | Pair | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| GBP/USD | GBPUSD=X | 1.28 | -0.01 | -0.54% | 2026-12-17 |
-| EUR/USD | EURUSD=X | 1.07 | -0.01 | -0.69% | 2026-12-17 |
-| USD/CHF | CHF=X | 0.87 | 0.00 | 0.50% | 2026-12-17 |
-| USD/JPY | JPY=X | 162.08 | 0.29 | 0.18% | 2026-12-17 |
-| DXY | DX-Y.NYB | 106.47 | 0.75 | 0.71% | 2026-12-16 |
+| GBP/USD | GBPUSD=X | 1.28 | -0.01 | -0.57% | 2026-12-17 |
+| EUR/USD | EURUSD=X | 1.07 | -0.01 | -0.74% | 2026-12-17 |
+| USD/CHF | CHF=X | 0.87 | 0.00 | 0.51% | 2026-12-17 |
+| USD/JPY | JPY=X | 162.12 | 0.32 | 0.20% | 2026-12-17 |
+| DXY | DX-Y.NYB | 106.49 | -0.13 | -0.12% | 2026-12-17 |
 | USD/INR | INR=X | 92.08 | 0.07 | 0.08% | 2026-12-17 |
 
 ## FII / DII Flow
 
-- FII net: **N/A**
-- DII net: **N/A**
-- Combined institutional flow: **N/A**
+- FII net: **₹1,984.41 Cr**
+- DII net: **₹-426.36 Cr**
+- Combined institutional flow: **₹1,558.05 Cr**
 
 ## Open Interest View
 
 | Index | Spot | PCR | Support | Resistance | Source |
 |---|---:|---:|---:|---:|---|
-| Nifty | N/A | N/A | N/A | N/A | N/A |
-| Bank Nifty | N/A | N/A | N/A | N/A | N/A |
+| Nifty | 25,667 | 0.60 | 25,200 | 27,500 | nse_nextapi |
+| Bank Nifty | 63,251 | 0.75 | 60,000 | 66,000 | nse_nextapi |
 
 ## Sector View
 
 ### Strong Sectors
-- Sector data not available.
+- NIFTY FMCG: 0.28%
+- NIFTY METAL: 0.06%
+- NIFTY MEDIA: -0.17%
 
 ### Weak Sectors
-- Sector data not available.
+- NIFTY PSU BANK: -3.75%
+- NIFTY IT: -2.71%
+- NIFTY OIL & GAS: -1.58%
 
 ## Index Moving Averages & Indicators
 
 | Index | Close | Daily % | Weekly % | Monthly % | 20 DMA | 50 DMA | 100 DMA | 200 DMA | Trend |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NIFTY 50 | 25,901 | -0.12% | -0.13% | 3.01% | 25,747 | 24,318 | 24,110 | 24,011 | Strong uptrend |
-| NIFTY BANK | 64,082 | -0.48% | -0.12% | 4.99% | 63,731 | 59,219 | 58,085 | 57,034 | Strong uptrend |
-| SENSEX | 84,460 | -0.17% | 0.06% | 3.51% | 83,838 | 78,789 | 77,592 | 77,147 | Strong uptrend |
+| NIFTY 50 | 25,667 | -0.90% | -1.14% | 1.49% | 25,761 | 24,431 | 24,138 | 24,008 | Mild uptrend |
+| NIFTY BANK | 63,251 | -1.30% | -1.63% | 2.72% | 63,780 | 59,478 | 58,169 | 57,032 | Mild uptrend |
+| SENSEX | 83,537 | -1.09% | -1.15% | 1.74% | 83,888 | 79,021 | 77,659 | 77,150 | Mild uptrend |
 
 ### NIFTY 50 Indicators
 
-- **RSI (14):** 61.80 (Bullish) — Overbought above 70, oversold below 30
-- **MACD (12,26,9):** 400.01 (Bearish) — Signal 478.11 · Histogram -78.1
-- **Bollinger (20,2):** 25,747 (Inside bands) — Upper 26219.9 · Lower 25274.63
-- **ATR (14):** 324.97 (Volatility) — 1.25% of spot — expected daily range
-- **Pivot levels:** S2 25,687 · S1 25,794 · PP 25,922 · R1 26,029 · R2 26,157
+- **RSI (14):** 55.60 (Bullish) — Overbought above 70, oversold below 30
+- **MACD (12,26,9):** 345.67 (Bearish) — Signal 438.18 · Histogram -92.51
+- **Bollinger (20,2):** 25,761 (Inside bands) — Upper 26204.7 · Lower 25317.76
+- **ATR (14):** 318.54 (Volatility) — 1.24% of spot — expected daily range
+- **Pivot levels:** S2 25,485 · S1 25,576 · PP 25,728 · R1 25,819 · R2 25,971
 
 ### NIFTY BANK Indicators
 
-- **RSI (14):** 61.30 (Bullish) — Overbought above 70, oversold below 30
-- **MACD (12,26,9):** 1,374 (Bearish) — Signal 1610.82 · Histogram -236.59
-- **Bollinger (20,2):** 63,731 (Inside bands) — Upper 65306.45 · Lower 62155.87
-- **ATR (14):** 998.69 (Volatility) — 1.56% of spot — expected daily range
-- **Pivot levels:** S2 63,398 · S1 63,740 · PP 64,292 · R1 64,633 · R2 65,185
+- **RSI (14):** 54.90 (Neutral) — Overbought above 70, oversold below 30
+- **MACD (12,26,9):** 1,195 (Bearish) — Signal 1503.3 · Histogram -308.47
+- **Bollinger (20,2):** 63,780 (Inside bands) — Upper 65219.68 · Lower 62340.41
+- **ATR (14):** 995.64 (Volatility) — 1.57% of spot — expected daily range
+- **Pivot levels:** S2 62,505 · S1 62,878 · PP 63,444 · R1 63,816 · R2 64,382
 
 ### SENSEX Indicators
 
-- **RSI (14):** 63.00 (Bullish) — Overbought above 70, oversold below 30
-- **MACD (12,26,9):** 1,460 (Bearish) — Signal 1725.01 · Histogram -265.02
-- **Bollinger (20,2):** 83,838 (Inside bands) — Upper 85487.82 · Lower 82187.35
-- **ATR (14):** 1,087 (Volatility) — 1.29% of spot — expected daily range
-- **Pivot levels:** S2 83,781 · S1 84,120 · PP 84,552 · R1 84,892 · R2 85,324
+- **RSI (14):** 56.20 (Bullish) — Overbought above 70, oversold below 30
+- **MACD (12,26,9):** 1,310 (Bearish) — Signal 1642.0 · Histogram -332.06
+- **Bollinger (20,2):** 83,888 (Inside bands) — Upper 85428.25 · Lower 82347.42
+- **ATR (14):** 1,081 (Volatility) — 1.29% of spot — expected daily range
+- **Pivot levels:** S2 82,889 · S1 83,213 · PP 83,774 · R1 84,098 · R2 84,659
 
 
 ## Nifty 50 Pivot Table
 
-Breadth as of 2026-12-15: **23 advancing / 26 declining**, 19 of 50 trading above their daily pivot. Average change: 0.09% daily, -0.09% weekly, 2.40% monthly.
+Breadth as of 2026-12-16: **13 advancing / 37 declining**, 12 of 50 trading above their daily pivot. Average change: -0.74% daily, -0.87% weekly, 1.21% monthly.
 
 | Stock | LTP | Daily % | Weekly % | Monthly % | S2 | S1 | Pivot | R1 | R2 | RSI | Zone |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| SUNPHARMA | 2,043 | 2.59% | 6.39% | 8.65% | 1,952 | 1,997 | 2,023 | 2,068 | 2,093 | 70.60 | Pivot - R1 |
-| SBILIFE | 1,813 | 2.20% | -0.44% | 1.29% | 1,757 | 1,785 | 1,803 | 1,831 | 1,849 | 53.10 | Pivot - R1 |
-| LT | 4,261 | 2.05% | 2.43% | 2.83% | 4,123 | 4,192 | 4,231 | 4,300 | 4,339 | 65.50 | Pivot - R1 |
-| EICHERMOT | 8,460 | 1.59% | 2.60% | 10.59% | 8,190 | 8,325 | 8,425 | 8,560 | 8,660 | 71.10 | Pivot - R1 |
-| APOLLOHOSP | 9,576 | 1.45% | 2.42% | 12.32% | 9,367 | 9,472 | 9,556 | 9,661 | 9,745 | 70.90 | Pivot - R1 |
-| TRENT | 3,204 | 1.27% | -2.96% | 1.23% | 3,093 | 3,148 | 3,177 | 3,233 | 3,261 | 49.30 | Pivot - R1 |
-| BAJAJ-AUTO | 10,763 | 1.22% | 5.00% | -0.80% | 10,402 | 10,582 | 10,747 | 10,927 | 11,092 | 57.60 | Pivot - R1 |
-| HDFCLIFE | 609.30 | 1.18% | 4.56% | 2.88% | 589.57 | 599.43 | 608.07 | 617.93 | 626.57 | 63.10 | Pivot - R1 |
-| TECHM | 958.35 | 0.99% | -0.01% | 8.66% | 933.58 | 945.97 | 962.43 | 974.82 | 991.28 | 61.10 | S1 - Pivot |
-| CIPLA | 1,523 | 0.96% | 1.61% | 9.43% | 1,485 | 1,504 | 1,518 | 1,537 | 1,551 | 72.90 | Pivot - R1 |
-| INDIGO | 5,793 | 0.89% | 2.08% | 3.68% | 5,692 | 5,742 | 5,779 | 5,829 | 5,866 | 64.30 | Pivot - R1 |
-| ETERNAL | 408.60 | 0.81% | 7.70% | 12.36% | 401.83 | 405.22 | 408.28 | 411.67 | 414.73 | 72.60 | Pivot - R1 |
-| DRREDDY | 1,383 | 0.79% | -4.38% | 0.25% | 1,355 | 1,369 | 1,379 | 1,394 | 1,404 | 51.30 | Pivot - R1 |
-| GRASIM | 3,145 | 0.70% | 0.82% | 3.65% | 3,100 | 3,123 | 3,149 | 3,171 | 3,197 | 53.60 | S1 - Pivot |
-| BEL | 426.90 | 0.59% | 4.31% | 6.50% | 415.97 | 421.43 | 424.17 | 429.63 | 432.37 | 65.90 | Pivot - R1 |
-| TCS | 2,630 | 0.59% | -1.39% | 9.24% | 2,559 | 2,595 | 2,633 | 2,669 | 2,707 | 58.40 | S1 - Pivot |
-| HCLTECH | 1,529 | 0.51% | -1.68% | 10.94% | 1,486 | 1,507 | 1,527 | 1,549 | 1,569 | 60.50 | Pivot - R1 |
-| BAJAJFINSV | 1,900 | 0.45% | 3.55% | 1.85% | 1,864 | 1,882 | 1,896 | 1,913 | 1,927 | 60.30 | Pivot - R1 |
-| TITAN | 4,784 | 0.32% | -0.92% | -1.25% | 4,737 | 4,761 | 4,800 | 4,824 | 4,864 | 54.70 | S1 - Pivot |
-| BHARTIARTL | 2,021 | 0.24% | -0.62% | -4.03% | 1,982 | 2,002 | 2,023 | 2,043 | 2,064 | 46.00 | S1 - Pivot |
-| MAXHEALTH | 1,096 | 0.19% | 2.26% | 15.76% | 1,068 | 1,082 | 1,096 | 1,110 | 1,124 | 64.10 | Pivot - R1 |
-| NESTLEIND | 1,289 | 0.12% | -1.32% | 2.03% | 1,272 | 1,280 | 1,290 | 1,298 | 1,308 | 48.80 | S1 - Pivot |
-| TATACONSUM | 1,144 | 0.04% | -0.90% | 6.06% | 1,129 | 1,137 | 1,151 | 1,159 | 1,173 | 57.40 | S1 - Pivot |
-| NTPC | 319.00 | 0.00% | -1.09% | -0.03% | 315.40 | 317.20 | 318.85 | 320.65 | 322.30 | 48.30 | Pivot - R1 |
-| MARUTI | 13,653 | -0.01% | 0.21% | 6.22% | 13,452 | 13,553 | 13,700 | 13,801 | 13,948 | 59.40 | S1 - Pivot |
-| JIOFIN | 212.45 | -0.02% | -0.86% | -6.62% | 209.15 | 210.80 | 212.65 | 214.30 | 216.15 | 39.20 | S1 - Pivot |
-| AXISBANK | 1,462 | -0.04% | 2.47% | 9.86% | 1,438 | 1,450 | 1,464 | 1,477 | 1,491 | 65.60 | S1 - Pivot |
-| M&M | 3,523 | -0.05% | 3.53% | 5.71% | 3,444 | 3,484 | 3,511 | 3,551 | 3,578 | 64.60 | Pivot - R1 |
-| HINDALCO | 923.95 | -0.08% | -0.08% | -2.08% | 902.58 | 913.27 | 921.93 | 932.62 | 941.28 | 51.40 | Pivot - R1 |
-| HDFCBANK | 874.20 | -0.09% | 0.38% | 8.73% | 866.00 | 870.10 | 878.20 | 882.30 | 890.40 | 66.50 | S1 - Pivot |
-| SHRIRAMFIN | 897.00 | -0.11% | -1.84% | -7.53% | 879.00 | 888.00 | 899.00 | 908.00 | 919.00 | 40.60 | S1 - Pivot |
-| HINDUNILVR | 2,180 | -0.22% | -3.25% | 9.39% | 2,152 | 2,166 | 2,184 | 2,198 | 2,216 | 60.50 | S1 - Pivot |
-| TMPV | 261.60 | -0.46% | -0.21% | -8.98% | 256.70 | 259.15 | 262.25 | 264.70 | 267.80 | 45.50 | S1 - Pivot |
-| ITC | 299.10 | -0.50% | -0.89% | 4.95% | 293.97 | 296.53 | 299.52 | 302.08 | 305.07 | 53.90 | S1 - Pivot |
-| JSWSTEEL | 1,302 | -0.51% | -3.75% | -3.38% | 1,283 | 1,293 | 1,305 | 1,314 | 1,326 | 46.20 | S1 - Pivot |
-| TATASTEEL | 160.00 | -0.62% | -3.38% | -14.29% | 158.54 | 159.27 | 160.68 | 161.41 | 162.82 | 36.00 | S1 - Pivot |
-| ICICIBANK | 1,668 | -0.65% | 0.06% | 5.30% | 1,641 | 1,654 | 1,669 | 1,682 | 1,696 | 62.60 | S1 - Pivot |
-| ASIANPAINT | 2,611 | -0.67% | 0.45% | 2.40% | 2,584 | 2,598 | 2,617 | 2,630 | 2,649 | 58.40 | S1 - Pivot |
-| SBIN | 1,119 | -0.68% | -0.32% | 3.65% | 1,111 | 1,115 | 1,122 | 1,126 | 1,133 | 54.90 | S1 - Pivot |
-| COALINDIA | 384.95 | -0.72% | -1.57% | -4.60% | 381.98 | 383.47 | 386.23 | 387.72 | 390.48 | 40.90 | S1 - Pivot |
-| BAJFINANCE | 1,095 | -0.80% | 1.31% | -2.00% | 1,075 | 1,085 | 1,098 | 1,108 | 1,121 | 54.60 | S1 - Pivot |
-| ADANIENT | 2,445 | -0.86% | -4.76% | -9.05% | 2,412 | 2,428 | 2,459 | 2,476 | 2,507 | 27.10 | S1 - Pivot |
-| ULTRACEMCO | 12,113 | -0.88% | -1.58% | 0.11% | 11,916 | 12,014 | 12,212 | 12,310 | 12,508 | 48.60 | S1 - Pivot |
-| ONGC | 218.00 | -0.91% | -3.11% | -3.11% | 216.83 | 217.42 | 218.58 | 219.17 | 220.33 | 38.40 | S1 - Pivot |
-| RELIANCE | 1,271 | -0.99% | -4.23% | -5.13% | 1,257 | 1,264 | 1,277 | 1,284 | 1,297 | 36.90 | S1 - Pivot |
-| WIPRO | 194.19 | -1.02% | -4.04% | -0.21% | 191.82 | 193.00 | 195.20 | 196.38 | 198.58 | 50.70 | S1 - Pivot |
-| KOTAKBANK | 516.20 | -1.19% | -0.50% | 5.66% | 506.33 | 511.27 | 518.13 | 523.07 | 529.93 | 58.70 | S1 - Pivot |
-| ADANIPORTS | 1,838 | -1.32% | -3.63% | -3.44% | 1,805 | 1,821 | 1,850 | 1,867 | 1,896 | 41.00 | S1 - Pivot |
-| POWERGRID | 263.50 | -1.77% | 0.34% | 2.35% | 257.20 | 260.35 | 264.55 | 267.70 | 271.90 | 49.20 | S1 - Pivot |
-| INFY | 1,164 | -2.11% | -5.27% | 1.98% | 1,149 | 1,156 | 1,172 | 1,179 | 1,195 | 49.20 | S1 - Pivot |
+| SUNPHARMA | 2,084 | 2.04% | 7.60% | 11.61% | 2,000 | 2,042 | 2,063 | 2,105 | 2,126 | 73.80 | Pivot - R1 |
+| NESTLEIND | 1,315 | 2.03% | 1.39% | 1.39% | 1,263 | 1,289 | 1,306 | 1,332 | 1,350 | 55.70 | Pivot - R1 |
+| TATASTEEL | 162.26 | 1.41% | -0.91% | -10.97% | 158.22 | 160.24 | 161.77 | 163.79 | 165.32 | 40.90 | Pivot - R1 |
+| MAXHEALTH | 1,106 | 0.92% | 2.50% | 9.57% | 1,071 | 1,089 | 1,109 | 1,127 | 1,147 | 65.80 | S1 - Pivot |
+| JSWSTEEL | 1,312 | 0.77% | -3.39% | -1.66% | 1,283 | 1,298 | 1,313 | 1,328 | 1,343 | 49.20 | S1 - Pivot |
+| TATACONSUM | 1,153 | 0.74% | 0.65% | 3.17% | 1,136 | 1,145 | 1,151 | 1,159 | 1,165 | 59.30 | Pivot - R1 |
+| LT | 4,290 | 0.68% | 3.69% | 3.62% | 4,211 | 4,251 | 4,304 | 4,344 | 4,397 | 67.40 | S1 - Pivot |
+| HDFCBANK | 879.00 | 0.55% | 1.44% | 7.65% | 863.87 | 871.43 | 876.02 | 883.58 | 888.17 | 67.80 | Pivot - R1 |
+| HDFCLIFE | 612.65 | 0.55% | 6.19% | 1.35% | 600.12 | 606.38 | 610.27 | 616.53 | 620.42 | 64.20 | Pivot - R1 |
+| POWERGRID | 264.15 | 0.25% | -1.80% | 0.74% | 259.92 | 262.03 | 263.92 | 266.03 | 267.92 | 49.90 | Pivot - R1 |
+| KOTAKBANK | 517.00 | 0.15% | -0.33% | 4.61% | 507.63 | 512.32 | 517.58 | 522.27 | 527.53 | 59.10 | S1 - Pivot |
+| INDIGO | 5,800 | 0.12% | 2.56% | 4.62% | 5,704 | 5,752 | 5,784 | 5,832 | 5,864 | 64.50 | Pivot - R1 |
+| HINDALCO | 925.00 | 0.11% | -0.35% | 0.18% | 915.63 | 920.32 | 927.43 | 932.12 | 939.23 | 51.70 | S1 - Pivot |
+| BHARTIARTL | 2,021 | -0.02% | -0.50% | -6.16% | 1,996 | 2,008 | 2,015 | 2,028 | 2,035 | 45.90 | Pivot - R1 |
+| ADANIPORTS | 1,837 | -0.04% | -3.76% | -2.95% | 1,812 | 1,825 | 1,833 | 1,846 | 1,854 | 40.80 | Pivot - R1 |
+| APOLLOHOSP | 9,566 | -0.11% | 2.20% | 9.06% | 9,431 | 9,499 | 9,572 | 9,639 | 9,712 | 70.30 | S1 - Pivot |
+| ITC | 298.70 | -0.13% | -0.60% | 1.22% | 294.93 | 296.82 | 298.88 | 300.77 | 302.83 | 53.40 | S1 - Pivot |
+| NTPC | 318.60 | -0.13% | 0.25% | -0.82% | 313.93 | 316.27 | 318.88 | 321.22 | 323.83 | 47.90 | S1 - Pivot |
+| HINDUNILVR | 2,175 | -0.23% | -2.62% | 8.73% | 2,150 | 2,162 | 2,179 | 2,191 | 2,208 | 59.50 | S1 - Pivot |
+| GRASIM | 3,137 | -0.24% | -0.07% | 1.71% | 3,105 | 3,121 | 3,143 | 3,159 | 3,181 | 52.80 | S1 - Pivot |
+| EICHERMOT | 8,430 | -0.35% | 2.44% | 10.94% | 8,275 | 8,353 | 8,439 | 8,516 | 8,602 | 69.20 | S1 - Pivot |
+| MARUTI | 13,600 | -0.39% | 0.74% | 8.19% | 13,348 | 13,474 | 13,657 | 13,783 | 13,966 | 57.80 | S1 - Pivot |
+| ETERNAL | 406.95 | -0.40% | 1.14% | 9.66% | 399.75 | 403.35 | 408.65 | 412.25 | 417.55 | 70.90 | S1 - Pivot |
+| SBILIFE | 1,804 | -0.49% | -0.73% | -1.29% | 1,784 | 1,794 | 1,808 | 1,818 | 1,832 | 51.20 | S1 - Pivot |
+| COALINDIA | 382.20 | -0.71% | -1.80% | -3.85% | 378.33 | 380.27 | 384.13 | 386.07 | 389.93 | 38.30 | S1 - Pivot |
+| ADANIENT | 2,424 | -0.85% | -3.58% | -8.84% | 2,376 | 2,400 | 2,437 | 2,461 | 2,498 | 25.50 | S1 - Pivot |
+| BEL | 423.20 | -0.87% | 2.79% | 5.43% | 418.07 | 420.63 | 424.52 | 427.08 | 430.97 | 61.80 | S1 - Pivot |
+| JIOFIN | 210.55 | -0.89% | -2.39% | -6.84% | 208.32 | 209.43 | 211.67 | 212.78 | 215.02 | 36.70 | S1 - Pivot |
+| DRREDDY | 1,371 | -0.90% | -5.06% | -0.50% | 1,337 | 1,354 | 1,370 | 1,387 | 1,404 | 48.50 | Pivot - R1 |
+| CIPLA | 1,508 | -0.96% | 1.44% | 8.17% | 1,489 | 1,498 | 1,517 | 1,527 | 1,546 | 66.80 | S1 - Pivot |
+| M&M | 3,489 | -0.97% | 3.66% | 4.50% | 3,432 | 3,461 | 3,501 | 3,530 | 3,570 | 60.80 | S1 - Pivot |
+| SHRIRAMFIN | 887.90 | -1.01% | -2.91% | -9.25% | 865.57 | 876.73 | 893.17 | 904.33 | 920.77 | 38.40 | S1 - Pivot |
+| ULTRACEMCO | 11,990 | -1.02% | -2.00% | -2.28% | 11,839 | 11,914 | 12,057 | 12,132 | 12,275 | 45.70 | S1 - Pivot |
+| TITAN | 4,734 | -1.06% | -0.67% | -3.58% | 4,658 | 4,696 | 4,753 | 4,791 | 4,848 | 51.20 | S1 - Pivot |
+| ASIANPAINT | 2,583 | -1.07% | 0.29% | 0.40% | 2,552 | 2,568 | 2,598 | 2,613 | 2,644 | 53.90 | S1 - Pivot |
+| TECHM | 945.00 | -1.39% | -1.79% | 6.39% | 922.83 | 933.92 | 946.08 | 957.17 | 969.33 | 57.00 | S1 - Pivot |
+| BAJFINANCE | 1,079 | -1.42% | -1.07% | -2.77% | 1,067 | 1,073 | 1,083 | 1,090 | 1,100 | 51.00 | S1 - Pivot |
+| BAJAJFINSV | 1,872 | -1.43% | 2.26% | 1.31% | 1,840 | 1,856 | 1,875 | 1,891 | 1,909 | 55.30 | S1 - Pivot |
+| AXISBANK | 1,440 | -1.52% | 1.53% | 7.27% | 1,419 | 1,429 | 1,446 | 1,456 | 1,473 | 59.80 | S1 - Pivot |
+| TRENT | 3,155 | -1.53% | -4.24% | -1.51% | 3,066 | 3,110 | 3,149 | 3,194 | 3,233 | 45.20 | Pivot - R1 |
+| TMPV | 257.45 | -1.59% | -1.27% | -1.89% | 253.62 | 255.53 | 258.97 | 260.88 | 264.32 | 42.30 | S1 - Pivot |
+| ONGC | 214.51 | -1.60% | -3.20% | -5.50% | 211.46 | 212.98 | 215.71 | 217.23 | 219.96 | 33.50 | S1 - Pivot |
+| ICICIBANK | 1,633 | -2.05% | -1.92% | 3.05% | 1,616 | 1,625 | 1,642 | 1,650 | 1,667 | 54.70 | S1 - Pivot |
+| RELIANCE | 1,240 | -2.44% | -6.41% | -7.79% | 1,215 | 1,228 | 1,250 | 1,263 | 1,286 | 31.20 | S1 - Pivot |
+| TCS | 2,562 | -2.58% | -4.86% | 6.53% | 2,523 | 2,542 | 2,582 | 2,602 | 2,641 | 51.40 | S1 - Pivot |
+| BAJAJ-AUTO | 10,480 | -2.63% | 1.71% | -2.37% | 10,251 | 10,365 | 10,573 | 10,687 | 10,895 | 49.60 | S1 - Pivot |
+| WIPRO | 188.67 | -2.84% | -7.65% | -2.52% | 184.49 | 186.58 | 190.35 | 192.44 | 196.21 | 44.00 | S1 - Pivot |
+| INFY | 1,128 | -3.12% | -9.98% | -1.51% | 1,095 | 1,111 | 1,133 | 1,150 | 1,172 | 43.40 | S1 - Pivot |
+| SBIN | 1,074 | -4.06% | -5.17% | -1.51% | 1,041 | 1,057 | 1,090 | 1,106 | 1,138 | 42.90 | S1 - Pivot |
+| HCLTECH | 1,462 | -4.37% | -8.89% | 5.59% | 1,425 | 1,443 | 1,479 | 1,497 | 1,533 | 51.20 | S1 - Pivot |
 
 ### Sector Roll-Up
 
 | Sector | Stocks | Daily % | Weekly % | Monthly % | Advancing |
 |---|---:|---:|---:|---:|---:|
-| Pharma | 3 | 1.45% | 1.21% | 6.11% | 3/3 |
-| Capital Goods | 2 | 1.32% | 3.37% | 4.67% | 2/2 |
-| Services | 1 | 0.89% | 2.08% | 3.68% | 1/1 |
-| Healthcare | 2 | 0.82% | 2.34% | 14.04% | 2/2 |
-| Auto | 5 | 0.46% | 2.23% | 2.55% | 2/5 |
-| Consumer | 4 | 0.43% | 1.07% | 3.69% | 3/4 |
-| Telecom | 1 | 0.24% | -0.62% | -4.03% | 1/1 |
-| Financials | 11 | 0.02% | 0.76% | 2.10% | 3/11 |
-| Materials | 2 | -0.09% | -0.38% | 1.88% | 1/2 |
-| FMCG | 4 | -0.14% | -1.59% | 5.61% | 2/4 |
-| IT | 5 | -0.21% | -2.48% | 6.12% | 3/5 |
-| Metals | 3 | -0.40% | -2.40% | -6.58% | 0/3 |
-| Conglomerate | 1 | -0.86% | -4.76% | -9.05% | 0/1 |
-| Energy | 3 | -0.87% | -2.97% | -4.28% | 0/3 |
-| Power | 2 | -0.89% | -0.38% | 1.16% | 0/2 |
-| Infrastructure | 1 | -1.32% | -3.63% | -3.44% | 0/1 |
+| Metals | 3 | 0.76% | -1.55% | -4.15% | 3/3 |
+| FMCG | 4 | 0.60% | -0.30% | 3.63% | 2/4 |
+| Healthcare | 2 | 0.41% | 2.35% | 9.32% | 1/2 |
+| Services | 1 | 0.12% | 2.56% | 4.62% | 1/1 |
+| Pharma | 3 | 0.06% | 1.33% | 6.43% | 1/3 |
+| Power | 2 | 0.06% | -0.78% | -0.04% | 1/2 |
+| Telecom | 1 | -0.02% | -0.50% | -6.16% | 0/1 |
+| Infrastructure | 1 | -0.04% | -3.76% | -2.95% | 0/1 |
+| Capital Goods | 2 | -0.09% | 3.24% | 4.53% | 1/2 |
+| Materials | 2 | -0.63% | -1.03% | -0.28% | 0/2 |
+| Conglomerate | 1 | -0.85% | -3.58% | -8.84% | 0/1 |
+| Consumer | 4 | -1.02% | -0.87% | 1.24% | 0/4 |
+| Financials | 11 | -1.06% | -0.28% | 0.33% | 3/11 |
+| Auto | 5 | -1.19% | 1.46% | 3.87% | 0/5 |
+| Energy | 3 | -1.58% | -3.80% | -5.71% | 0/3 |
+| IT | 5 | -2.86% | -6.63% | 2.90% | 0/5 |
 
 ## F&O Ban List & OI Buildup
 
-**Ban list for N/A:** none
-**Near ban (MWPL used):** none
+**Ban list for 2026-12-17:** AMBUJACEM, KAYNES, MANAPPURAM, SAIL
+**Near ban (MWPL used):** LICHSGFIN 94.1%, BANDHANBNK 94.0%, APLAPOLLO 91.1%, IDEA 85.3%, CROMPTON 84.5%
 
-OI buildup not available in this run.
+### Bullish ideas (long buildup) · session 2026-12-16
+
+| Stock | Fut % | OI chg % | Fut close | MWPL % |
+|---|---:|---:|---:|---:|
+| DATAPATTNS | 8.00% | 11.98% | 5,046 | 21.60% |
+| SWIGGY | 1.51% | 7.14% | 220.51 | 34.40% |
+| MAXHEALTH | 1.29% | 4.46% | 1,112 | 15.40% |
+| ICICILIFE | 0.60% | 3.60% | 467.30 | 28.10% |
+| LUPIN | 2.10% | 3.41% | 2,160 | 26.90% |
+| CONCOR | 1.00% | 3.01% | 405.05 | 59.40% |
+| JINDALSTEL | 1.10% | 2.95% | 1,107 | 42.50% |
+| SUNPHARMA | 1.70% | 2.03% | 2,082 | 21.50% |
+
+### Bearish ideas (short buildup) · session 2026-12-16
+
+| Stock | Fut % | OI chg % | Fut close | MWPL % |
+|---|---:|---:|---:|---:|
+| MAHABANK | -9.47% | 41.69% | 94.65 | 24.40% |
+| APLAPOLLO | -0.74% | 24.20% | 1,588 | 91.10% |
+| LTF | -1.60% | 14.13% | 264.00 | 46.30% |
+| COROMANDEL | -2.41% | 11.85% | 2,047 | 9.20% |
+| TATAELXSI | -3.51% | 9.80% | 3,647 | 50.90% |
+| MOTHERSON | -0.61% | 9.36% | 168.77 | 28.00% |
+| AUBANK | -0.91% | 9.05% | 952.30 | 27.10% |
+| BANKINDIA | -6.29% | 7.20% | 164.43 | 31.30% |
+
 
 ## Core Bias Model (5 Factor)
 
 - **Model Bias:** Mild Bullish (**+2.5** of a possible 6)
-- **Factors scored:** 4 of 5 — 2 bullish, 1 bearish, 2 neutral
-- **Confidence:** Medium
+- **Factors scored:** 5 of 5 — 2 bullish, 0 bearish, 3 neutral
+- **Confidence:** High
 
 | Factor | Raw | Weight | Weighted | Status | Rule Applied | Reading |
 |---|---:|---:|---:|---|---|---|
-| Trend (DMA) | +1 | x2 | +2 | Bullish | Price > 20 > 50 > 200 DMA | Full bullish stack — spot 25,900.60 · 20DMA 25,747.26 · 50DMA 24,317.98 · 200DMA 24,010.95. |
-| FII / DII flow | 0 | x1.5 | 0 | Unavailable | No usable data | FII net flow was not available. |
-| India VIX | 0 | x1 | 0 | Neutral | VIX mid-range for its own regime | India VIX at 14.25 — 52% of its 1y range sits below it (9.15–27.89) — mid-range. |
+| Trend (DMA) | 0 | x2 | 0 | Neutral | Mixed DMA stack | Stack is not cleanly aligned — spot 25,666.70 · 20DMA 25,761.23 · 50DMA 24,431.49 · 200DMA 24,007.79. |
+| FII / DII flow | +1 | x1.5 | +1.5 | Bullish | FII net buyer | FIIs bought — FII +1,984.41 Cr, DII -426.36 Cr, net +1,558.05 Cr (session 2026-12-16). |
+| India VIX | 0 | x1 | 0 | Neutral | VIX mid-range for its own regime | India VIX at 14.58 — 56% of its 1y range sits below it (9.15–27.89) — mid-range. |
 | US market | +1 | x1 | +1 | Bullish | S&P 500 or Nasdaq gained 0.3% or more | US tape closed firmly higher — Nasdaq +1.48% · S&P 500 +1.17%. |
-| Crude oil | -1 | x0.5 | -0.5 | Bearish | Crude up 2% or more | Crude spike raises India's import and inflation bill — Crude Oil WTI +4.11% · Brent Oil +2.84%. |
+| Crude oil | 0 | x0.5 | 0 | Neutral | Crude move within +/-2% | Crude move is too small to shift the bias — Crude Oil WTI +1.67% · Brent Oil -0.14%. |
 
 ## Signal Score Breakdown
 
 | Signal | Score | Status | Reason |
 |---|---:|---|---|
-| GIFT Nifty | -2 | Bearish | GIFT Nifty change: -117.0. |
+| GIFT Nifty | -2 | Bearish | GIFT Nifty change: -113.5. |
 | US markets | 1 | Bullish | Average move 1.03% across 3 indices. |
-| Europe markets | -1 | Bearish | Average move -1.13% across 3 indices. |
-| Asia markets | 1 | Bullish | Average move 0.27% across 2 indices. |
-| FII/DII flow | 0 | Unavailable | Institutional flow was not available. |
-| Nifty OI | 0 | Unavailable | Option-chain PCR/support/resistance not available. |
-| Bank Nifty OI | 0 | Unavailable | Option-chain PCR/support/resistance not available. |
-| India VIX | 0 | Unavailable | India VIX change was not available. |
-| Sector breadth | 0 | Unavailable | Sector data not available. |
-| Global commodities | -1 | Bearish | Crude/Brent average up 3.48%, which can pressure India inflation and import costs. |
-| Crypto risk appetite | 0 | Neutral | Major crypto basket average move 0.68% across 5 coins. |
-| Currency pressure | -1 | Bearish | DXY/USDINR pressure average 0.39%; rising dollar/rupee pressure is usually negative for India. |
+| Europe markets | -1 | Bearish | Average move -1.22% across 3 indices. |
+| Asia markets | 1 | Bullish | Average move 1.08% across 2 indices. |
+| FII/DII flow | 1 | Bullish | FII net 1984.41 Cr, DII net -426.36 Cr, combined 1558.05 Cr. |
+| Nifty OI | -1 | Bearish | PCR 0.60, support 25200.0, resistance 27500.0. |
+| Bank Nifty OI | 0 | Neutral | PCR 0.75, support 60000.0, resistance 66000.0. |
+| India VIX | -1 | Bearish | India VIX change 2.33%. |
+| Sector breadth | -1 | Bearish | 2 sectors positive and 12 sectors negative. |
+| Global commodities | 0 | Neutral | Crude/Brent average move 0.77%, commodity pressure is limited. |
+| Crypto risk appetite | 0 | Neutral | Major crypto basket average move 0.92% across 5 coins. |
+| Currency pressure | 0 | Neutral | DXY/USDINR pressure average -0.02%; rising dollar/rupee pressure is usually negative for India. |
 
 ## Discussion Plan
 
-- Market setup is Mild Bearish. Avoid chasing upside unless Nifty reclaims resistance near N/A.
-- Bank Nifty levels to monitor: support N/A, resistance N/A.
+- Market setup is Mild Bearish. Avoid chasing upside unless Nifty reclaims resistance near 27,500.
+- Bank Nifty levels to monitor: support 60,000, resistance 66,000.
 - Avoid aggressive trades in the first 5–10 minutes if opening gap is large.
 - Confirm direction with Nifty/Bank Nifty holding above support or rejecting near resistance.
 
 ## Corporate Event Calendar - 17 Dec 2026 (Thursday)
 
-No NSE board meetings or corporate actions are listed for 17 Dec 2026.
+- **Companies with announcements:** 4
+- **Nifty 50 constituents:** 0
+- **Breakdown:** Other 3 · Fund Raising 1
+- **Sectors in focus:** IT 2 · Capital Goods 1 · Financials 1
+
+| Symbol | Company | Sector | Purpose | Details |
+|---|---|---|---|---|
+| STCINDIA | The State Trading Corporation of India Limited | Capital Goods | Other business matters | To consider other business matters |
+| ONELIFECAP | Onelife Capital Advisors Limited | Financials | Fund Raising/Other business matters | To consider Fund Raising and other business matters |
+| BPL | BPL Limited | IT | Other business matters | To consider other business matters |
+| BPL | BPL Limited | IT | Other business matters | To consider other business matters |
 
 ## Important Market News
 
 - **Fed Rate Hike Casts a Shadow on Commodities: What It Means for commodities in 2027** — Economic Times Markets  
   https://economictimes.indiatimes.com/markets/stocks/news/fed-rate-hike-casts-a-shadow-on-commodities-what-it-means-for-commodities-in-2027/articleshow/136759615.cms
-- **India 10-year bond yield at 3-week low on lower oil prices, steady Treasury yields** — Economic Times Markets  
-  https://economictimes.indiatimes.com/markets/bonds/india-10-year-bond-yield-at-3-week-low-on-lower-oil-prices-steady-treasury-yields/articleshow/136759062.cms
+- **Sensex Today | Stock Market Live: Sensex down 200 pts, Nifty below 25,900; oil & gas, realty, banks - India IPO** — Google News - India Markets  
+  https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUmp4LUdCSEUzMm1mNWM4NndLTU9rd3dxZWZRdmd1eTc0N3dxOXpVQ2NvTEgxZzlqc0xEcXFvTmtvdGh6R0JsRjNvdjRQTEtMRjhxS0swNWh2N3JOUGw2U0l5RjhsaG1hSFpkYTdsSWdPajRoSEpyZzRUWmhCb3ZkWkt2bUtjZ0VxeER3S2MyYUhSQTlQSDhnc3gwRm1nNFFIenY2YmVEVGw1NWxOZVJrYjhXSTFUYS1aVVdUUFhkUG5NZFU?oc=5
 - **Global Market Today: Asian stocks decline on Fed, AI trade concerns** — Economic Times Markets  
   https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-decline-on-fed-ai-trade-concerns/articleshow/136774454.cms
 - **Stock market outlook today, 17 Dec: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues** — LiveMint Markets  
   https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-17-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cu-11797468273993.html
+- **Stock Market Today: Sensex and Nifty Face Weak Opening Cues as Investors Track FII Flows and Crude Oil - theopenpress.in** — Google News - India Markets  
+  https://news.google.com/rss/articles/CBMijwFBVV95cUxQUU5OSEF3UFMtT0tVbndvWTdnU3RmNFIzdzVQM2pYdENiNmZZRVIyd2l1cGlYNDNGSTZwcmtkUkJyaDY3aUZBVThCb004a25mZlJtbVpLU1NMYnJ2TXEwNTlpdEpLU05ON1QtbXd2a1VRcmE2WlFZNi02eXRwUmo3UC1PUTl5T2czNm1yVnFzYw?oc=5
 - **Dollar holds ground as traders brace for more rate rises** — Economic Times Markets  
   https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-holds-ground-as-traders-brace-for-more-rate-rises/articleshow/136775599.cms
 - **Rupee falls by 11 paise to 92.10 against US dollar in early trade** — Economic Times Markets  
@@ -312,23 +353,6 @@ No NSE board meetings or corporate actions are listed for 17 Dec 2026.
   https://news.google.com/rss/articles/CBMixwFBVV95cUxOSEtDMGtWS01Pa3MwR1lHb3BrVjM5TkpiVWZVbFpQYW1hcURPR1B3WEpGUDBpOElrM2xUeEFCby1iREZLbVcyQmxpYlpCZ1ZZN192aXNEbThad2FWOEpOM3JHUWpfQzc3V2lQMjg3U1dCTXpZS2c4elBjMTdXWHBtVDhoczBEcEtDRWFrbjJSdE9Eb3VOb3VjM3RpMzlXNDViNjFXdFY4UTNwYkpsOHA1UVYzN25YMFB0cmdfZDdXaE9JaXRiTHVF?oc=5
 - **Gold holds steady as markets assess Fed rate outlook** — Economic Times Markets  
   https://economictimes.indiatimes.com/markets/commodities/news/gold-holds-steady-as-markets-assess-fed-rate-outlook/articleshow/136806777.cms
-- **GIFT Nifty down 180 pts, signals weak start for Sensex, Nifty; Asian markets plunge as AI, Fed concerns... - Moneycontrol.com** — Google News - Global Markets  
-  https://news.google.com/rss/articles/CBMihAJBVV95cUxOXzFlWUtIT3J2dXBYT3dvYVJ1bHd0TzIwN2kyVFdLeGh4VUxPUVloLTl5aWZ1U3hCSGRyMldVZUZLcXZhVzMzMWZJeGwwRlBvX1k1TEJFTTVKa1NoN3E5T3RqZFg4eVFXdkNkUWRKSlVpdjl5OGtvSVhURFdocGVYdTJ4WFc4eWZrUjg0OHNoeW9sQUNkOFB6TlNId3RCNlpBTy0xR2FSUXNicmJPRFVobXhMVkV6N1M4UngzNnBYTFhzeFFXckhxQTJGUl84ZXN5ZE5fUjh6Wk9OcjBac1VBbjdyZHpUNTV3QWc4YXhsNmw2dFJqdF9vdmJ1dUFVUUR4UWx5MdIBhAJBVV95cUxOXzFlWUtIT3J2dXBYT3dvYVJ1bHd0TzIwN2kyVFdLeGh4VUxPUVloLTl5aWZ1U3hCSGRyMldVZUZLcXZhVzMzMWZJeGwwRlBvX1k1TEJFTTVKa1NoN3E5T3RqZFg4eVFXdkNkUWRKSlVpdjl5OGtvSVhURFdocGVYdTJ4WFc4eWZrUjg0OHNoeW9sQUNkOFB6TlNId3RCNlpBTy0xR2FSUXNicmJPRFVobXhMVkV6N1M4UngzNnBYTFhzeFFXckhxQTJGUl84ZXN5ZE5fUjh6Wk9OcjBac1VBbjdyZHpUNTV3QWc4YXhsNmw2dFJqdF9vdmJ1dUFVUUR4UWx5MQ?oc=5
-
-## Fetch Warnings
-
-- nse_indices: NSE JSON fetch failed for https://www.nseindia.com/api/allIndices: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/allIndices
-- fii_dii_nse: NSE JSON fetch failed for https://www.nseindia.com/api/fiidiiTradeReact: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/fiidiiTradeReact
-- fii_dii_nsepython: name 'logger' is not defined
-- option_chain_NIFTY: unavailable after all sources (nse_nextapi: NSE JSON fetch failed for https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY; nse_old: NSE JSON fetch failed for https://www.nseindia.com/api/option-chain-indices?symbol=NIFTY: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/option-chain-indices?symbol=NIFTY; nsepython: nsefetch: HTTP 403 for https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY)
-- option_chain_BANKNIFTY: unavailable after all sources (nse_nextapi: NSE JSON fetch failed for https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=BANKNIFTY: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=BANKNIFTY; nse_old: NSE JSON fetch failed for https://www.nseindia.com/api/option-chain-indices?symbol=BANKNIFTY: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/option-chain-indices?symbol=BANKNIFTY; nsepython: nsefetch: HTTP 403 for https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=BANKNIFTY)
-- nse_history_NIFTY 50: NSE JSON fetch failed for https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=NIFTY%2050&from=20-02-2026&to=15-05-2026: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=NIFTY%2050&from=20-02-2026&to=15-05-2026
-- nse_history_NIFTY BANK: NSE JSON fetch failed for https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=NIFTY%20BANK&from=20-02-2026&to=15-05-2026: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=NIFTY%20BANK&from=20-02-2026&to=15-05-2026
-- nse_history_INDIA VIX: NSE JSON fetch failed for https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=INDIA%20VIX&from=12-12-2025&to=06-03-2026: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=INDIA%20VIX&from=12-12-2025&to=06-03-2026
-- fo_ban: NSE file fetch failed for https://nsearchives.nseindia.com/content/fo/fo_secban.csv: 403 Client Error: Forbidden for url: https://nsearchives.nseindia.com/content/fo/fo_secban.csv
-- fo_bhavcopy: NSE file fetch failed for https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261217_F_0000.csv.zip: 403 Client Error: Forbidden for url: https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261217_F_0000.csv.zip
-- event_calendar_nse_ranged: NSE JSON fetch failed for https://www.nseindia.com/api/event-calendar?index=equities&from_date=17-12-2026&to_date=17-12-2026: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/event-calendar?index=equities&from_date=17-12-2026&to_date=17-12-2026
-- event_calendar_nse_full: NSE JSON fetch failed for https://www.nseindia.com/api/event-calendar: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/event-calendar
 
 ---
 This report is generated automatically for pre-market discussion. It is not financial advice.
