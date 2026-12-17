@@ -16582,149 +16582,144 @@
       "title": "Working Gas in Underground Storage, Lower 48",
       "report_url": "https://ir.eia.gov/ngs/ngs.html",
       "landing_url": "https://www.eia.gov/naturalgas/reports.php#/T202",
-      "fetched_at": "17 Dec 2026, 08:40 AM IST",
-      "fetched_at_iso": "2026-12-17T08:40:29.186133+05:30",
-      "released_at": "2026-12-10",
-      "released_label": "10 Dec 2026",
-      "week_ending": "2026-12-04",
-      "week_ending_label": "04 Dec 2026",
-      "next_release": "2026-12-17",
-      "next_release_label": "17 Dec 2026",
+      "fetched_at": "18 Dec 2026, 01:26 AM IST",
+      "fetched_at_iso": "2026-12-18T01:26:38.992065+05:30",
+      "released_at": "2026-12-17",
+      "released_label": "17 Dec 2026",
+      "week_ending": "2026-12-11",
+      "week_ending_label": "11 Dec 2026",
+      "next_release": "2026-12-23",
+      "next_release_label": "23 Dec 2026",
       "season": "Withdrawal",
       "regions": [
         {
           "name": "East",
           "is_total": false,
           "is_subregion": false,
-          "stocks": 904.0,
-          "prior_stocks": 915.0,
-          "net_change": -11.0,
-          "implied_flow": -11.0,
-          "year_ago_stocks": 849.0,
-          "year_ago_pct": 6.5,
-          "five_year_stocks": 852.0,
-          "five_year_pct": 6.1,
-          "fill_pct": 106.1
+          "stocks": 894.0,
+          "prior_stocks": 904.0,
+          "net_change": -10.0,
+          "implied_flow": -10.0,
+          "year_ago_stocks": 804.0,
+          "year_ago_pct": 11.2,
+          "five_year_stocks": 822.0,
+          "five_year_pct": 8.8,
+          "fill_pct": 108.8
         },
         {
           "name": "Midwest",
           "is_total": false,
           "is_subregion": false,
-          "stocks": 1085.0,
-          "prior_stocks": 1104.0,
-          "net_change": -19.0,
-          "implied_flow": -19.0,
-          "year_ago_stocks": 1038.0,
-          "year_ago_pct": 4.5,
-          "five_year_stocks": 1043.0,
-          "five_year_pct": 4.0,
-          "fill_pct": 104.0
+          "stocks": 1064.0,
+          "prior_stocks": 1085.0,
+          "net_change": -21.0,
+          "implied_flow": -21.0,
+          "year_ago_stocks": 975.0,
+          "year_ago_pct": 9.1,
+          "five_year_stocks": 1002.0,
+          "five_year_pct": 6.2,
+          "fill_pct": 106.2
         },
         {
           "name": "Mountain",
           "is_total": false,
           "is_subregion": false,
-          "stocks": 256.0,
-          "prior_stocks": 259.0,
-          "net_change": -3.0,
-          "implied_flow": -3.0,
-          "year_ago_stocks": 279.0,
-          "year_ago_pct": -8.2,
-          "five_year_stocks": 241.0,
-          "five_year_pct": 6.2,
-          "fill_pct": 106.2
+          "stocks": 247.0,
+          "prior_stocks": 256.0,
+          "net_change": -9.0,
+          "implied_flow": -9.0,
+          "year_ago_stocks": 272.0,
+          "year_ago_pct": -9.2,
+          "five_year_stocks": 234.0,
+          "five_year_pct": 5.6,
+          "fill_pct": 105.6
         },
         {
           "name": "Pacific",
           "is_total": false,
           "is_subregion": false,
-          "stocks": 297.0,
-          "prior_stocks": 299.0,
-          "net_change": -2.0,
-          "implied_flow": -2.0,
-          "year_ago_stocks": 307.0,
-          "year_ago_pct": -3.3,
-          "five_year_stocks": 276.0,
-          "five_year_pct": 7.6,
-          "fill_pct": 107.6
+          "stocks": 290.0,
+          "prior_stocks": 297.0,
+          "net_change": -7.0,
+          "implied_flow": -7.0,
+          "year_ago_stocks": 304.0,
+          "year_ago_pct": -4.6,
+          "five_year_stocks": 269.0,
+          "five_year_pct": 7.8,
+          "fill_pct": 107.8
         },
         {
           "name": "South Central",
           "is_total": false,
           "is_subregion": false,
-          "stocks": 1269.0,
-          "prior_stocks": 1257.0,
-          "net_change": 12.0,
-          "implied_flow": 12.0,
-          "year_ago_stocks": 1298.0,
-          "year_ago_pct": -2.2,
-          "five_year_stocks": 1230.0,
-          "five_year_pct": 3.2,
-          "fill_pct": 103.2
+          "stocks": 1260.0,
+          "prior_stocks": 1269.0,
+          "net_change": -9.0,
+          "implied_flow": -9.0,
+          "year_ago_stocks": 1249.0,
+          "year_ago_pct": 0.9,
+          "five_year_stocks": 1210.0,
+          "five_year_pct": 4.1,
+          "fill_pct": 104.1
         },
         {
           "name": "Salt",
           "is_total": false,
           "is_subregion": true,
-          "stocks": 351.0,
-          "prior_stocks": 341.0,
-          "net_change": 10.0,
-          "implied_flow": 10.0,
-          "year_ago_stocks": 356.0,
-          "year_ago_pct": -1.4,
-          "five_year_stocks": 339.0,
-          "five_year_pct": 3.5,
-          "fill_pct": 103.5
+          "stocks": 356.0,
+          "prior_stocks": 351.0,
+          "net_change": 5.0,
+          "implied_flow": 5.0,
+          "year_ago_stocks": 340.0,
+          "year_ago_pct": 4.7,
+          "five_year_stocks": 336.0,
+          "five_year_pct": 6.0,
+          "fill_pct": 106.0
         },
         {
           "name": "Nonsalt",
           "is_total": false,
           "is_subregion": true,
-          "stocks": 918.0,
-          "prior_stocks": 916.0,
-          "net_change": 2.0,
-          "implied_flow": 2.0,
-          "year_ago_stocks": 941.0,
-          "year_ago_pct": -2.4,
-          "five_year_stocks": 891.0,
-          "five_year_pct": 3.0,
-          "fill_pct": 103.0
+          "stocks": 905.0,
+          "prior_stocks": 918.0,
+          "net_change": -13.0,
+          "implied_flow": -13.0,
+          "year_ago_stocks": 908.0,
+          "year_ago_pct": -0.3,
+          "five_year_stocks": 873.0,
+          "five_year_pct": 3.7,
+          "fill_pct": 103.7
         },
         {
           "name": "Total",
           "is_total": true,
           "is_subregion": false,
-          "stocks": 3811.0,
-          "prior_stocks": 3834.0,
-          "net_change": -23.0,
-          "implied_flow": -23.0,
-          "year_ago_stocks": 3771.0,
-          "year_ago_pct": 1.1,
-          "five_year_stocks": 3642.0,
-          "five_year_pct": 4.6,
-          "fill_pct": 104.6
+          "stocks": 3756.0,
+          "prior_stocks": 3811.0,
+          "net_change": -55.0,
+          "implied_flow": -55.0,
+          "year_ago_stocks": 3603.0,
+          "year_ago_pct": 4.2,
+          "five_year_stocks": 3537.0,
+          "five_year_pct": 6.2,
+          "fill_pct": 106.2
         }
       ],
       "total": {
         "name": "Total",
         "is_total": true,
         "is_subregion": false,
-        "stocks": 3811.0,
-        "prior_stocks": 3834.0,
-        "net_change": -23.0,
-        "implied_flow": -23.0,
-        "year_ago_stocks": 3771.0,
-        "year_ago_pct": 1.1,
-        "five_year_stocks": 3642.0,
-        "five_year_pct": 4.6,
-        "fill_pct": 104.6
+        "stocks": 3756.0,
+        "prior_stocks": 3811.0,
+        "net_change": -55.0,
+        "implied_flow": -55.0,
+        "year_ago_stocks": 3603.0,
+        "year_ago_pct": 4.2,
+        "five_year_stocks": 3537.0,
+        "five_year_pct": 6.2,
+        "fill_pct": 106.2
       },
       "history": [
-        {
-          "week_ending": "2023-12-08",
-          "total": 3664.0,
-          "net_change": -55.0
-        },
         {
           "week_ending": "2023-12-15",
           "total": 3577.0,
@@ -17504,13 +17499,14 @@
           "week_ending": "2026-12-04",
           "total": 3811.0,
           "net_change": -23.0
+        },
+        {
+          "week_ending": "2026-12-11",
+          "total": 3756.0,
+          "net_change": -55.0
         }
       ],
       "net_change_history": [
-        {
-          "week_ending": "2023-12-08",
-          "net_change": -55.0
-        },
         {
           "week_ending": "2023-12-15",
           "net_change": -87.0
@@ -18134,6 +18130,10 @@
         {
           "week_ending": "2026-12-04",
           "net_change": -23.0
+        },
+        {
+          "week_ending": "2026-12-11",
+          "net_change": -55.0
         }
       ],
       "seasonal": {
@@ -18296,7 +18296,7 @@
           3858.0,
           3834.0,
           3811.0,
-          null,
+          3756.0,
           null,
           null
         ],
@@ -18518,30 +18518,30 @@
           3529.0,
           3476.0
         ],
-        "net_change_norm": -112.2
+        "net_change_norm": -104.0
       },
       "signal": {
         "label": "Bearish for Gas",
         "tone": "bad",
-        "note": "Lower 48 stocks are 4.6% above the 5-year average; this week was a 23 Bcf draw; 89 Bcf larger than the 5-year norm for this week."
+        "note": "Lower 48 stocks are 6.2% above the 5-year average; this week was a 55 Bcf draw; 49 Bcf larger than the 5-year norm for this week."
       },
       "stats": {
-        "stocks": 3811.0,
-        "net_change": -23.0,
-        "year_ago_pct": 1.1,
-        "five_year_pct": 4.6,
-        "fill_pct": 104.6,
+        "stocks": 3756.0,
+        "net_change": -55.0,
+        "year_ago_pct": 4.2,
+        "five_year_pct": 6.2,
+        "fill_pct": 106.2,
         "weeks_of_history": 157,
         "period_high": 3972.0,
         "period_low": 1698.0
       },
       "from_cache": false,
-      "prior_week_ending": "2026-11-27",
-      "prior_week_ending_label": "27 Nov 2026",
-      "next_release_ist_label": "17 Dec 2026, 08:00 PM IST",
-      "days_to_next_release": 0,
+      "prior_week_ending": "2026-12-04",
+      "prior_week_ending_label": "04 Dec 2026",
+      "next_release_ist_label": "23 Dec 2026, 08:00 PM IST",
+      "days_to_next_release": 5,
       "is_overdue": false,
-      "change_vs_norm": 89.2
+      "change_vs_norm": 49.0
     },
     "petroleum": {
       "source": "eia_wpsr",
