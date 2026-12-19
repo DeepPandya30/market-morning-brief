@@ -6,6 +6,10 @@ Two modes:
             complete and current? Exit 0 either way; the email is the output.
   watchdog  Separately scheduled: was a report published for the latest
             weekday whose 07:50 IST slot has passed? Emails only when it was not.
+  grade     Print the data check of the report in the working tree as JSON
+            ({"status", "failures", "issues"}) and deliver nothing. The
+            workflow uses it to decide whether to retry and whether a retry's
+            report is better than the one already published.
 
 Delivery:
   --github-issue  Open a GitHub issue titled with the status, @mentioning
@@ -175,6 +179,13 @@ def compose_report(run_status: str, today: date) -> tuple[str, str, str, str]:
     return status, subject, *_render(status, headline, failures, issues, facts, dashboard, run_url)
 
 
+def grade(today: date) -> dict[str, Any]:
+    """How good the report in the working tree is; lower counts are better."""
+    failures, issues, _ = check_data(today)
+    status = "FAILED" if failures else "PUBLISHED WITH ISSUES" if issues else "OK"
+    return {"status": status, "failures": len(failures), "issues": len(issues)}
+
+
 def compose_watchdog(now_ist: datetime) -> tuple[str, str, str, str] | None:
     """Alert only when the latest due report is missing."""
     target = now_ist.date()
@@ -278,13 +289,16 @@ def send(subject: str, text: str, markup: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["report", "watchdog"])
+    parser.add_argument("mode", choices=["report", "watchdog", "grade"])
     parser.add_argument("--run-status", default="success", help="success, failure or cancelled")
     parser.add_argument("--dry-run", action="store_true", help="print the message, do not deliver")
     parser.add_argument("--github-issue", action="store_true", help="report through a GitHub issue")
     args = parser.parse_args()
 
     now = datetime.now(IST)
+    if args.mode == "grade":
+        print(json.dumps(grade(now.date())))
+        return
     if args.mode == "report":
         composed = compose_report(args.run_status, now.date())
     else:

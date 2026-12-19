@@ -23,8 +23,10 @@ on:
 
   # morning-report:       an external cron (optional) — publishes on arrival.
   # morning-report-relay: sent by this workflow to itself to continue the chain.
+  # morning-report-retry: sent by this workflow to itself when a published
+  #                       report is incomplete (e.g. NSE blocked the runner).
   repository_dispatch:
-    types: [morning-report, morning-report-relay]
+    types: [morning-report, morning-report-relay, morning-report-retry]
 
   workflow_dispatch:
     inputs:
@@ -41,9 +43,11 @@ permissions:
 # most one chain link runs at a time; while it sleeps, GitHub keeps only the
 # newest pending run and cancels older ones, so parallel chains collapse into
 # one. Manual runs get their own group so "Run workflow" never queues behind
-# a sleeping link.
+# a sleeping link. Retries get their own group too: a late schedule slot
+# arriving at 08:00 would otherwise replace a pending retry and end the
+# retry chain.
 concurrency:
-  group: morning-market-report-${{ github.event_name == 'workflow_dispatch' && 'manual' || 'auto' }}
+  group: morning-market-report-${{ github.event_name == 'workflow_dispatch' && 'manual' || github.event.action == 'morning-report-retry' && 'retry' || 'auto' }}
   cancel-in-progress: false
 
 jobs:
@@ -71,6 +75,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_ACTION: ${{ github.event.action }}
+          RETRY_DELAY: ${{ github.event.client_payload.delay || '' }}
         run: |
           python - <<'PY'
           import json
@@ -82,6 +87,7 @@ jobs:
           now = datetime.now(IST)
           event = os.environ.get("EVENT_NAME", "schedule")
           action = os.environ.get("EVENT_ACTION", "")
+          retry_delay = int(os.environ.get("RETRY_DELAY") or 0)
 
           # Published early enough to read before the 09:15 IST open.
           TARGET_TIME = (7, 50)
@@ -122,6 +128,15 @@ jobs:
               """Returns (mode, wait_seconds, reason); mode is publish|relay|skip."""
               if event == "workflow_dispatch":
                   return "publish", 0, "manual run — publishing now"
+
+              # A retry of an incomplete report: wait the delay it was sent
+              # with (a fresh runner a few minutes later usually gets data
+              # the first one could not), then regenerate.
+              if event == "repository_dispatch" and action == "morning-report-retry":
+                  today = now.date()
+                  if today.weekday() > 4 or now >= at(today, CUTOFF_TIME):
+                      return "skip", 0, f"retry at {now:%H:%M} IST is past today's cutoff"
+                  return "publish", retry_delay, f"retrying an incomplete report after {retry_delay // 60} min"
 
               # Self-healing: if the overnight chain broke and today's report
               # never went out, the first automatic run after the cutoff
@@ -208,6 +223,7 @@ jobs:
         if: steps.gate.outputs.mode == 'publish'
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
         run: |
           python - <<'PY'
           import json
@@ -219,9 +235,10 @@ jobs:
           now = datetime.now(IST)
 
           # A manual run never sleeps and is an explicit request to republish,
-          # so today's earlier report must not block it.
+          # and a retry exists to replace today's report, so today's earlier
+          # report must not block either.
           last = None
-          if os.environ.get("EVENT_NAME") != "workflow_dispatch":
+          if os.environ.get("EVENT_NAME") != "workflow_dispatch" and os.environ.get("EVENT_ACTION") != "morning-report-retry":
               # Another run may have published while this one slept.
               info = Path("docs/build_info.json")
               if info.exists():
@@ -329,8 +346,63 @@ jobs:
           ls -la data/processed || true
           ls -la data/raw || true
 
-      - name: Commit and push updated dashboard
+      - name: Grade the new report
+        id: grade
         if: steps.recheck.outputs.should_run == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          new = json.loads(subprocess.run(
+              ["python3", "scripts/report_status.py", "grade"],
+              check=True, capture_output=True, text=True,
+          ).stdout)
+
+          # The grade of what is live now (written into build_info.json by
+          # the run that published it). Missing = nothing to protect.
+          try:
+              old = json.loads(subprocess.run(
+                  ["git", "show", "HEAD:docs/build_info.json"],
+                  check=True, capture_output=True, text=True,
+              ).stdout).get("grade")
+          except Exception:
+              old = None
+
+          def rank(g):
+              return (g["failures"], g["issues"])
+
+          from datetime import datetime, timedelta, timezone
+          today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+          live_is_today = bool(old) and old.get("date") == today
+          # Never replace today's report with a worse one: a retry that hits
+          # the same NSE block must not overwrite a good morning report.
+          publish = not live_is_today or rank(new) < rank(old)
+          print(f"New report: {new}. Live report: {old}. Publish: {publish}")
+
+          if publish:
+              info = Path("docs/build_info.json")
+              data = json.loads(info.read_text(encoding="utf-8"))
+              data["grade"] = {**new, "date": today}
+              info.write_text(json.dumps(data, indent=2), encoding="utf-8")
+          else:
+              subprocess.run(["git", "reset", "--hard", "HEAD"], check=True)
+              subprocess.run(["git", "clean", "-fdq", "docs/", "dashboard/", "reports/", "data/"], check=False)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write(f"status={new['status']}\n")
+              handle.write(f"publish={'true' if publish else 'false'}\n")
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as handle:
+                  handle.write(f"\n**Grade:** {new['status']} ({new['failures']} failures, {new['issues']} issues) — "
+                               f"{'published' if publish else 'kept the better report already live'}\n")
+          PY
+
+      - name: Commit and push updated dashboard
+        if: steps.recheck.outputs.should_run == 'true' && steps.grade.outputs.publish == 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
@@ -353,12 +425,71 @@ jobs:
             exit 1
           fi
 
+      - name: Retry if the report is incomplete
+        # NSE intermittently blocks GitHub runner IPs (403 on every endpoint,
+        # as on 17 Dec 2026) and Yahoo's daily bars sometimes lag past 07:50.
+        # A fresh run on a new runner some minutes later usually gets both,
+        # so keep retrying until the report is complete or it is too late to
+        # matter. A retry only replaces the live report if it is better.
+        id: retry
+        if: always() && steps.recheck.outputs.should_run == 'true' && steps.grade.outputs.status != 'OK'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ATTEMPT: ${{ github.event.client_payload.attempt || '1' }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import time
+          from datetime import datetime, timedelta, timezone
+
+          IST = timezone(timedelta(hours=5, minutes=30))
+          now = datetime.now(IST)
+          attempt = int(os.environ["ATTEMPT"])
+          # 07:50 → ~08:05 → ~08:20 → ~08:35 → ~08:50; the last retry must
+          # start early enough to publish before the 09:10 cutoff.
+          DELAY = 15 * 60
+          MAX_ATTEMPTS = 5
+          last_start = now.replace(hour=8, minute=55, second=0, microsecond=0)
+
+          def out(scheduled):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+                  handle.write(f"scheduled={'true' if scheduled else 'false'}\n")
+
+          if now.weekday() > 4 or now.hour < 7 or now + timedelta(seconds=DELAY) > last_start:
+              print(f"No retry: {now:%H:%M} IST is outside the morning retry window.")
+              out(False); raise SystemExit
+          if attempt >= MAX_ATTEMPTS:
+              print(f"No retry: attempt {attempt} of {MAX_ATTEMPTS} was the last.")
+              out(False); raise SystemExit
+
+          payload = json.dumps({
+              "event_type": "morning-report-retry",
+              "client_payload": {"attempt": attempt + 1, "delay": DELAY},
+          })
+          repo = os.environ["GITHUB_REPOSITORY"]
+          for _ in range(3):
+              sent = subprocess.run(
+                  ["gh", "api", "-X", "POST", f"repos/{repo}/dispatches", "--input", "-"],
+                  input=payload, text=True,
+              )
+              if sent.returncode == 0:
+                  print(f"Retry {attempt + 1} of {MAX_ATTEMPTS} dispatched; it runs in {DELAY // 60} min.")
+                  out(True); raise SystemExit
+              time.sleep(20)
+          print("::warning::Could not dispatch a retry")
+          out(False)
+          PY
+
       - name: Report run status
         # Every run that publishes, plus any run that fails (a broken relay
         # chain means no report). Sleeping relay links and skips stay silent.
+        # While a retry is pending, stay silent too: the last attempt reports.
         # Reported as a GitHub issue that @mentions ALERT_MENTIONS (GitHub
         # emails them); also by SMTP if MAIL_* secrets exist. Never fails the job.
-        if: always() && (steps.recheck.outputs.should_run == 'true' || failure())
+        if: always() && (steps.recheck.outputs.should_run == 'true' || failure()) && steps.retry.outputs.scheduled != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
