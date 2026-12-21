@@ -458,5 +458,6 @@
     "spr_stocks": 263.108,
     "spr_change": -3.964
   },
-  "from_cache": false
+  "from_cache": true,
+  "cache_reason": "403 Client Error: Forbidden for url: https://www.eia.gov/dnav/pet/xls/PET_SUM_SNDW_DCUS_NUS_W.xls"
 }
