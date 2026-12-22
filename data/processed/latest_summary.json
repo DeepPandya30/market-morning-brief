@@ -1,14 +1,14 @@
 {
   "score": {
-    "score": -2,
-    "bias": "Mild Bearish",
+    "score": -1,
+    "bias": "Neutral / Range-bound",
     "confidence": "High",
     "components": [
       {
         "name": "GIFT Nifty",
-        "score": 0,
-        "status": "Unavailable",
-        "reason": "GIFT Nifty was not available from the fetched index snapshot."
+        "score": 1,
+        "status": "Bullish",
+        "reason": "GIFT Nifty change: 31.0."
       },
       {
         "name": "US markets",
@@ -20,13 +20,13 @@
         "name": "Europe markets",
         "score": 1,
         "status": "Bullish",
-        "reason": "Average move 0.99% across 3 indices."
+        "reason": "Average move 0.91% across 3 indices."
       },
       {
         "name": "Asia markets",
         "score": 1,
         "status": "Bullish",
-        "reason": "Average move 1.56% across 2 indices."
+        "reason": "Average move 0.24% across 2 indices."
       },
       {
         "name": "FII/DII flow",
@@ -62,13 +62,13 @@
         "name": "Global commodities",
         "score": 0,
         "status": "Neutral",
-        "reason": "Crude/Brent average move -0.84%, commodity pressure is limited."
+        "reason": "Crude/Brent average move -0.74%, commodity pressure is limited."
       },
       {
         "name": "Crypto risk appetite",
         "score": -1,
         "status": "Bearish",
-        "reason": "Major crypto basket average move -3.68% across 5 coins."
+        "reason": "Major crypto basket average move -2.82% across 5 coins."
       },
       {
         "name": "Currency pressure",
@@ -134,7 +134,7 @@
           "score": 0,
           "status": "Neutral",
           "rule": "Crude move within +/-2%",
-          "reason": "Crude move is too small to shift the bias — Crude Oil WTI +0.16% · Brent Oil -1.83%.",
+          "reason": "Crude move is too small to shift the bias — Crude Oil WTI +0.34% · Brent Oil -1.82%.",
           "available": true,
           "weight": 0.5,
           "weighted": 0.0
@@ -175,45 +175,45 @@
         "name": "FTSE 100",
         "ticker": "^FTSE",
         "region": "Europe",
-        "close": 10684.7998046875,
-        "change": 88.5,
-        "change_pct": 0.8351972068669682,
-        "date": "2026-12-18"
+        "close": 10753.5,
+        "change": 68.7001953125,
+        "change_pct": 0.6429712916320689,
+        "date": "2026-12-21"
       },
       {
         "name": "CAC 40",
         "ticker": "^FCHI",
         "region": "Europe",
-        "close": 8154.31005859375,
-        "change": 79.85986328125,
-        "change_pct": 0.989043976364006,
-        "date": "2026-12-18"
+        "close": 8221.5595703125,
+        "change": 67.24951171875,
+        "change_pct": 0.8247112414848191,
+        "date": "2026-12-21"
       },
       {
         "name": "DAX",
         "ticker": "^GDAXI",
         "region": "Europe",
-        "close": 25464.880859375,
-        "change": 289.37109375,
-        "change_pct": 1.1494150324817312,
-        "date": "2026-12-18"
+        "close": 25786.970703125,
+        "change": 322.08984375,
+        "change_pct": 1.2648393900944614,
+        "date": "2026-12-21"
       },
       {
         "name": "Hang Seng",
         "ticker": "^HSI",
         "region": "Asia",
-        "close": 22287.9296875,
-        "change": 281.2890625,
-        "change_pct": 1.2782008271650958,
+        "close": 22282.669921875,
+        "change": 67.869140625,
+        "change_pct": 0.3055131634684013,
         "date": "2026-12-22"
       },
       {
         "name": "Nikkei 225",
         "ticker": "^N225",
         "region": "Asia",
-        "close": 61599.1484375,
-        "change": 1116.796875,
-        "change_pct": 1.8464838852139331,
+        "close": 61543.328125,
+        "change": 104.56640625,
+        "change_pct": 0.17019614869302976,
         "date": "2026-12-22"
       }
     ],
@@ -222,54 +222,54 @@
         "name": "Gold",
         "ticker": "GC=F",
         "group": "Commodities",
-        "close": 3630.5,
-        "change": -47.39990234375,
-        "change_pct": -1.2887763017569973,
+        "close": 3633.39990234375,
+        "change": -44.5,
+        "change_pct": -1.2099296115058018,
         "date": "2026-12-21"
       },
       {
         "name": "Silver",
         "ticker": "SI=F",
         "group": "Commodities",
-        "close": 42.349998474121094,
-        "change": -0.3959999084472656,
-        "change_pct": -0.9264022912814986,
+        "close": 42.33000183105469,
+        "change": -0.4159965515136719,
+        "change_pct": -0.9731824433964176,
         "date": "2026-12-21"
       },
       {
         "name": "Crude Oil WTI",
         "ticker": "CL=F",
         "group": "Commodities",
-        "close": 81.37999725341797,
-        "change": 0.12999725341796875,
-        "change_pct": 0.15999661959134617,
+        "close": 81.52999877929688,
+        "change": 0.279998779296875,
+        "change_pct": 0.34461388221153844,
         "date": "2026-12-21"
       },
       {
         "name": "Copper",
         "ticker": "HG=F",
         "group": "Commodities",
-        "close": 5.503499984741211,
-        "change": 0.12050008773803711,
-        "change_pct": 2.2385303742086635,
+        "close": 5.498000144958496,
+        "change": 0.11500024795532227,
+        "change_pct": 2.136359839414919,
         "date": "2026-12-21"
       },
       {
         "name": "Brent Oil",
         "ticker": "BZ=F",
         "group": "Commodities",
-        "close": 88.37000274658203,
-        "change": -1.649993896484375,
-        "change_pct": -1.8329193046148176,
+        "close": 88.37999725341797,
+        "change": -1.6399993896484375,
+        "change_pct": -1.821816763836499,
         "date": "2026-12-21"
       },
       {
         "name": "Natural Gas",
         "ticker": "NG=F",
         "group": "Commodities",
-        "close": 3.503999948501587,
-        "change": -0.06700015068054199,
-        "change_pct": -1.876229314468155,
+        "close": 3.503000020980835,
+        "change": -0.06800007820129395,
+        "change_pct": -1.9042306444311805,
         "date": "2026-12-21"
       }
     ],
@@ -278,45 +278,45 @@
         "name": "Bitcoin",
         "ticker": "BTC-USD",
         "group": "Crypto",
-        "close": 45078.7890625,
-        "change": -1327.5390625,
-        "change_pct": -2.8606854197215155,
+        "close": 45508.98828125,
+        "change": -897.33984375,
+        "change_pct": -1.9336583608445104,
         "date": "2026-12-22"
       },
       {
         "name": "Ethereum",
         "ticker": "ETH-USD",
         "group": "Crypto",
-        "close": 1487.550048828125,
-        "change": -52.607421875,
-        "change_pct": -3.4157170857979375,
+        "close": 1502.1199951171875,
+        "change": -38.0374755859375,
+        "change_pct": -2.4697134097964883,
         "date": "2026-12-22"
       },
       {
         "name": "Solana",
         "ticker": "SOL-USD",
         "group": "Crypto",
-        "close": 57.47999954223633,
-        "change": -1.9628791809082031,
-        "change_pct": -3.30212671908156,
+        "close": 58.0099983215332,
+        "change": -1.4328804016113281,
+        "change_pct": -2.410516503221479,
         "date": "2026-12-22"
       },
       {
         "name": "Cardano",
         "ticker": "ADA-USD",
         "group": "Crypto",
-        "close": 0.12532000243663788,
-        "change": -0.007113993167877197,
-        "change_pct": -5.3717273539956985,
+        "close": 0.12647999823093414,
+        "change": -0.005953997373580933,
+        "change_pct": -4.495822501165964,
         "date": "2026-12-22"
       },
       {
         "name": "Ripple",
         "ticker": "XRP-USD",
         "group": "Crypto",
-        "close": 0.7506999969482422,
-        "change": -0.026874005794525146,
-        "change_pct": -3.456134811571813,
+        "close": 0.7559000253677368,
+        "change": -0.021673977375030518,
+        "change_pct": -2.787384518846958,
         "date": "2026-12-22"
       }
     ],
@@ -325,45 +325,45 @@
         "name": "GBP/USD",
         "ticker": "GBPUSD=X",
         "group": "Currency",
-        "close": 1.2759333848953247,
-        "change": -0.0024139881134033203,
-        "change_pct": -0.18883663113585,
+        "close": 1.275982141494751,
+        "change": -0.0023652315139770508,
+        "change_pct": -0.1850225974501926,
         "date": "2026-12-22"
       },
       {
         "name": "EUR/USD",
         "ticker": "EURUSD=X",
         "group": "Currency",
-        "close": 1.0691757202148438,
-        "change": 0.0011191368103027344,
-        "change_pct": 0.10478253939836875,
+        "close": 1.0694043636322021,
+        "change": 0.0013477802276611328,
+        "change_pct": 0.1261899648953938,
         "date": "2026-12-22"
       },
       {
         "name": "USD/CHF",
         "ticker": "CHF=X",
         "group": "Currency",
-        "close": 0.8667100071907043,
-        "change": -0.001569986343383789,
-        "change_pct": -0.18081567640336887,
+        "close": 0.8665800094604492,
+        "change": -0.001699984073638916,
+        "change_pct": -0.19578754391421732,
         "date": "2026-12-22"
       },
       {
         "name": "USD/JPY",
         "ticker": "JPY=X",
         "group": "Currency",
-        "close": 161.72799682617188,
-        "change": 0.0370025634765625,
-        "change_pct": 0.022884739898652216,
+        "close": 161.71200561523438,
+        "change": 0.0210113525390625,
+        "change_pct": 0.012994757459976948,
         "date": "2026-12-22"
       },
       {
         "name": "DXY",
         "ticker": "DX-Y.NYB",
         "group": "Currency",
-        "close": 106.25,
-        "change": -0.04000091552734375,
-        "change_pct": -0.03763375217122632,
+        "close": 106.26499938964844,
+        "change": -0.02500152587890625,
+        "change_pct": -0.023521992345052194,
         "date": "2026-12-21"
       },
       {
@@ -1923,7 +1923,19 @@
       },
       "nifty_spot": 25562.55,
       "banknifty_spot": 62906.95,
-      "gift_nifty": null,
+      "gift_nifty": {
+        "name": "GIFT NIFTY",
+        "last": 25615.0,
+        "change": 31.0,
+        "change_pct": 0.12,
+        "open": 25649.0,
+        "high": 25688.5,
+        "low": 25614.0,
+        "prev_close": 25584.0,
+        "premium_vs_spot": 52.45,
+        "updated_at": "2026-12-22T08:05:19+05:30",
+        "source": "moneycontrol"
+      },
       "session_date": "2026-12-21"
     },
     "fii_dii": {
@@ -4034,20 +4046,20 @@
             "put_change_oi": 0
           },
           {
-            "strike": 45000.0,
-            "expiry": "29-Dec-2026",
-            "call_oi": 0,
-            "put_oi": 4272.0,
-            "call_change_oi": 0,
-            "put_change_oi": -22.0
-          },
-          {
             "strike": 69400.0,
             "expiry": "29-Dec-2026",
             "call_oi": 278.0,
             "put_oi": 0,
             "call_change_oi": -48.0,
             "put_change_oi": 0
+          },
+          {
+            "strike": 45000.0,
+            "expiry": "29-Dec-2026",
+            "call_oi": 0,
+            "put_oi": 4272.0,
+            "call_change_oi": 0,
+            "put_change_oi": -22.0
           },
           {
             "strike": 46500.0,
@@ -4162,20 +4174,20 @@
             "put_change_oi": -11.0
           },
           {
-            "strike": 57600.0,
-            "expiry": "29-Dec-2026",
-            "call_oi": 0,
-            "put_oi": 267.0,
-            "call_change_oi": 0,
-            "put_change_oi": -3.0
-          },
-          {
             "strike": 54900.0,
             "expiry": "29-Dec-2026",
             "call_oi": 0,
             "put_oi": 101.0,
             "call_change_oi": 0,
             "put_change_oi": -18.0
+          },
+          {
+            "strike": 57600.0,
+            "expiry": "29-Dec-2026",
+            "call_oi": 0,
+            "put_oi": 267.0,
+            "call_change_oi": 0,
+            "put_change_oi": -3.0
           },
           {
             "strike": 55300.0,
@@ -4194,20 +4206,20 @@
             "put_change_oi": -38.0
           },
           {
-            "strike": 51500.0,
-            "expiry": "29-Dec-2026",
-            "call_oi": 0,
-            "put_oi": 283.0,
-            "call_change_oi": 0,
-            "put_change_oi": -7.0
-          },
-          {
             "strike": 56900.0,
             "expiry": "29-Dec-2026",
             "call_oi": 0,
             "put_oi": 222.0,
             "call_change_oi": 0,
             "put_change_oi": 2.0
+          },
+          {
+            "strike": 51500.0,
+            "expiry": "29-Dec-2026",
+            "call_oi": 0,
+            "put_oi": 283.0,
+            "call_change_oi": 0,
+            "put_change_oi": -7.0
           },
           {
             "strike": 57700.0,
@@ -4282,20 +4294,20 @@
             "put_change_oi": 14.0
           },
           {
-            "strike": 55100.0,
-            "expiry": "29-Dec-2026",
-            "call_oi": 0,
-            "put_oi": 42.0,
-            "call_change_oi": 0,
-            "put_change_oi": -35.0
-          },
-          {
             "strike": 54800.0,
             "expiry": "29-Dec-2026",
             "call_oi": 0,
             "put_oi": 81.0,
             "call_change_oi": 0,
             "put_change_oi": -32.0
+          },
+          {
+            "strike": 55100.0,
+            "expiry": "29-Dec-2026",
+            "call_oi": 0,
+            "put_oi": 42.0,
+            "call_change_oi": 0,
+            "put_change_oi": -35.0
           },
           {
             "strike": 55400.0,
@@ -4378,6 +4390,14 @@
             "put_change_oi": 0.0
           },
           {
+            "strike": 48900.0,
+            "expiry": "29-Dec-2026",
+            "call_oi": 0,
+            "put_oi": 8.0,
+            "call_change_oi": 0,
+            "put_change_oi": 0.0
+          },
+          {
             "strike": 50500.0,
             "expiry": "29-Dec-2026",
             "call_oi": 0,
@@ -4394,12 +4414,12 @@
             "put_change_oi": 0.0
           },
           {
-            "strike": 48900.0,
+            "strike": 51300.0,
             "expiry": "29-Dec-2026",
             "call_oi": 0,
-            "put_oi": 8.0,
+            "put_oi": 83.0,
             "call_change_oi": 0,
-            "put_change_oi": 0.0
+            "put_change_oi": 1.0
           },
           {
             "strike": 50700.0,
@@ -4408,14 +4428,6 @@
             "put_oi": 9.0,
             "call_change_oi": 0,
             "put_change_oi": 0.0
-          },
-          {
-            "strike": 51300.0,
-            "expiry": "29-Dec-2026",
-            "call_oi": 0,
-            "put_oi": 83.0,
-            "call_change_oi": 0,
-            "put_change_oi": 1.0
           },
           {
             "strike": 53100.0,
@@ -4466,20 +4478,20 @@
             "put_change_oi": -1.0
           },
           {
-            "strike": 47500.0,
-            "expiry": "29-Dec-2026",
-            "call_oi": 0,
-            "put_oi": 245.0,
-            "call_change_oi": 0,
-            "put_change_oi": 1.0
-          },
-          {
             "strike": 54300.0,
             "expiry": "29-Dec-2026",
             "call_oi": 0,
             "put_oi": 49.0,
             "call_change_oi": 0,
             "put_change_oi": -1.0
+          },
+          {
+            "strike": 47500.0,
+            "expiry": "29-Dec-2026",
+            "call_oi": 0,
+            "put_oi": 245.0,
+            "call_change_oi": 0,
+            "put_change_oi": 1.0
           },
           {
             "strike": 52300.0,
@@ -5877,56 +5889,16 @@
         }
       ],
       "nse_filled": [
-        "ADANIENT",
-        "ADANIPORTS",
         "APOLLOHOSP",
-        "ASIANPAINT",
-        "AXISBANK",
         "BAJAJ-AUTO",
         "BAJAJFINSV",
-        "BAJFINANCE",
-        "BEL",
-        "BHARTIARTL",
-        "CIPLA",
-        "COALINDIA",
-        "DRREDDY",
-        "EICHERMOT",
-        "ETERNAL",
         "GRASIM",
-        "HCLTECH",
-        "HDFCBANK",
-        "HDFCLIFE",
-        "HINDALCO",
         "HINDUNILVR",
-        "ICICIBANK",
         "INDIGO",
-        "INFY",
-        "ITC",
-        "JIOFIN",
         "JSWSTEEL",
-        "KOTAKBANK",
-        "LT",
-        "M&M",
         "MARUTI",
-        "MAXHEALTH",
-        "NESTLEIND",
-        "NTPC",
-        "ONGC",
-        "POWERGRID",
-        "RELIANCE",
         "SBILIFE",
-        "SBIN",
-        "SHRIRAMFIN",
-        "SUNPHARMA",
-        "TATACONSUM",
-        "TMPV",
-        "TATASTEEL",
-        "TCS",
-        "TECHM",
-        "TITAN",
-        "TRENT",
-        "ULTRACEMCO",
-        "WIPRO"
+        "TATACONSUM"
       ],
       "breadth": {
         "advancing": 13,
@@ -7985,10 +7957,9 @@
           "s2": 25390.55,
           "s3": 25248.25
         },
-        "last_bar_source": "nse",
+        "last_bar_source": "yahoo",
         "nse_filled_dates": [
-          "2026-11-08",
-          "2026-12-21"
+          "2026-11-08"
         ]
       },
       "NIFTY BANK": {
@@ -10037,73 +10008,72 @@
           "s2": 62192.02,
           "s3": 61507.53
         },
-        "last_bar_source": "nse",
+        "last_bar_source": "yahoo",
         "nse_filled_dates": [
-          "2026-11-08",
-          "2026-12-21"
+          "2026-11-08"
         ]
       },
       "SENSEX": {
         "label": "SENSEX",
         "ticker": "^BSESN",
         "date": "2026-12-21",
-        "close": 83165.62,
+        "close": 83277.82,
         "open": 83613.89,
         "gap_pct": -0.05,
-        "change": -488.78,
-        "change_pct": -0.58,
-        "week_pct": -1.7,
-        "month_pct": 0.17,
+        "change": -376.58,
+        "change_pct": -0.45,
+        "week_pct": -1.57,
+        "month_pct": 0.31,
         "year_high": 85762.01,
         "year_low": 71593.24,
         "moving_averages": [
           {
             "period": 20,
-            "sma": 83959.5,
-            "ema": 83341.96,
-            "distance_pct": -0.95,
+            "sma": 83965.11,
+            "ema": 83352.65,
+            "distance_pct": -0.82,
             "position": "Below"
           },
           {
             "period": 50,
-            "sma": 79667.77,
-            "ema": 80948.12,
-            "distance_pct": 4.39,
+            "sma": 79670.01,
+            "ema": 80952.52,
+            "distance_pct": 4.53,
             "position": "Above"
           },
           {
             "period": 100,
-            "sma": 77870.56,
-            "ema": 79151.35,
-            "distance_pct": 6.8,
+            "sma": 77871.69,
+            "ema": 79153.57,
+            "distance_pct": 6.94,
             "position": "Above"
           },
           {
             "period": 200,
-            "sma": 77163.46,
-            "ema": 78622.59,
-            "distance_pct": 7.78,
+            "sma": 77164.02,
+            "ema": 78623.71,
+            "distance_pct": 7.92,
             "position": "Above"
           }
         ],
         "indicators": [
           {
             "name": "RSI (14)",
-            "value": 53.1,
+            "value": 53.9,
             "status": "Neutral",
             "note": "Overbought above 70, oversold below 30"
           },
           {
             "name": "MACD (12,26,9)",
-            "value": 936.17,
+            "value": 945.12,
             "status": "Bearish",
-            "note": "Signal 1350.77 · Histogram -414.6"
+            "note": "Signal 1352.56 · Histogram -407.44"
           },
           {
             "name": "Bollinger (20,2)",
-            "value": 83959.5,
+            "value": 83965.11,
             "status": "Inside bands",
-            "note": "Upper 85227.68 · Lower 82691.32"
+            "note": "Upper 85219.42 · Lower 82710.8"
           },
           {
             "name": "ATR (14)",
@@ -12067,29 +12037,29 @@
           },
           {
             "date": "2026-12-21",
-            "close": 83165.62,
-            "rsi": 53.1,
-            "macd": 936.17,
-            "signal": 1350.77,
-            "hist": -414.6,
-            "bb_upper": 85227.68,
-            "bb_lower": 82691.32,
-            "sma20": 83959.5,
-            "sma50": 79667.77,
-            "sma100": 77870.56,
-            "sma200": 77163.46
+            "close": 83277.82,
+            "rsi": 53.9,
+            "macd": 945.12,
+            "signal": 1352.56,
+            "hist": -407.44,
+            "bb_upper": 85219.42,
+            "bb_lower": 82710.8,
+            "sma20": 83965.11,
+            "sma50": 79670.01,
+            "sma100": 77871.69,
+            "sma200": 77164.02
           }
         ],
         "levels": {
-          "pivot": 83358.98,
-          "r1": 83608.81,
-          "r2": 84052.01,
-          "r3": 84301.84,
-          "s1": 82915.78,
-          "s2": 82665.95,
-          "s3": 82222.75
+          "pivot": 83396.38,
+          "r1": 83683.61,
+          "r2": 84089.41,
+          "r3": 84376.65,
+          "s1": 82990.58,
+          "s2": 82703.35,
+          "s3": 82297.55
         },
-        "last_bar_source": "yahoo_quote",
+        "last_bar_source": "yahoo",
         "nse_filled_dates": []
       }
     },
@@ -12103,12 +12073,11 @@
       "median": 14.15,
       "sessions": 247,
       "lookback": "1y",
-      "last_bar_source": "nse",
+      "last_bar_source": "yahoo",
       "nse_filled_dates": [
         "2026-01-01",
         "2026-02-01",
-        "2026-11-08",
-        "2026-12-21"
+        "2026-11-08"
       ]
     },
     "fo_positioning": {
@@ -16548,8 +16517,8 @@
       "title": "Working Gas in Underground Storage, Lower 48",
       "report_url": "https://ir.eia.gov/ngs/ngs.html",
       "landing_url": "https://www.eia.gov/naturalgas/reports.php#/T202",
-      "fetched_at": "22 Dec 2026, 07:50 AM IST",
-      "fetched_at_iso": "2026-12-22T07:50:35.026762+05:30",
+      "fetched_at": "22 Dec 2026, 08:06 AM IST",
+      "fetched_at_iso": "2026-12-22T08:06:28.690329+05:30",
       "released_at": "2026-12-17",
       "released_label": "17 Dec 2026",
       "week_ending": "2026-12-11",
@@ -19055,11 +19024,6 @@
       }
     ],
     "warnings": [
-      "gift_nifty: __NEXT_DATA__ block not found on Moneycontrol page",
-      "index_technicals_NIFTY 50: Yahoo had no 2026-12-21 bar yet — latest session taken from NSE",
-      "index_technicals_NIFTY BANK: Yahoo had no 2026-12-21 bar yet — latest session taken from NSE",
-      "index_technicals_SENSEX: Yahoo's 2026-12-21 daily bar had no close yet — close taken from Yahoo's quote",
-      "vix_regime: Yahoo had no 2026-12-21 bar yet — latest session taken from NSE",
       "petroleum_status: EIA weekly history fetch failed (403 Client Error: Forbidden for url: https://www.eia.gov/dnav/pet/xls/PET_SUM_SNDW_DCUS_NUS_W.xls)"
     ]
   },
@@ -23564,9 +23528,9 @@
     },
     {
       "date": "2026-12-22",
-      "generated_at": "2026-12-22 07:50:36 IST",
-      "bias": "Mild Bearish",
-      "score": -2,
+      "generated_at": "2026-12-22 08:06:30 IST",
+      "bias": "Neutral / Range-bound",
+      "score": -1,
       "confidence": "High",
       "core_bias": "Neutral / Range-bound",
       "core_score": -0.5,
@@ -23579,7 +23543,7 @@
       "dii_sell": 13839.29,
       "fii_dii_date": "2026-12-21",
       "combined_flow": -1775.0299999999997,
-      "gift_nifty_change_pct": null,
+      "gift_nifty_change_pct": 0.12,
       "india_vix_change_pct": 1.66,
       "nifty_pcr": 0.5586042573797859,
       "nifty_support": 25500.0,
@@ -23588,18 +23552,18 @@
       "banknifty_support": 60000.0,
       "banknifty_resistance": 66000.0,
       "us_avg_change_pct": 0.5426948332026986,
-      "europe_avg_change_pct": 0.9912187385709018,
-      "asia_avg_change_pct": 1.5623423561895144,
+      "europe_avg_change_pct": 0.9108406410704498,
+      "asia_avg_change_pct": 0.23785465608071554,
       "top_sector": "NIFTY IT",
       "top_sector_change_pct": 0.15,
       "weak_sector": "NIFTY PSU BANK",
       "weak_sector_change_pct": -4.3,
-      "gold_change_pct": -1.2887763017569973,
-      "crude_oil_change_pct": 0.15999661959134617,
-      "brent_oil_change_pct": -1.8329193046148176,
-      "bitcoin_change_pct": -2.8606854197215155,
-      "ethereum_change_pct": -3.4157170857979375,
-      "dxy_change_pct": -0.03763375217122632,
+      "gold_change_pct": -1.2099296115058018,
+      "crude_oil_change_pct": 0.34461388221153844,
+      "brent_oil_change_pct": -1.821816763836499,
+      "bitcoin_change_pct": -1.9336583608445104,
+      "ethereum_change_pct": -2.4697134097964883,
+      "dxy_change_pct": -0.023521992345052194,
       "usdinr_change_pct": 0.008563892298969448
     }
   ]

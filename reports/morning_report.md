@@ -1,18 +1,18 @@
 # Morning Market Brief - 22 December 2026
 
-Generated at: **22 Dec 2026, 07:50 AM IST**
+Generated at: **22 Dec 2026, 08:06 AM IST**
 
 ## Final View
 
-- **Market Bias:** Mild Bearish
-- **Score:** -2
+- **Market Bias:** Neutral / Range-bound
+- **Score:** -1
 - **Confidence:** High
 - **Core 5-Factor Model:** Neutral / Range-bound (-0.5 of 6, High confidence)
-- **Meeting View:** Market setup is Mild Bearish. Avoid chasing upside unless Nifty reclaims resistance near 26,000.
+- **Meeting View:** Market setup is range-bound. Watch Nifty support near 25,500 and resistance near 26,000.
 
 ## Expected Opening
 
-- GIFT Nifty: Not available from current source. Use available global and NSE signals.
+- GIFT Nifty: 25,615, change 31.00 (0.12%)
 - India VIX: 13.62 (1.66%)
 
 ## Global Market Cues
@@ -22,22 +22,22 @@ Generated at: **22 Dec 2026, 07:50 AM IST**
 | US | Nasdaq | 25,017 | 0.52% | 2026-12-21 |
 | US | Dow Jones | 49,800 | 0.45% | 2026-12-21 |
 | US | S&P 500 | 7,349 | 0.66% | 2026-12-21 |
-| Europe | FTSE 100 | 10,685 | 0.84% | 2026-12-18 |
-| Europe | CAC 40 | 8,154 | 0.99% | 2026-12-18 |
-| Europe | DAX | 25,465 | 1.15% | 2026-12-18 |
-| Asia | Hang Seng | 22,288 | 1.28% | 2026-12-22 |
-| Asia | Nikkei 225 | 61,599 | 1.85% | 2026-12-22 |
+| Europe | FTSE 100 | 10,754 | 0.64% | 2026-12-21 |
+| Europe | CAC 40 | 8,222 | 0.82% | 2026-12-21 |
+| Europe | DAX | 25,787 | 1.26% | 2026-12-21 |
+| Asia | Hang Seng | 22,283 | 0.31% | 2026-12-22 |
+| Asia | Nikkei 225 | 61,543 | 0.17% | 2026-12-22 |
 
 ## Global Commodities
 
 | Commodity | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Gold | GC=F | 3,630 | -47.40 | -1.29% | 2026-12-21 |
-| Silver | SI=F | 42.35 | -0.40 | -0.93% | 2026-12-21 |
-| Crude Oil WTI | CL=F | 81.38 | 0.13 | 0.16% | 2026-12-21 |
-| Copper | HG=F | 5.50 | 0.12 | 2.24% | 2026-12-21 |
-| Brent Oil | BZ=F | 88.37 | -1.65 | -1.83% | 2026-12-21 |
-| Natural Gas | NG=F | 3.50 | -0.07 | -1.88% | 2026-12-21 |
+| Gold | GC=F | 3,633 | -44.50 | -1.21% | 2026-12-21 |
+| Silver | SI=F | 42.33 | -0.42 | -0.97% | 2026-12-21 |
+| Crude Oil WTI | CL=F | 81.53 | 0.28 | 0.34% | 2026-12-21 |
+| Copper | HG=F | 5.50 | 0.12 | 2.14% | 2026-12-21 |
+| Brent Oil | BZ=F | 88.38 | -1.64 | -1.82% | 2026-12-21 |
+| Natural Gas | NG=F | 3.50 | -0.07 | -1.90% | 2026-12-21 |
 
 ## US Natural Gas Storage (EIA Weekly)
 
@@ -95,21 +95,21 @@ Generated at: **22 Dec 2026, 07:50 AM IST**
 
 | Coin | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Bitcoin | BTC-USD | 45,079 | -1,328 | -2.86% | 2026-12-22 |
-| Ethereum | ETH-USD | 1,488 | -52.61 | -3.42% | 2026-12-22 |
-| Solana | SOL-USD | 57.48 | -1.96 | -3.30% | 2026-12-22 |
-| Cardano | ADA-USD | 0.13 | -0.01 | -5.37% | 2026-12-22 |
-| Ripple | XRP-USD | 0.75 | -0.03 | -3.46% | 2026-12-22 |
+| Bitcoin | BTC-USD | 45,509 | -897.34 | -1.93% | 2026-12-22 |
+| Ethereum | ETH-USD | 1,502 | -38.04 | -2.47% | 2026-12-22 |
+| Solana | SOL-USD | 58.01 | -1.43 | -2.41% | 2026-12-22 |
+| Cardano | ADA-USD | 0.13 | -0.01 | -4.50% | 2026-12-22 |
+| Ripple | XRP-USD | 0.76 | -0.02 | -2.79% | 2026-12-22 |
 
 ## Currency Market
 
 | Pair | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
 | GBP/USD | GBPUSD=X | 1.28 | -0.00 | -0.19% | 2026-12-22 |
-| EUR/USD | EURUSD=X | 1.07 | 0.00 | 0.10% | 2026-12-22 |
-| USD/CHF | CHF=X | 0.87 | -0.00 | -0.18% | 2026-12-22 |
-| USD/JPY | JPY=X | 161.73 | 0.04 | 0.02% | 2026-12-22 |
-| DXY | DX-Y.NYB | 106.25 | -0.04 | -0.04% | 2026-12-21 |
+| EUR/USD | EURUSD=X | 1.07 | 0.00 | 0.13% | 2026-12-22 |
+| USD/CHF | CHF=X | 0.87 | -0.00 | -0.20% | 2026-12-22 |
+| USD/JPY | JPY=X | 161.71 | 0.02 | 0.01% | 2026-12-22 |
+| DXY | DX-Y.NYB | 106.26 | -0.03 | -0.02% | 2026-12-21 |
 | USD/INR | INR=X | 92.30 | 0.01 | 0.01% | 2026-12-21 |
 
 ## FII / DII Flow
@@ -143,7 +143,7 @@ Generated at: **22 Dec 2026, 07:50 AM IST**
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | NIFTY 50 | 25,563 | -0.65% | -1.42% | 0.19% | 25,782 | 24,618 | 24,190 | 24,011 | Mild uptrend |
 | NIFTY BANK | 62,907 | -1.57% | -2.31% | -0.25% | 63,813 | 59,992 | 58,367 | 57,068 | Mild uptrend |
-| SENSEX | 83,166 | -0.58% | -1.70% | 0.17% | 83,960 | 79,668 | 77,871 | 77,163 | Mild uptrend |
+| SENSEX | 83,278 | -0.45% | -1.57% | 0.31% | 83,965 | 79,670 | 77,872 | 77,164 | Mild uptrend |
 
 ### NIFTY 50 Indicators
 
@@ -163,11 +163,11 @@ Generated at: **22 Dec 2026, 07:50 AM IST**
 
 ### SENSEX Indicators
 
-- **RSI (14):** 53.10 (Neutral) — Overbought above 70, oversold below 30
-- **MACD (12,26,9):** 936.17 (Bearish) — Signal 1350.77 · Histogram -414.6
-- **Bollinger (20,2):** 83,960 (Inside bands) — Upper 85227.68 · Lower 82691.32
+- **RSI (14):** 53.90 (Neutral) — Overbought above 70, oversold below 30
+- **MACD (12,26,9):** 945.12 (Bearish) — Signal 1352.56 · Histogram -407.44
+- **Bollinger (20,2):** 83,965 (Inside bands) — Upper 85219.42 · Lower 82710.8
 - **ATR (14):** 1,014 (Volatility) — 1.22% of spot — expected daily range
-- **Pivot levels:** S2 82,666 · S1 82,916 · PP 83,359 · R1 83,609 · R2 84,052
+- **Pivot levels:** S2 82,703 · S1 82,991 · PP 83,396 · R1 83,684 · R2 84,089
 
 
 ## Nifty 50 Pivot Table
@@ -289,28 +289,28 @@ Breadth as of 2026-12-21: **13 advancing / 37 declining**, 17 of 50 trading abov
 | FII / DII flow | -1 | x1.5 | -1.5 | Bearish | FII seller, DII did not absorb (net < 0) | FII selling outweighed DII buying — FII -9,429.67 Cr, DII +7,654.64 Cr, net -1,775.03 Cr (session 2026-12-21). |
 | India VIX | 0 | x1 | 0 | Neutral | VIX mid-range for its own regime | India VIX at 13.62 — 45% of its 1y range sits below it (9.15–27.89) — mid-range. |
 | US market | +1 | x1 | +1 | Bullish | S&P 500 or Nasdaq gained 0.3% or more | US tape closed firmly higher — Nasdaq +0.52% · S&P 500 +0.66%. |
-| Crude oil | 0 | x0.5 | 0 | Neutral | Crude move within +/-2% | Crude move is too small to shift the bias — Crude Oil WTI +0.16% · Brent Oil -1.83%. |
+| Crude oil | 0 | x0.5 | 0 | Neutral | Crude move within +/-2% | Crude move is too small to shift the bias — Crude Oil WTI +0.34% · Brent Oil -1.82%. |
 
 ## Signal Score Breakdown
 
 | Signal | Score | Status | Reason |
 |---|---:|---|---|
-| GIFT Nifty | 0 | Unavailable | GIFT Nifty was not available from the fetched index snapshot. |
+| GIFT Nifty | 1 | Bullish | GIFT Nifty change: 31.0. |
 | US markets | 1 | Bullish | Average move 0.54% across 3 indices. |
-| Europe markets | 1 | Bullish | Average move 0.99% across 3 indices. |
-| Asia markets | 1 | Bullish | Average move 1.56% across 2 indices. |
+| Europe markets | 1 | Bullish | Average move 0.91% across 3 indices. |
+| Asia markets | 1 | Bullish | Average move 0.24% across 2 indices. |
 | FII/DII flow | -1 | Bearish | FII net -9429.67 Cr, DII net 7654.64 Cr, combined -1775.03 Cr. |
 | Nifty OI | -1 | Bearish | PCR 0.56, support 25500.0, resistance 26000.0. |
 | Bank Nifty OI | 0 | Neutral | PCR 0.75, support 60000.0, resistance 66000.0. |
 | India VIX | -1 | Bearish | India VIX change 1.66%. |
 | Sector breadth | -1 | Bearish | 1 sectors positive and 13 sectors negative. |
-| Global commodities | 0 | Neutral | Crude/Brent average move -0.84%, commodity pressure is limited. |
-| Crypto risk appetite | -1 | Bearish | Major crypto basket average move -3.68% across 5 coins. |
+| Global commodities | 0 | Neutral | Crude/Brent average move -0.74%, commodity pressure is limited. |
+| Crypto risk appetite | -1 | Bearish | Major crypto basket average move -2.82% across 5 coins. |
 | Currency pressure | 0 | Neutral | DXY/USDINR pressure average -0.01%; rising dollar/rupee pressure is usually negative for India. |
 
 ## Discussion Plan
 
-- Market setup is Mild Bearish. Avoid chasing upside unless Nifty reclaims resistance near 26,000.
+- Market setup is range-bound. Watch Nifty support near 25,500 and resistance near 26,000.
 - Bank Nifty levels to monitor: support 60,000, resistance 66,000.
 - Avoid aggressive trades in the first 5–10 minutes if opening gap is large.
 - Confirm direction with Nifty/Bank Nifty holding above support or rejecting near resistance.
@@ -354,11 +354,6 @@ Breadth as of 2026-12-21: **13 advancing / 37 declining**, 17 of 50 trading abov
 
 ## Fetch Warnings
 
-- gift_nifty: __NEXT_DATA__ block not found on Moneycontrol page
-- index_technicals_NIFTY 50: Yahoo had no 2026-12-21 bar yet — latest session taken from NSE
-- index_technicals_NIFTY BANK: Yahoo had no 2026-12-21 bar yet — latest session taken from NSE
-- index_technicals_SENSEX: Yahoo's 2026-12-21 daily bar had no close yet — close taken from Yahoo's quote
-- vix_regime: Yahoo had no 2026-12-21 bar yet — latest session taken from NSE
 - petroleum_status: EIA weekly history fetch failed (403 Client Error: Forbidden for url: https://www.eia.gov/dnav/pet/xls/PET_SUM_SNDW_DCUS_NUS_W.xls)
 
 ---
