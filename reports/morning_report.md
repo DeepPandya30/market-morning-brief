@@ -1,6 +1,6 @@
 # Morning Market Brief - 25 December 2026
 
-Generated at: **25 Dec 2026, 07:50 AM IST**
+Generated at: **25 Dec 2026, 08:06 AM IST**
 
 ## Final View
 
@@ -12,7 +12,7 @@ Generated at: **25 Dec 2026, 07:50 AM IST**
 
 ## Expected Opening
 
-- GIFT Nifty: Not available from current source. Use available global and NSE signals.
+- GIFT Nifty: 25,357, change 52.50 (0.21%)
 - India VIX: 12.66 (-3.19%)
 
 ## Global Market Cues
@@ -22,11 +22,11 @@ Generated at: **25 Dec 2026, 07:50 AM IST**
 | US | Nasdaq | 25,187 | 0.63% | 2026-12-24 |
 | US | Dow Jones | 50,539 | 0.86% | 2026-12-24 |
 | US | S&P 500 | 7,431 | 0.71% | 2026-12-24 |
-| Europe | FTSE 100 | 10,907 | 0.97% | 2026-12-23 |
-| Europe | CAC 40 | 8,356 | 1.07% | 2026-12-23 |
+| Europe | FTSE 100 | 10,938 | 0.28% | 2026-12-24 |
+| Europe | CAC 40 | 8,382 | 0.32% | 2026-12-24 |
 | Europe | DAX | 26,306 | 1.41% | 2026-12-23 |
-| Asia | Hang Seng | 22,593 | 1.63% | 2026-12-23 |
-| Asia | Nikkei 225 | 60,361 | 0.27% | 2026-12-25 |
+| Asia | Hang Seng | 22,697 | 0.46% | 2026-12-24 |
+| Asia | Nikkei 225 | 60,359 | -0.42% | 2026-12-25 |
 
 ## Global Commodities
 
@@ -95,10 +95,10 @@ Generated at: **25 Dec 2026, 07:50 AM IST**
 
 | Coin | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
-| Bitcoin | BTC-USD | 49,432 | 2,433 | 5.18% | 2026-12-25 |
-| Ethereum | ETH-USD | 1,568 | 43.48 | 2.85% | 2026-12-25 |
-| Solana | SOL-USD | 61.49 | 2.34 | 3.96% | 2026-12-25 |
-| Cardano | ADA-USD | 0.13 | 0.00 | 2.95% | 2026-12-25 |
+| Bitcoin | BTC-USD | 49,517 | 2,518 | 5.36% | 2026-12-25 |
+| Ethereum | ETH-USD | 1,567 | 43.14 | 2.83% | 2026-12-25 |
+| Solana | SOL-USD | 61.51 | 2.36 | 4.00% | 2026-12-25 |
+| Cardano | ADA-USD | 0.13 | 0.00 | 3.22% | 2026-12-25 |
 | Ripple | XRP-USD | 0.82 | 0.04 | 5.28% | 2026-12-25 |
 
 ## Currency Market
@@ -106,9 +106,9 @@ Generated at: **25 Dec 2026, 07:50 AM IST**
 | Pair | Ticker | Close | Change | Change % | Date |
 |---|---:|---:|---:|---:|---:|
 | GBP/USD | GBPUSD=X | 1.28 | 0.00 | 0.24% | 2026-12-25 |
-| EUR/USD | EURUSD=X | 1.07 | 0.00 | 0.27% | 2026-12-25 |
-| USD/CHF | CHF=X | 0.86 | -0.00 | -0.29% | 2026-12-25 |
-| USD/JPY | JPY=X | 161.90 | 0.10 | 0.06% | 2026-12-25 |
+| EUR/USD | EURUSD=X | 1.07 | 0.00 | 0.25% | 2026-12-25 |
+| USD/CHF | CHF=X | 0.86 | -0.00 | -0.32% | 2026-12-25 |
+| USD/JPY | JPY=X | 161.87 | 0.06 | 0.04% | 2026-12-25 |
 | DXY | DX-Y.NYB | 106.06 | -0.31 | -0.29% | 2026-12-24 |
 | USD/INR | INR=X | 92.83 | -0.02 | -0.02% | 2026-12-25 |
 
@@ -143,7 +143,7 @@ Generated at: **25 Dec 2026, 07:50 AM IST**
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | NIFTY 50 | 25,280 | -0.96% | -1.48% | -2.09% | 25,743 | 24,792 | 24,223 | 24,019 | Mild uptrend |
 | NIFTY BANK | 62,977 | -0.02% | -0.95% | -1.14% | 63,757 | 60,453 | 58,538 | 57,115 | Mild uptrend |
-| SENSEX | 82,141 | -0.99% | -1.73% | -2.14% | 83,827 | 80,309 | 78,028 | 77,185 | Mild uptrend |
+| SENSEX | 82,179 | -0.95% | -1.68% | -2.10% | 83,829 | 80,310 | 78,028 | 77,185 | Mild uptrend |
 
 ### NIFTY 50 Indicators
 
@@ -163,11 +163,11 @@ Generated at: **25 Dec 2026, 07:50 AM IST**
 
 ### SENSEX Indicators
 
-- **RSI (14):** 45.60 (Neutral) — Overbought above 70, oversold below 30
-- **MACD (12,26,9):** 523.74 (Bearish) — Signal 1009.25 · Histogram -485.51
-- **Bollinger (20,2):** 83,827 (Lower band breakdown) — Upper 85294.5 · Lower 82359.25
+- **RSI (14):** 45.80 (Neutral) — Overbought above 70, oversold below 30
+- **MACD (12,26,9):** 526.78 (Bearish) — Signal 1009.86 · Histogram -483.08
+- **Bollinger (20,2):** 83,829 (Lower band breakdown) — Upper 85287.27 · Lower 82370.27
 - **ATR (14):** 999.19 (Volatility) — 1.22% of spot — expected daily range
-- **Pivot levels:** S2 81,518 · S1 81,830 · PP 82,414 · R1 82,726 · R2 83,310
+- **Pivot levels:** S2 81,531 · S1 81,855 · PP 82,427 · R1 82,751 · R2 83,323
 
 
 ## Nifty 50 Pivot Table
@@ -294,17 +294,17 @@ Breadth as of 2026-12-24: **8 advancing / 42 declining**, 11 of 50 trading above
 
 | Signal | Score | Status | Reason |
 |---|---:|---|---|
-| GIFT Nifty | 0 | Unavailable | GIFT Nifty was not available from the fetched index snapshot. |
+| GIFT Nifty | 1 | Bullish | GIFT Nifty change: 52.5. |
 | US markets | 1 | Bullish | Average move 0.74% across 3 indices. |
-| Europe markets | 1 | Bullish | Average move 1.15% across 3 indices. |
-| Asia markets | 1 | Bullish | Average move 0.95% across 2 indices. |
+| Europe markets | 1 | Bullish | Average move 0.67% across 3 indices. |
+| Asia markets | 0 | Neutral | Average move 0.02% across 2 indices. |
 | FII/DII flow | 0 | Neutral | FII net -1855.15 Cr, DII net 2211.20 Cr, combined 356.05 Cr. |
 | Nifty OI | -1 | Bearish | PCR 0.64, support 25000.0, resistance 26000.0. |
 | Bank Nifty OI | 0 | Neutral | PCR 0.85, support 60000.0, resistance 65000.0. |
 | India VIX | 1 | Bullish | India VIX change -3.19%. |
 | Sector breadth | -1 | Bearish | 0 sectors positive and 14 sectors negative. |
 | Global commodities | 1 | Bullish | Crude/Brent average down -1.56%, which is supportive for India market sentiment. |
-| Crypto risk appetite | 1 | Bullish | Major crypto basket average move 4.05% across 5 coins. |
+| Crypto risk appetite | 1 | Bullish | Major crypto basket average move 4.14% across 5 coins. |
 | Currency pressure | 0 | Neutral | DXY/USDINR pressure average -0.16%; rising dollar/rupee pressure is usually negative for India. |
 
 ## Discussion Plan
@@ -352,11 +352,6 @@ Breadth as of 2026-12-24: **8 advancing / 42 declining**, 11 of 50 trading above
 
 ## Fetch Warnings
 
-- gift_nifty: __NEXT_DATA__ block not found on Moneycontrol page
-- index_technicals_NIFTY 50: Yahoo had no 2026-12-24 bar yet — latest session taken from NSE
-- index_technicals_NIFTY BANK: Yahoo had no 2026-12-24 bar yet — latest session taken from NSE
-- index_technicals_SENSEX: Yahoo's 2026-12-24 daily bar had no close yet — close taken from Yahoo's quote
-- vix_regime: Yahoo had no 2026-12-24 bar yet — latest session taken from NSE
 - petroleum_status: EIA weekly history fetch failed (403 Client Error: Forbidden for url: https://www.eia.gov/dnav/pet/xls/PET_SUM_SNDW_DCUS_NUS_W.xls)
 
 ---
